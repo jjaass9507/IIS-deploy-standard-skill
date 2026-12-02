@@ -19,7 +19,7 @@
   --into-existing 目的資料夾已有檔案時，只新增不存在的檔案（既有檔案一律不覆寫，並列出略過的檔案）
 
 範本規則：
-  - 檔名與內容中的 {{app}}、{{App}}、{{PREFIX}}、{{TaskName}}、{{description}}、{{company}} 會被替換
+  - 檔名與內容中的 {{app}}、{{App}}、{{PREFIX}}、{{TaskName}}、{{description}}、{{company}}、{{date}}（今天，CHANGELOG 用）會被替換
   - 含 {{#sqlserver}} … {{/sqlserver}}、{{#oracle}} … {{/oracle}} 的「整行」是條件區塊標記：
     選用該資料庫時保留區塊內容（標記行刪除），否則整個區塊刪除
   - 原檔有 UTF-8 BOM 就保留（.ps1 必須有）；requirements*.txt 必須是純 ASCII
@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "template"
@@ -149,7 +150,7 @@ def build_values(args: argparse.Namespace) -> tuple[dict[str, str], set[str]]:
     if unknown:
         raise ScaffoldError(f"--db 不認得：{', '.join(sorted(unknown))}（可用 sqlserver、oracle、none）")
     values = {"app": app, "App": title, "PREFIX": prefix, "TaskName": task,
-              "description": desc, "company": company}
+              "description": desc, "company": company, "date": date.today().isoformat()}
     return values, dbs
 
 

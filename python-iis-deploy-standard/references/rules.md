@@ -8,7 +8,7 @@
 |---|---|---|
 | DECL-01 | 根目錄有格式正確的 `deployment.json`，`standard` 為 `"1.2"` | 必過 |
 | DECL-02 | `application` 為小寫英數加連字號 | 必過 |
-| DECL-03 | `version` 為 `主.次.修`，且 `CHANGELOG.md` 有此版本 | 必過 |
+| DECL-03 | `version` 為 `主.次.修`（不加 `v`、後綴、前導零），且 `CHANGELOG.md` 最上面一節就是此版本 | 必過 |
 | DECL-04 | `type`、`web.framework`、`web.entry`、`services[].kind` 合法；`include` 的項目都存在 | 必過 |
 | DECL-05 | `web.scheduling` 不是 `split` 時需登記例外 | 必過・可例外 |
 | DECL-06 | `python` 為 `3.x` | 必過 |
@@ -102,9 +102,17 @@ PATH-03 最常見的原因：開發用的 SQLite 預設放在專案資料夾、F
 
 部署時（伺服器上，不符合就停止部署、線上版本不受影響）：服務帳號不可是超級使用者或 owner、不可有 `CREATEDB`／`CREATEROLE`／`BYPASSRLS`、不屬於 `pg_read_all_data` 等全域角色、不可在資料庫或 Schema 建立物件、對表沒有 `TRUNCATE`／`TRIGGER`／`REFERENCES`；migration 帳號可 `SET ROLE` 成 owner 但不繼承；Migration 之後所有物件的 owner 是 owner，且服務帳號讀得到每一張表。
 
+## 版本號（`references/versioning.md`，skill 自我檢查）
+
+| 規則 | 要求 | 等級 |
+|---|---|---|
+| VER-01 | 這一版比 `CHANGELOG.md` 的上一版大，且沒有重複的版本標題（部署過的版號不可重複使用） | 必過 |
+| VER-02 | `CHANGELOG.md` 最上面一節的標題是 `## <版本> - <yyyy-MM-dd>` | 警告 |
+| VER-03 | 進版幅度與 `migrations.compatibility` 相符：`restore-plan` 進主版號、`backward-compatible` 至少進次版號 | 警告・可人工確認 |
+
 ## 誤判時
 
-靠掃描程式碼推測的規則（上表標「推測」，以及 DB-03～DB-08、PATH-01、PATH-02、PKG-07、SSO-01、SSO-02、AUTH-10）可能誤判。確認程式沒有問題後，在 `deployment.json` 加：
+靠掃描程式碼推測的規則（上表標「推測」，以及 DB-03～DB-08、VER-03、PATH-01、PATH-02、PKG-07、SSO-01、SSO-02、AUTH-10）可能誤判。確認程式沒有問題後，在 `deployment.json` 加：
 
 ```json
 "reviewed": [ { "rule": "ARCH-05", "file": "myapp/report.py", "note": "執行緒只用來平行查詢，請求結束前就會 join", "by": "K12345" } ]

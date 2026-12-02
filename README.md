@@ -13,6 +13,7 @@
 - PostgreSQL 的 `database` 宣告（資料庫、Schema、owner／rw／ro／migrator／服務帳號）；Migration 先 `SET ROLE` 成 owner、程式不建立帳號或改授權（開發時用 SQLite 也要宣告，正式環境一律 PostgreSQL）
 - 每張資料表與每個欄位都要有中文註解（Migration 裡的 `COMMENT ON`，規則 `DB-08`）
 - 新增的資料庫權限角色也要有中文備註（`COMMENT ON ROLE`，寫在交給 DBA 的建置 SQL，不寫在 Migration）
+- 統一的進版規則與 `CHANGELOG.md` 格式：`主.次.修`，不相容進主版號、新功能或向後相容的資料庫變更進次版號、修 bug 進修訂號；部署過的版號不可重複使用；上線後打 Git 標籤 `v<版本>`（排程打包 skill 也套用同一套規則）
 
 完成後 Agent 會用附的檢查腳本自我檢查，再請你在 Windows 上用 IIS 部署助手做最終檢查。
 

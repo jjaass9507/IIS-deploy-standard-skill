@@ -9,7 +9,7 @@
 | `standard` | ✓ | 固定 `"1.2"` |
 | `application` | ✓ | 系統名稱：小寫英數加連字號（`power-bill-agent`）。會成為網址路徑 `/<application>` 與伺服器上的目錄名稱 |
 | `displayName` | | 顯示用的中文名稱 |
-| `version` | ✓ | `主.次.修`（`1.4.0`）。`CHANGELOG.md` 必須有這個版本 |
+| `version` | ✓ | `主.次.修`（`1.4.0`），進哪一碼依 `references/versioning.md`。`CHANGELOG.md` 最上面一節必須是這個版本 |
 | `python` | ✓ | 與部署機相同的 Python 版本，`"3.12"` |
 | `type` | ✓ | `"web"`、`"services"` 或 `"web+services"` |
 | `web.framework` | 網站 | `"wsgi"`（Waitress）或 `"asgi"`（Uvicorn） |
@@ -148,4 +148,5 @@
 - `include` 列了 `tests`、`.env`、`frontend`（整個前端原始碼）→ 只列執行需要的程式；前端用 `web.frontend`。
 - `selfTest.env` 連正式資料庫 → 檢查工具會在同仁的電腦上啟動程式，請用本機可用的設定。
 - `version` 改了但 `CHANGELOG.md` 沒寫 → 兩邊要一起更新。
+- 有資料庫變更卻只進修訂號，或測試時改了內容卻沿用同一個版號重新打包 → 依 `references/versioning.md` 進版。
 - 把 `exceptions` 當成略過檢查的方法 → 例外會出現在每一份檢查報告與 Release 包裡，並且有期限。

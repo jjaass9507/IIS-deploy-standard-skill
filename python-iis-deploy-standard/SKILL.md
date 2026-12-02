@@ -50,7 +50,7 @@ D:\WebServices\<系統名稱>\
 | 檔案 | 重點 |
 |---|---|
 | `deployment.json` | 專案宣告。欄位與範例見 `references/deployment-json.md` |
-| `CHANGELOG.md` | 每個版本一節；必須出現 `deployment.json` 的 `version` |
+| `CHANGELOG.md` | 每個版本一節，最新的在最上面，標題 `## <版本> - <yyyy-MM-dd>`；最上面一節等於 `deployment.json` 的 `version`。格式見 `references/versioning.md` |
 | `requirements.lock` | 所有套件（含間接相依）以 `==` 固定；只能有英文字元；不可有 `-e`、本機路徑、git 網址。建議附 `--hash` |
 | `.env.example` | 列出所有設定 key（開發者自己的 `.env` 有的項目這裡都要有），不含真實密碼；要有 `AUTH_MODE`、`AUTH_SSO_ENABLED` |
 | `.gitignore` | 排除 `.env`（開發者自己的設定，可能含開發用密碼）、`.venv`、`node_modules`、執行時產生的資料 |
@@ -147,7 +147,23 @@ D:\WebServices\<系統名稱>\
 - 新增的資料庫權限角色（上表的角色、報表帳號，以及系統另外需要的群組或帳號）也都要有**中文備註**，用 `COMMENT ON ROLE` 寫進資料庫：所屬系統、用途、可否登入、權限範圍、申請人或負責單位。角色由 DBA 建立，所以備註寫在交給 DBA 的建置 SQL 裡，緊接在 `CREATE ROLE` 之後；程式與 Migration 裡不寫 `COMMENT ON ROLE`（屬於 DB-04）。請 DBA 新增角色時，連同備註一起列給使用者。寫法見 `references/code-patterns.md` §12。
 - 程式碼一律寫完整名稱（`<schema>.<table>`）或依賴服務帳號的 `search_path`；不要改整個資料庫的 `search_path`。
 
-### 8. 完成前自我檢查
+### 8. 版本號與修訂紀錄
+
+每次要部署（測試或正式環境）都要進版，規則見 `references/versioning.md`：
+
+| 進哪一碼 | 什麼時候 |
+|---|---|
+| 主版號 `X.0.0` | 不相容的變更：Migration 宣告 `restore-plan`、移除功能或網址、操作流程大改 |
+| 次版號 `x.Y.0` | 新增功能；向後相容的資料庫變更（`backward-compatible`） |
+| 修訂號 `x.y.Z` | 修 bug、調整文字樣式、更新套件，沒有資料庫變更 |
+
+- 版號只寫在 `deployment.json`，程式從 `APP_VERSION` 讀；不加 `v`、不加 `-rc` 之類的後綴；測試與正式環境用同一個版號。
+- 部署過的版號不可重複使用：內容有改就進版，版號只能往上。
+- 同時在 `CHANGELOG.md` 最上面加一節，分類用：新增／修改／修正／移除／資料庫／安全性。
+- 正式環境部署完成後，請使用者打 Git 標籤 `v<版本>`。
+- 決定不了進哪一碼時，列出這一版的變更和你的建議，由使用者決定。
+
+### 9. 完成前自我檢查
 
 執行 skill 附的檢查腳本，它涵蓋部署助手的大部分靜態規則：
 
@@ -162,6 +178,7 @@ python <skill 路徑>/scripts/self_check.py <專案資料夾>
 ## 修改既有專案時
 
 - 先跑 `self_check.py` 取得差距清單，再逐項修，不要一次重寫。
+- 修改後要部署時就要進版（§8）；既有的 `CHANGELOG.md` 不必改寫舊紀錄，從這一版開始用新格式。
 - 保留開發機原本的行為：環境變數沒設定時維持原來的預設位置，開發者的習慣不受影響。
 - 既有系統暫時做不到的項目，可以在 `deployment.json` 的 `exceptions` 登記（理由、風險、負責人、改善計畫、期限）。這是給使用者決定的事：列出你建議登記例外的項目和原因，由使用者確認，不要自行替他們填負責人或期限。
 - 舊的部署腳本（NSSM、工作排程器、手寫的 `web.config`）不再需要；提醒使用者可以移除，但不要沒問就刪。
@@ -177,5 +194,6 @@ python <skill 路徑>/scripts/self_check.py <專案資料夾>
 
 - `references/deployment-json.md`：`deployment.json` 每個欄位與三種類型的完整範例。寫或改宣告檔時讀。
 - `references/code-patterns.md`：Flask、FastAPI、Django 的設定載入、子路徑、`/health`、`/version`、登入、SSO 權杖、背景服務的程式碼。寫程式時讀對應的段落。
+- `references/versioning.md`：進版規則、`CHANGELOG.md` 格式、Git 標籤。決定版號或寫修訂紀錄時讀。
 - `references/rules.md`：部署助手的全部規則、等級與判定方式。使用者貼上檢查結果（例如 `PATH-01`）要你修時讀。
 - `assets/sample-app/`：通過全部檢查的最小範例（Flask 網站＋一個背景服務）。新專案的起點。

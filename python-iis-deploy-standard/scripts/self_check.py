@@ -99,15 +99,7 @@ class Checker:
         app = m.get("application") or ""
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", app):
             self.add(ERROR, "DECL-02", f'application 為 "{app}"', "小寫英數加連字號，例如 power-bill-agent", "deployment.json")
-        version = m.get("version") or ""
-        if not re.fullmatch(r"\d+\.\d+\.\d+", version):
-            self.add(ERROR, "DECL-03", f'version 為 "{version}"', "使用 主.次.修，例如 1.4.0", "deployment.json")
-        else:
-            changelog = self.read("CHANGELOG.md")
-            if changelog is None:
-                self.add(ERROR, "DECL-03", "沒有 CHANGELOG.md", f"新增 CHANGELOG.md，寫上 {version} 的修訂內容")
-            elif version not in changelog:
-                self.add(ERROR, "DECL-03", f"CHANGELOG.md 沒有提到 {version}", "加上這一版的條目", "CHANGELOG.md")
+        self.versioning(m)
         problems = []
         kind = m.get("type")
         if kind not in ("web", "services", "web+services"):
@@ -351,6 +343,73 @@ class Checker:
                 self.add(DECLARE, "HLTH-04", f"服務 {name} 沒有 lastSuccess", "說明如何取得最後成功時間（狀態檔或端點）", "deployment.json")
             if service.get("scheduled") and not (service.get("dedup") and service.get("catchUp")):
                 self.add(DECLARE, "SVC-03", f"排程服務 {name} 沒有 dedup／catchUp", "說明如何防止重複執行，以及停機後如何補跑", "deployment.json")
+
+    # ---- 版本號與修訂紀錄（references/versioning.md） -------------------------------
+    VERSION = re.compile(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)")
+    CHANGELOG_HEADING = re.compile(r"^##\s+\[?v?(?P<version>\d+\.\d+\.\d+)\]?(?P<rest>.*)$")
+
+    @staticmethod
+    def changelog_headings(text):
+        """CHANGELOG.md 的版本標題，由上而下：[(版本, 標題後面的文字, 行號)]。"""
+        result = []
+        for number, line in enumerate(text.splitlines(), 1):
+            match = Checker.CHANGELOG_HEADING.match(line.strip())
+            if match:
+                result.append((match.group("version"), match.group("rest").strip(), number))
+        return result
+
+    def versioning(self, m):
+        version = m.get("version") or ""
+        if not self.VERSION.fullmatch(version):
+            self.add(ERROR, "DECL-03", f'version 為 "{version}"', "使用 主.次.修（不加 v、不加後綴、不補零），例如 1.4.0；見 references/versioning.md", "deployment.json")
+            return
+        changelog = self.read("CHANGELOG.md")
+        if changelog is None:
+            self.add(ERROR, "DECL-03", "沒有 CHANGELOG.md", f"新增 CHANGELOG.md，最上面寫 ## {version} - yyyy-MM-dd 與這一版的修訂內容")
+            return
+        headings = self.changelog_headings(changelog)
+        if not headings:
+            self.add(ERROR, "DECL-03", "CHANGELOG.md 沒有版本標題", f"加上 ## {version} - yyyy-MM-dd", "CHANGELOG.md")
+            return
+        top, rest, line = headings[0]
+        if top != version:
+            self.add(ERROR, "DECL-03", f"CHANGELOG.md 最上面一節是 {top}，但 deployment.json 的 version 是 {version}",
+                     "最新的版本放最上面，且與 version 一致", f"CHANGELOG.md 第 {line} 行")
+            return
+        date_match = re.fullmatch(r"[-–—]\s*(\d{4}-\d{2}-\d{2})", rest)
+        valid_date = False
+        if date_match:
+            try:
+                date.fromisoformat(date_match.group(1))
+                valid_date = True
+            except ValueError:
+                pass
+        if not valid_date:
+            self.add(WARNING, "VER-02", f"CHANGELOG.md 的 {top} 標題沒有正確的日期（目前為「{rest or '無'}」）",
+                     f"寫成 ## {version} - yyyy-MM-dd（預計或實際上正式環境的日期）", f"CHANGELOG.md 第 {line} 行")
+        seen = {}
+        for v, _, n in headings:
+            if v in seen:
+                self.add(ERROR, "VER-01", f"CHANGELOG.md 的 {v} 出現兩次（第 {seen[v]}、{n} 行）",
+                         "部署過的版號不可重複使用；內容有改就進版", "CHANGELOG.md")
+                return
+            seen[v] = n
+        if len(headings) < 2:
+            return
+        current = tuple(int(x) for x in version.split("."))
+        previous_text = headings[1][0]
+        previous = tuple(int(x) for x in previous_text.split("."))
+        if current <= previous:
+            self.add(ERROR, "VER-01", f"這一版 {version} 沒有比上一版 {previous_text} 大",
+                     "版號只能往上；回滾是切回舊版的部署包，不是把版號改回去", "deployment.json")
+            return
+        compatibility = (m.get("migrations") or {}).get("compatibility")
+        if compatibility == "restore-plan" and current[0] == previous[0]:
+            self.add(WARNING, "VER-03", f"Migration 宣告 restore-plan（不相容），但版號只從 {previous_text} 進到 {version}",
+                     f"不相容的變更進主版號（{previous[0] + 1}.0.0）；確實不需要時在 reviewed 登記 VER-03 並說明", "deployment.json")
+        elif compatibility == "backward-compatible" and current[:2] == previous[:2]:
+            self.add(WARNING, "VER-03", f"這一版有資料庫變更（backward-compatible），但只進修訂號（{previous_text} → {version}）",
+                     f"有資料庫變更至少進次版號（{previous[0]}.{previous[1] + 1}.0）；若本版其實沒有資料庫變更，把 compatibility 改回 none", "deployment.json")
 
     def migrations(self, m):
         migration = m.get("migrations")

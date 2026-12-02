@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""「排程打包」專案靜態檢查（對照規範 §5、§6、§8～§11、§14）。
+"""「排程打包」專案靜態檢查（對照規範 §5（含 §5.1 版本號）、§6、§8～§11、§14）。
 
 用法：
   python check_project.py <專案資料夾> [--app <套件名>] [--strict] [--json]
@@ -20,6 +20,7 @@ import json
 import re
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 ERROR, WARNING = "必須修正", "警告"
@@ -71,11 +72,51 @@ class Checker:
         if not tests:
             self.add(ERROR, "STRUCT-03", "tests/ 沒有 test_*.py（建置腳本會先跑單元測試，規範 §6.5）", "tests/")
         init = self.text(f"{a}/__init__.py") or ""
-        if not re.search(r'^__version__\s*=\s*["\']\d+\.\d+\.\d+["\']', init, re.M):
-            self.add(ERROR, "STRUCT-04", '__init__.py 需要 __version__ = "x.y.z"（建置時寫入 exe 版本與 zip 檔名）',
+        version = re.search(r'^__version__\s*=\s*["\']((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))["\']', init, re.M)
+        if not version:
+            self.add(ERROR, "STRUCT-04", '__init__.py 需要 __version__ = "x.y.z"（主.次.修，不加後綴；建置時寫入 exe 版本與 zip 檔名）',
                      f"{a}/__init__.py")
+        else:
+            self.check_version(version.group(1))
         if (self.root / "sql").is_dir() is False:
             self.add(WARNING, "STRUCT-05", "沒有 sql/ 資料夾（DDL、預建資料、權限範本）；確實不需要可忽略", "sql/")
+
+    # ------------------------------------------------------------------ 版本號 §5.1
+    def check_version(self, version: str) -> None:
+        text = self.text("CHANGELOG.md")
+        if text is None:
+            self.add(ERROR, "STRUCT-06", f"缺少 CHANGELOG.md（最上面寫 ## {version} - yyyy-MM-dd，規範 §5.1）", "CHANGELOG.md")
+            return
+        headings = []
+        for number, line in enumerate(text.splitlines(), 1):
+            m = re.match(r"^##\s+\[?v?(\d+\.\d+\.\d+)\]?(.*)$", line.strip())
+            if m:
+                headings.append((m.group(1), m.group(2).strip(), number))
+        if not headings or headings[0][0] != version:
+            top = headings[0][0] if headings else "（沒有版本標題）"
+            self.add(ERROR, "STRUCT-06", f"CHANGELOG.md 最上面一節是 {top}，但 __version__ 是 {version}（規範 §5.1）", "CHANGELOG.md")
+            return
+        valid = False
+        m = re.fullmatch(r"[-–—]\s*(\d{4}-\d{2}-\d{2})", headings[0][1])
+        if m:
+            try:
+                date.fromisoformat(m.group(1))
+                valid = True
+            except ValueError:
+                pass
+        if not valid:
+            self.add(WARNING, "VER-02", f"CHANGELOG.md 的 {version} 標題要寫成 ## {version} - yyyy-MM-dd（規範 §5.1）",
+                     f"CHANGELOG.md 第 {headings[0][2]} 行")
+        seen: dict[str, int] = {}
+        for v, _, n in headings:
+            if v in seen:
+                self.add(ERROR, "VER-01", f"{v} 出現兩次（第 {seen[v]}、{n} 行）；部署過的版號不可重複使用（規範 §5.1）", "CHANGELOG.md")
+                return
+            seen[v] = n
+        if len(headings) > 1:
+            previous = headings[1][0]
+            if tuple(map(int, version.split("."))) <= tuple(map(int, previous.split("."))):
+                self.add(ERROR, "VER-01", f"這一版 {version} 沒有比上一版 {previous} 大；版號只能往上（規範 §5.1）", "CHANGELOG.md")
 
     # ------------------------------------------------------------------ 編碼 §5
     def check_encoding(self) -> None:

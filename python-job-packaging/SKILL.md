@@ -70,6 +70,7 @@ python <skill>/scripts/scaffold.py <專案資料夾> --app meter_sync --db sqlse
 | `deploy/register_task.ps1` | `-IntervalMinutes` 預設值；執行上限必須小於間隔 |
 | `tests/` | 為 `collect()`／`write()` 補單元測試：只用標準函式庫、以假物件模擬資料庫，不連線 |
 | `sql/` | DDL、預建資料、授權範本，每句可獨立執行（DBeaver） |
+| `CHANGELOG.md` | 依規範 §5.1 寫這一版的內容；版號與 `__version__` 一致 |
 | `deploy/README.md`、`deploy/DEV_TEST.md` | 依規範 §14 填入專案內容，**尤其回滾步驟的具體 SQL／設定** |
 
 有診斷需求（「讀不到資料」）或補跑需求時，依規範 §6.3 建議加診斷命令與 `run --cycle <時間>`。
@@ -112,6 +113,7 @@ FAQ 沒有的新問題：解決後把「現象／原因／處理」補進 `refer
 - `requirements*.txt`：**只用 ASCII**（註解寫英文）。`requirements-build.txt` 固定 `nuitka>=4.2,<5`。
 - `*.py`、`*.md`、`*.sql`：UTF-8。
 - Python 3.11～3.13 64 位元（3.12 優先）；單元測試只用標準函式庫。
+- 版號：每次部署都進版（`主.次.修`，不加後綴；不相容進主版號、新功能或 `sql/`／`.env` 新增進次版號、修 bug 進修訂號），改 `__version__` 並在 `CHANGELOG.md` 最上面加 `## <版本> - <yyyy-MM-dd>` 一節；部署過的版號不可重複使用；上線後請使用者打 Git 標籤 `v<版本>`。詳見規範 §5.1。
 - 新套件的隱藏相依：先編譯，用編譯版實際跑 `selfcheck --db` 與 dryrun，缺什麼補什麼；不要列入 `array`、`sys`、`time` 等內建模組。
 
 ## 檔案
