@@ -8,7 +8,7 @@
 |---|---|---|
 | DECL-01 | 根目錄有格式正確的 `deployment.json`，`standard` 為 `"1.2"` | 必過 |
 | DECL-02 | `application` 為小寫英數加連字號 | 必過 |
-| DECL-03 | `version` 為 `主.次.修`，且 `CHANGELOG.md` 有此版本 | 必過 |
+| DECL-03 | `version` 為 `主.次.修`（不加 `v`、後綴、前導零），且 `CHANGELOG.md` 最上面一節就是此版本 | 必過 |
 | DECL-04 | `type`、`web.framework`、`web.entry`、`services[].kind` 合法；`include` 的項目都存在 | 必過 |
 | DECL-05 | `web.scheduling` 不是 `split` 時需登記例外 | 必過・可例外 |
 | DECL-06 | `python` 為 `3.x` | 必過 |
@@ -87,9 +87,32 @@ PATH-03 最常見的原因：開發用的 SQLite 預設放在專案資料夾、F
 | MIG-02 | Migration 指令加 `--help`（或 `checkArgs`）可以執行 | 警告 |
 | TEST-01 | 有 `tests/` 且 pytest 全部通過 | 警告 |
 
+## PostgreSQL（《PostgreSQL 資料庫權限與管理標準 v1.0》）
+
+| 規則 | 要求 | 等級 |
+|---|---|---|
+| DB-01 | 用 PostgreSQL 或開發用 SQLite 時宣告 `database`（正式環境一律 PostgreSQL）；Schema、角色名稱正確且五個角色互不相同；`sharedWrites` 有核准紀錄 | 宣告／必過 |
+| DB-02 | `.env.example` 的 `DATABASE_URL` 不是 `postgres`、owner 或 migrator | 必過 |
+| DB-03 | 有 Migration 時，程式碼中有 `SET ROLE`（建表前切成 owner） | 必過・推測 |
+| DB-04 | 程式與 Migration 沒有 `CREATE/ALTER/DROP ROLE`、`COMMENT ON ROLE`、`CREATE SCHEMA`、`OWNER TO`、`... ON DATABASE`、`REASSIGN OWNED`、`DROP OWNED`、`ALTER SYSTEM`（新增角色與其中文備註寫在交給 DBA 的建置 SQL，見 `code-patterns.md` §12） | 必過・推測 |
+| DB-05 | `GRANT` 只授予本系統 `_rw`／`_ro`，不含 `ALL`、`TRUNCATE`、`CREATE`、`TRIGGER`、`REFERENCES`，不授予角色成員資格 | 必過・推測 |
+| DB-06 | 不建立或修改其他 Schema 的物件；不寫入未列在 `sharedWrites` 的共用表 | 必過・推測 |
+| DB-07 | 新表不用 `SERIAL` | 警告・推測 |
+| DB-08 | Migration 建立的本系統資料表與每個欄位都有中文註解（`COMMENT ON TABLE`／`COMMENT ON COLUMN`，Alembic 用 `comment=`）；整個專案一起看，後面的 Migration 補上也算；`IS NULL` 視為移除。對其他 Schema 的表下 `COMMENT ON` 屬於 DB-06 | 警告・推測 |
+
+部署時（伺服器上，不符合就停止部署、線上版本不受影響）：服務帳號不可是超級使用者或 owner、不可有 `CREATEDB`／`CREATEROLE`／`BYPASSRLS`、不屬於 `pg_read_all_data` 等全域角色、不可在資料庫或 Schema 建立物件、對表沒有 `TRUNCATE`／`TRIGGER`／`REFERENCES`；migration 帳號可 `SET ROLE` 成 owner 但不繼承；Migration 之後所有物件的 owner 是 owner，且服務帳號讀得到每一張表。
+
+## 版本號（`references/versioning.md`，skill 自我檢查）
+
+| 規則 | 要求 | 等級 |
+|---|---|---|
+| VER-01 | 這一版比 `CHANGELOG.md` 的上一版大，且沒有重複的版本標題（部署過的版號不可重複使用） | 必過 |
+| VER-02 | `CHANGELOG.md` 最上面一節的標題是 `## <版本> - <yyyy-MM-dd>` | 警告 |
+| VER-03 | 進版幅度與 `migrations.compatibility` 相符：`restore-plan` 進主版號、`backward-compatible` 至少進次版號 | 警告・可人工確認 |
+
 ## 誤判時
 
-靠掃描程式碼推測的規則（上表標「推測」，以及 PATH-01、PATH-02、PKG-07、SSO-01、SSO-02、AUTH-10）可能誤判。確認程式沒有問題後，在 `deployment.json` 加：
+靠掃描程式碼推測的規則（上表標「推測」，以及 DB-03～DB-08、VER-03、PATH-01、PATH-02、PKG-07、SSO-01、SSO-02、AUTH-10）可能誤判。確認程式沒有問題後，在 `deployment.json` 加：
 
 ```json
 "reviewed": [ { "rule": "ARCH-05", "file": "myapp/report.py", "note": "執行緒只用來平行查詢，請求結束前就會 join", "by": "K12345" } ]

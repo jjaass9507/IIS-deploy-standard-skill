@@ -352,6 +352,109 @@ if __name__ == "__main__":
 url = os.environ.get("MIGRATION_DATABASE_URL") or os.environ["DATABASE_URL"]   # 部署時由工具提供 migration 帳號
 ```
 
+使用 PostgreSQL 時，建表前要在**同一條連線**切換成 owner（《PostgreSQL 資料庫權限與管理標準》§05、§06）。Alembic 寫在 `migrations/env.py`：
+
+```python
+# migrations/env.py（只列出要改的部分）
+import os
+from sqlalchemy import create_engine, text, pool
+
+def run_migrations_online():
+    url = os.environ.get("MIGRATION_DATABASE_URL") or os.environ["DATABASE_URL"]
+    owner = os.environ.get("DATABASE_OWNER_ROLE")            # 例如 powerbill_owner；開發機可不設
+    engine = create_engine(url, poolclass=pool.NullPool)
+    with engine.connect() as connection:
+        if owner:
+            # 角色名稱不能用參數綁定，先確認是單純的識別字再組 SQL
+            if not owner.replace("_", "").isalnum():
+                raise ValueError("DATABASE_OWNER_ROLE 只能包含英數與底線")
+            connection.execute(text(f'SET ROLE "{owner}"'))
+        context.configure(connection=connection, target_metadata=target_metadata,
+                          version_table_schema=os.environ.get("DATABASE_SCHEMA"))   # alembic_version 也放在系統 Schema
+        with context.begin_transaction():
+            context.run_migrations()
+```
+
+自寫的 Migration 腳本（psycopg）：
+
+```python
+with psycopg.connect(url, autocommit=False) as conn:
+    if owner:
+        conn.execute(sql.SQL("SET ROLE {}").format(sql.Identifier(owner)))
+    apply_pending(conn)      # 建表一律寫 <schema>.<table>，主鍵用 GENERATED ALWAYS AS IDENTITY
+```
+
+- 不在 Migration 裡 `CREATE ROLE`、`GRANT ... TO <登入帳號>`、`ALTER ... OWNER TO`；新表的授權由 DBA 設定的預設權限自動套用。
+- `.env.example` 加上 `DATABASE_OWNER_ROLE`（與 `DATABASE_SCHEMA`，有用到時）；`DATABASE_URL` 的範例帳號寫服務帳號（`<prefix>_svc`）。
+
 - 可重複執行（已套用的不重做），成功結束碼 0、失敗非 0。
 - 支援 `--help`（argparse 預設就有），檢查工具會用它確認指令能啟動；否則在 `migrations.checkArgs` 指定。
 - `MIGRATION_DATABASE_URL` 不寫進 `.env`。
+
+## 11. 資料表與欄位註解（DB-08）
+
+每張本系統的表與每個欄位都要有中文註解，寫進資料庫，不是只寫在程式或文件裡。
+
+**純 SQL Migration**：建表後緊接著寫，或集中在一支註解 Migration。
+
+```sql
+CREATE TABLE demo_person (
+    account      VARCHAR(64)  PRIMARY KEY,
+    display_name VARCHAR(120) NOT NULL DEFAULT '',
+    roles        JSONB        NOT NULL DEFAULT '[]',
+    updated_at   TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
+COMMENT ON TABLE  demo_person              IS '平台人員與權限：以工號為主鍵；角色由系統管理員指派，不取自 AD 群組';
+COMMENT ON COLUMN demo_person.account      IS '工號（主鍵）';
+COMMENT ON COLUMN demo_person.display_name IS '顯示姓名（儲存時從員工資料表帶入的快照）';
+COMMENT ON COLUMN demo_person.roles        IS '角色清單（JSON）：viewer 檢視者／operator 操作人員／admin 系統管理員';
+COMMENT ON COLUMN demo_person.updated_at   IS '最後修改時間（UTC）';
+```
+
+**Alembic**：`comment=` 會產生 `COMMENT ON`。
+
+```python
+op.create_table(
+    "demo_person",
+    sa.Column("account", sa.String(64), primary_key=True, comment="工號（主鍵）"),
+    sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False, comment="最後修改時間（UTC）"),
+    comment="平台人員與權限：以工號為主鍵",
+)
+op.add_column("demo_person", sa.Column("email", sa.String(200), comment="Email（通知收件用）"))
+```
+
+SQLAlchemy 模型也加上 `comment=`（`Column(..., comment=...)`、`__table_args__ = {"comment": ...}`），autogenerate 才會帶出來。
+
+寫法：
+
+- 寫**意義**，不是重複欄位名：單位（kW、秒）、時區（UTC／台北）、代碼值各代表什麼、JSON 裡放什麼、`''`／`NULL` 代表什麼、關聯到哪張表的哪個欄位（`所屬事件（demo_event.id）`）、是否只新增不修改。
+- 重複的說明（流水號、建立時間、修改者、版本號）寫成同一句，整個系統一致。表很多時，可以把註解集中在一個 Python 檔，由它產生註解 Migration 與資料字典，並用測試確認每個欄位都有註解（GMS 監控平台的 `schema_comments.py` 就是這樣做）。
+- 既有表沒有註解：新增一支 Migration 補上，不改已經套用過的 Migration。補不完的可以先在 `reviewed` 登記 `DB-08`，寫明預計補齊的時間。
+- 改欄位意義時同一支 Migration 一起改註解；`DROP COLUMN` 不必另外處理。
+- 只寫本系統 Schema 的表。共用表（例如 `base.kh_ad_employees`）的註解由該表的負責單位維護，平台下 `COMMENT ON` 會被 DB-06 擋下。
+- SQLite（開發環境）不支援 `COMMENT ON`：SQL 檔分開 PostgreSQL 與 SQLite 時，PostgreSQL 版要有；Alembic 的 `comment=` 在 SQLite 會被忽略，不影響執行。
+
+## 12. 資料庫角色備註
+
+新增的權限角色（`_owner`、`_rw`、`_ro`、`_migrator`、`_svc`、`_report`，或系統另外需要的群組／帳號）都要有中文備註，讓 DBA 在 `\du+`、pgAdmin 看得出這個角色屬於誰、做什麼用。
+
+角色由 DBA 建立，備註寫在**交給 DBA 的建置 SQL**，緊接在 `CREATE ROLE` 之後，不寫在程式或 Migration（`COMMENT ON ROLE` 需要角色管理權限，Migration 帳號沒有，自我檢查會列為 DB-04）：
+
+```sql
+CREATE ROLE powerbill_owner    NOLOGIN;
+COMMENT ON ROLE powerbill_owner    IS '電費系統（powerbill）：擁有 Schema 與所有表，不可登入；只供 migrator SET ROLE 使用';
+CREATE ROLE powerbill_rw       NOLOGIN;
+COMMENT ON ROLE powerbill_rw       IS '電費系統（powerbill）：讀寫群組，對本系統 Schema 的表 SELECT/INSERT/UPDATE/DELETE';
+CREATE ROLE powerbill_ro       NOLOGIN;
+COMMENT ON ROLE powerbill_ro       IS '電費系統（powerbill）：唯讀群組，對本系統 Schema 的表 SELECT';
+CREATE ROLE powerbill_migrator LOGIN NOINHERIT;
+COMMENT ON ROLE powerbill_migrator IS '電費系統（powerbill）：部署時執行 Migration 的登入帳號，可 SET ROLE powerbill_owner，不繼承權限';
+CREATE ROLE powerbill_svc      LOGIN;
+COMMENT ON ROLE powerbill_svc      IS '電費系統（powerbill）：網站與背景服務的連線帳號，屬於 powerbill_rw；.env 的 DATABASE_URL 使用';
+```
+
+寫法：
+
+- 每則備註都包含：所屬系統（中文名稱與 Schema）、用途、可否登入、權限範圍；有需要時加上申請人或負責單位、申請單號。
+- 系統額外需要的角色（例如給其他系統讀取的唯讀帳號）請使用者向 DBA 申請時，把 `CREATE ROLE` 與 `COMMENT ON ROLE` 一起列出；不要替使用者編造申請人或單號。
+- 角色用途或權限改變時，請 DBA 一併更新備註。

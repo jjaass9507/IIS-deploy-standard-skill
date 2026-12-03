@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Python 部署標準 v1.2 自我檢查（靜態）。
+"""Python 部署標準 v1.2 與 PostgreSQL 資料庫權限標準 v1.0 自我檢查（靜態）。
 
 用法：python self_check.py <專案資料夾> [--json]
 
@@ -89,6 +89,7 @@ class Checker:
         self.auth(m, sources)
         self.services(m)
         self.migrations(m)
+        self.database(m)
         self.apply_overrides(m)
         return self.findings
 
@@ -98,15 +99,7 @@ class Checker:
         app = m.get("application") or ""
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", app):
             self.add(ERROR, "DECL-02", f'application 為 "{app}"', "小寫英數加連字號，例如 power-bill-agent", "deployment.json")
-        version = m.get("version") or ""
-        if not re.fullmatch(r"\d+\.\d+\.\d+", version):
-            self.add(ERROR, "DECL-03", f'version 為 "{version}"', "使用 主.次.修，例如 1.4.0", "deployment.json")
-        else:
-            changelog = self.read("CHANGELOG.md")
-            if changelog is None:
-                self.add(ERROR, "DECL-03", "沒有 CHANGELOG.md", f"新增 CHANGELOG.md，寫上 {version} 的修訂內容")
-            elif version not in changelog:
-                self.add(ERROR, "DECL-03", f"CHANGELOG.md 沒有提到 {version}", "加上這一版的條目", "CHANGELOG.md")
+        self.versioning(m)
         problems = []
         kind = m.get("type")
         if kind not in ("web", "services", "web+services"):
@@ -351,6 +344,73 @@ class Checker:
             if service.get("scheduled") and not (service.get("dedup") and service.get("catchUp")):
                 self.add(DECLARE, "SVC-03", f"排程服務 {name} 沒有 dedup／catchUp", "說明如何防止重複執行，以及停機後如何補跑", "deployment.json")
 
+    # ---- 版本號與修訂紀錄（references/versioning.md） -------------------------------
+    VERSION = re.compile(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)")
+    CHANGELOG_HEADING = re.compile(r"^##\s+\[?v?(?P<version>\d+\.\d+\.\d+)\]?(?P<rest>.*)$")
+
+    @staticmethod
+    def changelog_headings(text):
+        """CHANGELOG.md 的版本標題，由上而下：[(版本, 標題後面的文字, 行號)]。"""
+        result = []
+        for number, line in enumerate(text.splitlines(), 1):
+            match = Checker.CHANGELOG_HEADING.match(line.strip())
+            if match:
+                result.append((match.group("version"), match.group("rest").strip(), number))
+        return result
+
+    def versioning(self, m):
+        version = m.get("version") or ""
+        if not self.VERSION.fullmatch(version):
+            self.add(ERROR, "DECL-03", f'version 為 "{version}"', "使用 主.次.修（不加 v、不加後綴、不補零），例如 1.4.0；見 references/versioning.md", "deployment.json")
+            return
+        changelog = self.read("CHANGELOG.md")
+        if changelog is None:
+            self.add(ERROR, "DECL-03", "沒有 CHANGELOG.md", f"新增 CHANGELOG.md，最上面寫 ## {version} - yyyy-MM-dd 與這一版的修訂內容")
+            return
+        headings = self.changelog_headings(changelog)
+        if not headings:
+            self.add(ERROR, "DECL-03", "CHANGELOG.md 沒有版本標題", f"加上 ## {version} - yyyy-MM-dd", "CHANGELOG.md")
+            return
+        top, rest, line = headings[0]
+        if top != version:
+            self.add(ERROR, "DECL-03", f"CHANGELOG.md 最上面一節是 {top}，但 deployment.json 的 version 是 {version}",
+                     "最新的版本放最上面，且與 version 一致", f"CHANGELOG.md 第 {line} 行")
+            return
+        date_match = re.fullmatch(r"[-–—]\s*(\d{4}-\d{2}-\d{2})", rest)
+        valid_date = False
+        if date_match:
+            try:
+                date.fromisoformat(date_match.group(1))
+                valid_date = True
+            except ValueError:
+                pass
+        if not valid_date:
+            self.add(WARNING, "VER-02", f"CHANGELOG.md 的 {top} 標題沒有正確的日期（目前為「{rest or '無'}」）",
+                     f"寫成 ## {version} - yyyy-MM-dd（預計或實際上正式環境的日期）", f"CHANGELOG.md 第 {line} 行")
+        seen = {}
+        for v, _, n in headings:
+            if v in seen:
+                self.add(ERROR, "VER-01", f"CHANGELOG.md 的 {v} 出現兩次（第 {seen[v]}、{n} 行）",
+                         "部署過的版號不可重複使用；內容有改就進版", "CHANGELOG.md")
+                return
+            seen[v] = n
+        if len(headings) < 2:
+            return
+        current = tuple(int(x) for x in version.split("."))
+        previous_text = headings[1][0]
+        previous = tuple(int(x) for x in previous_text.split("."))
+        if current <= previous:
+            self.add(ERROR, "VER-01", f"這一版 {version} 沒有比上一版 {previous_text} 大",
+                     "版號只能往上；回滾是切回舊版的部署包，不是把版號改回去", "deployment.json")
+            return
+        compatibility = (m.get("migrations") or {}).get("compatibility")
+        if compatibility == "restore-plan" and current[0] == previous[0]:
+            self.add(WARNING, "VER-03", f"Migration 宣告 restore-plan（不相容），但版號只從 {previous_text} 進到 {version}",
+                     f"不相容的變更進主版號（{previous[0] + 1}.0.0）；確實不需要時在 reviewed 登記 VER-03 並說明", "deployment.json")
+        elif compatibility == "backward-compatible" and current[:2] == previous[:2]:
+            self.add(WARNING, "VER-03", f"這一版有資料庫變更（backward-compatible），但只進修訂號（{previous_text} → {version}）",
+                     f"有資料庫變更至少進次版號（{previous[0]}.{previous[1] + 1}.0）；若本版其實沒有資料庫變更，把 compatibility 改回 none", "deployment.json")
+
     def migrations(self, m):
         migration = m.get("migrations")
         if migration is None:
@@ -365,6 +425,293 @@ class Checker:
         elif not migration.get("notes"):
             self.add(DECLARE, "MIG-01", "migrations.notes 沒有填寫", "說明本版的資料庫變更，以及舊版程式為何仍可運作（或還原計畫）", "deployment.json")
 
+    # ------------------------------------------------------------ PostgreSQL（docs/09、PostgreSQL 標準 v1.0）
+    DB_DRIVERS = ("psycopg", "psycopg2", "psycopg2-binary", "psycopg-binary", "asyncpg", "pg8000")
+    IDENT = re.compile(r"[a-z_][a-z0-9_]{0,62}")
+    DBA_ONLY = re.compile(r"\b(CREATE|ALTER|DROP)\s+(ROLE|USER|GROUP)\b|\bCOMMENT\s+ON\s+ROLE\b|\bREASSIGN\s+OWNED\b|\bDROP\s+OWNED\b|\b(CREATE|ALTER|DROP)\s+DATABASE\b"
+                          r"|\bALTER\s+SYSTEM\b|\bREVOKE\b.*\bON\s+DATABASE\b|\bGRANT\b.*\bON\s+DATABASE\b|\bOWNER\s+TO\b|\bCREATE\s+SCHEMA\b"
+                          r"|\bDROP\s+SCHEMA\b|\bCREATE\s+EXTENSION\b|\bpg_terminate_backend\b", re.I)
+    GRANT = re.compile(r"\bGRANT\s+(?P<privs>.+?)\s+ON\s+(?P<obj>.+?)\s+TO\s+(?P<to>[^;\"')]+)", re.I)
+    MEMBERSHIP = re.compile(r"\bGRANT\s+\"?[A-Za-z_][\w$]*\"?\s+TO\s+", re.I)
+    BROAD = re.compile(r"\b(ALL|TRUNCATE|CREATE|TRIGGER|REFERENCES|MAINTAIN)\b", re.I)
+    DDL = re.compile(r"\b(CREATE(\s+OR\s+REPLACE)?|ALTER|DROP)\s+(TABLE|VIEW|MATERIALIZED\s+VIEW|SEQUENCE|FUNCTION|PROCEDURE|TYPE|TRIGGER|INDEX(\s+CONCURRENTLY)?)\s+"
+                     r"(IF\s+(NOT\s+)?EXISTS\s+)?\"?(?P<s>[A-Za-z_]\w*)\"?\.\"?(?P<t>[A-Za-z_]\w*)", re.I)
+    DML = re.compile(r"\b(INSERT\s+INTO|UPDATE|DELETE\s+FROM|TRUNCATE(\s+TABLE)?)\s+\"?(?P<s>[A-Za-z_]\w*)\"?\.\"?(?P<t>[A-Za-z_]\w*)", re.I)
+    SYSTEM_SCHEMAS = {"pg_catalog", "information_schema", "pg_temp"}
+
+    def template_values(self, m):
+        text = self.read(m.get("configTemplate") or ".env.example") or ""
+        values = {}
+        for line in text.splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                key, value = line.split("=", 1)
+                values[key.strip()] = value.strip().strip('"').strip("'")
+        return values
+
+    def database_sources(self):
+        """會下 SQL 的檔案：Python（含 migration 版本檔）與 .sql，不含測試；略過註解行。"""
+        result = []
+        for path in self.packaged_files():
+            rel = path.relative_to(self.root).as_posix()
+            parts = rel.split("/")
+            if path.suffix not in (".py", ".sql") or "tests" in parts or "__pycache__" in parts or path.name.startswith("test_"):
+                continue
+            try:
+                lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+            except OSError:
+                continue
+            result.append((rel, ["" if l.lstrip().startswith(("#", "--")) else l for l in lines]))
+        return result
+
+    def database(self, m):
+        db = m.get("database")
+        lock = (self.read("requirements.lock") or "").lower()
+        values = self.template_values(m)
+        # 部門正式環境一律使用 PostgreSQL；SQLite 只用於開發與檢查，所以用到 SQLite 也要宣告 database
+        urls = [values.get("DATABASE_URL", ""), str(((m.get("selfTest") or {}).get("env") or {}).get("DATABASE_URL") or "")]
+        uses_db = any(re.search(rf"^{re.escape(d)}==", lock, re.M) for d in self.DB_DRIVERS + ("aiosqlite",)) \
+            or any(u.lower().startswith(("postgres", "sqlite")) for u in urls) \
+            or self.grep(self.python_sources(), r"^\s*(import|from)\s+(sqlite3|aiosqlite)\b|sqlite(\+\w+)?://", re.I)
+        if db is None:
+            if uses_db:
+                self.add(DECLARE, "DB-01", "專案使用資料庫（PostgreSQL 或開發用的 SQLite），但 deployment.json 沒有 database 區段",
+                         '加上 "database": {"name": "CIM", "schema": "<系統 schema>", "prefix": "<角色前綴>"}（見 references/deployment-json.md）', "deployment.json")
+            return
+        prefix = db.get("prefix") or ""
+        roles_cfg = db.get("roles") or {}
+
+        def role(key, suffix):
+            return roles_cfg.get(key) or (prefix + suffix if prefix else "")
+        roles = {"owner": role("owner", "_owner"), "rw": role("rw", "_rw"), "ro": role("ro", "_ro"),
+                 "migrator": role("migrator", "_migrator"), "service": role("service", "_svc")}
+        schema = db.get("schema") or ""
+        problems = []
+        if db.get("engine", "postgresql") != "postgresql":
+            problems.append(f'engine 為 "{db.get("engine")}"（目前只支援 postgresql）')
+        if not db.get("name"):
+            problems.append("沒有 name（資料庫名稱）")
+        if not self.IDENT.fullmatch(schema):
+            problems.append(f'schema 為 "{schema}"（小寫英數與底線）')
+        elif schema in ("public", "base") or schema.startswith("pg_"):
+            problems.append(f"schema 不可為 {schema}")
+        if not all(roles.values()):
+            problems.append("沒有 prefix，也沒有在 roles 指定全部角色名稱")
+        else:
+            problems += [f'角色 {k} 為 "{v}"（小寫英數與底線）' for k, v in roles.items() if not self.IDENT.fullmatch(v)]
+            if len(set(roles.values())) < len(roles):
+                problems.append("owner、rw、ro、migrator、service 必須是不同的角色")
+        for table in (db.get("sharedReads") or []) + (db.get("sharedWrites") or []):
+            if not re.fullmatch(r"[a-z_][a-z0-9_]*\.[a-z_][a-z0-9_]*", table or ""):
+                problems.append(f'共用資料表 "{table}" 需寫成 schema.table')
+        if db.get("sharedWrites") and not db.get("sharedWritesApproval"):
+            problems.append("有 sharedWrites 但沒有 sharedWritesApproval（DBA 的核准紀錄）")
+        if problems:
+            self.add(ERROR, "DB-01", "；".join(problems), "修正 deployment.json 的 database", "deployment.json")
+            return
+
+        match = re.match(r"^[a-z][a-z0-9+.-]*://([^:@/\s]+)(:[^@]*)?@", values.get("DATABASE_URL", ""), re.I)
+        if match and match.group(1).lower() in ("postgres", roles["owner"], roles["migrator"]):
+            self.add(ERROR, "DB-02", f"設定範本的 DATABASE_URL 使用 {match.group(1)} 連線",
+                     f"網站與服務改用 {roles['service']}；owner 不可登入，migration 帳號只在部署時輸入", m.get("configTemplate") or ".env.example")
+
+        sources = self.database_sources()
+        migration = m.get("migrations") or {}
+        if migration.get("args") and not self.grep(sources, r"\bSET\s+(SESSION\s+|LOCAL\s+)?ROLE\b", re.I):
+            self.add(ERROR, "DB-03", "有 Migration，但程式碼中找不到 SET ROLE",
+                     f"Migration 連線後、建表前執行 SET ROLE {roles['owner']}（見 references/code-patterns.md §10）")
+        hit = self.grep(sources, self.DBA_ONLY.pattern, re.I)
+        if hit:
+            self.add(ERROR, "DB-04", hit, "建立帳號（含角色備註 COMMENT ON ROLE）、密碼、Schema、Owner 與資料庫層級的變更由 DBA 執行；從程式移除，改請使用者交給 DBA")
+        allowed = {roles["rw"].lower(), roles["ro"].lower()}
+        writable = {t.lower() for t in db.get("sharedWrites") or []}
+        grant_hit = other_hit = None
+        for rel, lines in sources:
+            for number, line in enumerate(lines, 1):
+                where = f"{rel} 第 {number} 行：{line.strip()[:140]}"
+                g = self.GRANT.search(line)
+                if not grant_hit:
+                    if g:
+                        to = g.group("to")
+                        targets = [t.strip().split(" ")[0].lower() for t in to.replace('"', "").split(",") if t.strip()]
+                        if self.BROAD.search(g.group("privs")) or (not re.search(r"[{%:]", to) and any(t not in allowed for t in targets)):
+                            grant_hit = where
+                    elif self.MEMBERSHIP.search(line):
+                        grant_hit = where
+                if not other_hit:
+                    d = self.DDL.search(line)
+                    w = self.DML.search(line)
+                    c = self.COMMENT_ON.search(line)
+                    c_parts = c.group("name").replace('"', "").lower().split(".") if c else []
+                    if d and d.group("s").lower() != schema and d.group("s").lower() not in self.SYSTEM_SCHEMAS:
+                        other_hit = where
+                    elif c and len(c_parts) == (2 if c.group("kind").upper() == "TABLE" else 3) and c_parts[0] != schema:
+                        other_hit = where   # 共用表（例如 base 的員工表）的註解不歸本系統改
+                    elif w and w.group("s").lower() != schema and w.group("s").lower() not in self.SYSTEM_SCHEMAS:
+                        table = f'{w.group("s")}.{w.group("t")}'.lower()
+                        if table not in writable and not table.endswith(".kh_ad_employees"):
+                            other_hit = where
+        if grant_hit:
+            self.add(ERROR, "DB-05", grant_hit, f"只授予 {roles['rw']}（SELECT/INSERT/UPDATE/DELETE）與 {roles['ro']}（SELECT）；不給 ALL、TRUNCATE、CREATE，不授予登入帳號或 PUBLIC")
+        if other_hit:
+            self.add(ERROR, "DB-06", other_hit, f"只修改本系統 Schema（{schema}）；共用資料要寫入時列在 sharedWrites 並附 DBA 核准")
+        serial = self.grep(sources, r"\b(BIG|SMALL)?SERIAL\b")
+        if serial:
+            self.add(WARNING, "DB-07", serial, "新表改用 GENERATED ALWAYS AS IDENTITY")
+        missing, where = self.comment_coverage(sources, schema)
+        if missing:
+            shown = "、".join(missing[:8]) + (f" 等 {len(missing)} 項" if len(missing) > 8 else "")
+            self.add(WARNING, "DB-08", f"{where}；沒有中文註解：{shown}",
+                     "每張表、每個欄位都用 COMMENT ON TABLE／COMMENT ON COLUMN 寫中文說明（Alembic 用 comment=）；"
+                     "既有表新增一支 Migration 補上（見 references/code-patterns.md §11）")
+
+    # ---- DB-08：資料表與欄位註解 ------------------------------------------------
+    CREATE_TABLE = re.compile(r"\bCREATE\s+(?:UNLOGGED\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?P<name>(?:\"?\w+\"?\.)?\"?\w+\"?)\s*\(", re.I)
+    ADD_COLUMN = re.compile(r"\bALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?(?P<name>(?:\"?\w+\"?\.)?\"?\w+\"?)\s+ADD\s+(?:COLUMN\s+)?(?:IF\s+NOT\s+EXISTS\s+)?\"?(?P<col>\w+)\"?", re.I)
+    DROP_COLUMN = re.compile(r"\bALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?(?P<name>(?:\"?\w+\"?\.)?\"?\w+\"?)\s+DROP\s+(?:COLUMN\s+)?(?:IF\s+EXISTS\s+)?\"?(?P<col>\w+)\"?", re.I)
+    RENAME = re.compile(r"\bALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?(?P<name>(?:\"?\w+\"?\.)?\"?\w+\"?)\s+RENAME\s+"
+                        r"(?:(?:COLUMN\s+)?\"?(?P<old>\w+)\"?\s+)?TO\s+\"?(?P<new>\w+)\"?", re.I)
+    DROP_TABLE = re.compile(r"\bDROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?P<name>(?:\"?\w+\"?\.)?\"?\w+\"?)", re.I)
+    COMMENT_ON = re.compile(r"\bCOMMENT\s+ON\s+(?P<kind>TABLE|COLUMN)\s+(?P<name>[\w\".]+)\s+IS\s+(?P<null>NULL\b)?", re.I)
+    NOT_COLUMN = {"constraint", "primary", "unique", "foreign", "check", "exclude", "like"}
+    ALEMBIC_CALL = re.compile(r"\b(?:op\.)?(?P<fn>create_table|add_column)\(\s*[\"'](?P<name>\w+)[\"']")
+    COLUMN_CALL = re.compile(r"\b(?:sa\.)?Column\(\s*[\"'](?P<col>\w+)[\"']")
+
+    @staticmethod
+    def _balanced(text, start):
+        """text[start] 是左括號；回傳括號內的內容（略過字串裡的括號）。"""
+        depth, quote, i = 0, None, start
+        while i < len(text):
+            ch = text[i]
+            if quote:
+                if ch == quote:
+                    quote = None
+            elif ch in "'\"":
+                quote = ch
+            elif ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    return text[start + 1:i]
+            i += 1
+        return text[start + 1:]
+
+    @staticmethod
+    def _split_top(body):
+        parts, depth, quote, current = [], 0, None, []
+        for ch in body:
+            if quote:
+                quote = None if ch == quote else quote
+            elif ch in "'\"":
+                quote = ch
+            elif ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+            elif ch == "," and depth == 0:
+                parts.append("".join(current))
+                current = []
+                continue
+            current.append(ch)
+        parts.append("".join(current))
+        return [p.strip() for p in parts if p.strip()]
+
+    def comment_coverage(self, sources, schema):
+        """本系統 Migration 建立的表與欄位，有沒有對應的 COMMENT ON（或 Alembic 的 comment=）。
+
+        整個專案一起看：舊 Migration 建表、新 Migration 補註解也算有。回傳 (缺少的項目, 第一個缺少處)。"""
+        def bare(name):
+            parts = name.replace('"', "").lower().split(".")
+            return parts
+
+        tables, order, where = {}, [], {}
+        commented_tables, commented_columns = set(), set()
+
+        def own(parts):
+            return len(parts) == 1 or parts[0] == schema
+
+        for rel, lines in sorted(sources, key=lambda s: s[0]):   # 依路徑排序：後面的 Migration 蓋過前面的
+            # 去掉行尾的 -- 註解（保留換行，行號不變）；整行註解 database_sources 已清掉
+            text = re.sub(r"--[^\n]*", "", "\n".join(lines))
+            line_of = lambda pos: text.count("\n", 0, pos) + 1  # noqa: E731
+            for m in self.CREATE_TABLE.finditer(text):
+                parts = bare(m.group("name"))
+                if not own(parts):
+                    continue
+                body = self._balanced(text, m.end() - 1)
+                columns = [p.split()[0].strip('"').lower() for p in self._split_top(body)
+                           if p.split() and p.split()[0].strip('"').lower() not in self.NOT_COLUMN]
+                table = parts[-1]
+                if table not in tables:
+                    order.append(table)
+                    where[table] = f"{rel} 第 {line_of(m.start())} 行"
+                tables.setdefault(table, [])
+                tables[table] += [c for c in columns if c not in tables[table]]
+            for m in self.ADD_COLUMN.finditer(text):
+                parts, col = bare(m.group("name")), m.group("col").lower()
+                if own(parts) and col not in self.NOT_COLUMN and parts[-1] in tables and col not in tables[parts[-1]]:
+                    tables[parts[-1]].append(col)
+            for m in self.DROP_COLUMN.finditer(text):
+                parts, col = bare(m.group("name")), m.group("col").lower()
+                if parts[-1] in tables and col in tables[parts[-1]]:
+                    tables[parts[-1]].remove(col)
+            for m in self.RENAME.finditer(text):
+                table = bare(m.group("name"))[-1]
+                if table not in tables:
+                    continue
+                if m.group("old"):   # RENAME COLUMN a TO b
+                    old, new = m.group("old").lower(), m.group("new").lower()
+                    tables[table] = [new if c == old else c for c in tables[table]]
+                else:                # RENAME TO new_table
+                    new = m.group("new").lower()
+                    tables[new] = tables.pop(table)
+                    order[order.index(table)] = new
+                    where[new] = where.pop(table)
+            for m in self.DROP_TABLE.finditer(text):
+                tables.pop(bare(m.group("name"))[-1], None)
+            for m in self.COMMENT_ON.finditer(text):
+                parts = bare(m.group("name"))
+                target = commented_tables if m.group("kind").upper() == "TABLE" else commented_columns
+                key = parts[-1] if target is commented_tables else ".".join(parts[-2:])
+                (target.discard if m.group("null") else target.add)(key)
+            # Alembic：op.create_table("t", sa.Column("c", ..., comment="..."), comment="...")
+            for m in self.ALEMBIC_CALL.finditer(text):
+                body = self._balanced(text, text.index("(", m.start()))
+                table = m.group("name").lower()
+                if m.group("fn") == "create_table":
+                    if table not in tables:
+                        order.append(table)
+                        where[table] = f"{rel} 第 {line_of(m.start())} 行"
+                    tables.setdefault(table, [])
+                stripped = body
+                for c in self.COLUMN_CALL.finditer(body):
+                    col_body = self._balanced(body, body.index("(", c.start()))
+                    col = c.group("col").lower()
+                    tables.setdefault(table, [])
+                    if col not in tables[table]:
+                        tables[table].append(col)
+                    if re.search(r"\bcomment\s*=", col_body):
+                        commented_columns.add(f"{table}.{col}")
+                    stripped = stripped.replace(col_body, "")
+                if m.group("fn") == "create_table" and re.search(r"\bcomment\s*=", stripped):
+                    commented_tables.add(table)
+            for m in re.finditer(r"\b(?:op\.)?create_table_comment\(\s*[\"'](\w+)[\"']", text):
+                commented_tables.add(m.group(1).lower())
+
+        missing, first = [], None
+        for table in order:
+            if table not in tables:
+                continue
+            gaps = ([f"{table}（表）"] if table not in commented_tables else []) + \
+                   [f"{table}.{c}" for c in tables[table] if f"{table}.{c}" not in commented_columns]
+            if gaps and first is None:
+                first = where[table]
+            missing += gaps
+        return missing, first
+
+    REVIEWABLE_ERRORS = {"DB-03", "DB-04", "DB-05", "DB-06"}   # 推測性規則：確認無誤後可用 reviewed 排除
+
     def apply_overrides(self, m):
         today = date.today().isoformat()
         exceptions = {e.get("rule"): e for e in m.get("exceptions") or []
@@ -375,7 +722,7 @@ class Checker:
             if finding["rule"] in exceptions and finding["rule"] in can_except and finding["level"] == ERROR:
                 finding["level"] = "已核准例外"
                 finding["fix"] = f'例外至 {exceptions[finding["rule"]]["until"]}'
-            elif finding["rule"] in reviewed and finding["level"] == WARNING:
+            elif finding["rule"] in reviewed and (finding["level"] == WARNING or (finding["level"] == ERROR and finding["rule"] in self.REVIEWABLE_ERRORS)):
                 finding["level"] = "已人工確認"
 
 
@@ -392,7 +739,7 @@ def main(argv):
     if "--json" in argv:
         print(json.dumps({"blocking": len(blocking), "findings": findings}, ensure_ascii=False, indent=2))
         return 1 if blocking else 0
-    print(f"===== 部署標準 v1.2 自我檢查（靜態）：{root.name} =====")
+    print(f"===== 部署標準 v1.2／資料庫標準 v1.0 自我檢查（靜態）：{root.name} =====")
     for level in (ERROR, DECLARE, WARNING, "已核准例外", "已人工確認"):
         items = [f for f in findings if f["level"] == level]
         if not items:
