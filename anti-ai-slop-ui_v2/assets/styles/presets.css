@@ -1,122 +1,216 @@
-/* Scope a preset to the app root or one preview. Tokens are consumed by the app's own components. */
-[data-ui-style="mineral-editorial"] {
-  --ui-canvas: #f1f2ed;
+/*
+ * Anti-AI-Slop UI v2 — Six Redesigned Visual Presets
+ * Scope a preset to the app root (e.g. <html data-ui-style="porcelain-atelier">)
+ * or an individual preview container. All 6 palettes satisfy WCAG AA (>= 4.5:1)
+ * and avoid both 1st-gen (indigo/purple/pill soup) and 2nd-gen (cream+serif+sage) AI tells.
+ */
+
+/* 1. 白瓷工坊 — Light · Mineral Porcelain & Architectural Catalog */
+[data-ui-style="porcelain-atelier"] {
+  --ui-canvas: #eff1ec;
   --ui-surface: #ffffff;
-  --ui-header: #12161b;
-  --ui-header-ink: #f5f5ef;
-  --ui-ink: #14171a;
-  --ui-muted: #505950;
-  --ui-line: #adb5a9;
-  --ui-action: #164e78;
+  --ui-surface-subtle: #e5e8e1;
+  --ui-header: #13171c;
+  --ui-header-ink: #f3f4ef;
+  --ui-header-border: #13171c;
+  --ui-ink: #14181c;
+  --ui-ink-secondary: #374048;
+  --ui-muted: #555f68;
+  --ui-line: #cfd4ca;
+  --ui-line-strong: #14181c;
+  --ui-action: #134c75;
+  --ui-action-hover: #0d3857;
   --ui-action-ink: #ffffff;
-  --ui-alert-bg: #fff1e4;
-  --ui-alert-ink: #853a1f;
-  --ui-radius: 7px;
+  --ui-accent-soft: #e6f0f7;
+  --ui-ok-dot: #15804b;
+  --ui-warn-bg: #fef3dc;
+  --ui-warn-ink: #7c3f00;
+  --ui-warn-border: #e6c27a;
+  --ui-alert-bg: #fdecec;
+  --ui-alert-ink: #9f1c1c;
+  --ui-alert-border: #ebb2b2;
+  --ui-shadow: 0 1px 2px rgba(20, 24, 28, 0.05), 0 6px 16px -6px rgba(20, 24, 28, 0.08);
+  --ui-radius: 8px;
+  --ui-radius-sm: 4px;
   --ui-stroke: 1px;
   --ui-space: 18px;
-  --ui-title-track: -.035em;
+  --ui-title-track: -0.03em;
   --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --ui-display: var(--ui-font);
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
 }
 
-[data-ui-style="engineering-blueprint"] {
-  --ui-canvas: #091b32;
-  --ui-surface: #102744;
-  --ui-header: #0c203b;
-  --ui-header-ink: #e5f6ff;
-  --ui-ink: #e5f6ff;
-  --ui-muted: #a9c7dc;
-  --ui-line: #477aa0;
-  --ui-action: #7cd9fa;
-  --ui-action-ink: #0a1d2d;
-  --ui-alert-bg: #453520;
-  --ui-alert-ink: #ffda91;
-  --ui-radius: 0px;
+/* 2. 精密儀器 — Light · Anodized Aluminum & Tactile Hardware Panel */
+[data-ui-style="braun-instrument"] {
+  --ui-canvas: #e6e8ea;
+  --ui-surface: #f8f9fa;
+  --ui-surface-subtle: #dcdfe3;
+  --ui-header: #f8f9fa;
+  --ui-header-ink: #1b1f23;
+  --ui-header-border: #1b1f23;
+  --ui-ink: #1b1f23;
+  --ui-ink-secondary: #3b424a;
+  --ui-muted: #505862;
+  --ui-line: #b8bfc7;
+  --ui-line-strong: #1b1f23;
+  --ui-action: #b83714;
+  --ui-action-hover: #942b0e;
+  --ui-action-ink: #ffffff;
+  --ui-accent-soft: #fbece7;
+  --ui-ok-dot: #117a48;
+  --ui-warn-bg: #fcf0d2;
+  --ui-warn-ink: #744200;
+  --ui-warn-border: #dfb867;
+  --ui-alert-bg: #fce6e6;
+  --ui-alert-ink: #9b1c1c;
+  --ui-alert-border: #e8a8a8;
+  --ui-shadow: 0 1px 0 #b8bfc7, 0 2px 6px rgba(27, 31, 35, 0.05);
+  --ui-radius: 4px;
+  --ui-radius-sm: 2px;
   --ui-stroke: 1px;
-  --ui-space: 15px;
-  --ui-title-track: .02em;
-  --ui-font: "IBM Plex Mono", Consolas, "Noto Sans TC", monospace;
-  --ui-display: var(--ui-font);
-  --ui-canvas-pattern: linear-gradient(#7cd9fa24 1px, transparent 1px), linear-gradient(90deg, #7cd9fa24 1px, transparent 1px);
-  --ui-pattern-size: 16px 16px;
+  --ui-space: 14px;
+  --ui-title-track: -0.015em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
 }
 
-[data-ui-style="swiss-grid"] {
-  --ui-canvas: #ffffff;
+/* 3. 金石帳簿 — Light · Archival Pine Ledger & High-Density Analysis */
+[data-ui-style="ledger-folio"] {
+  --ui-canvas: #f4f6f5;
   --ui-surface: #ffffff;
-  --ui-header: #ffffff;
-  --ui-header-ink: #121212;
-  --ui-ink: #121212;
-  --ui-muted: #4b4b4b;
-  --ui-line: #181818;
-  --ui-action: #a62123;
+  --ui-surface-subtle: #eaf0ee;
+  --ui-header: #12352c;
+  --ui-header-ink: #f0f7f4;
+  --ui-header-border: #12352c;
+  --ui-ink: #12201c;
+  --ui-ink-secondary: #2f453e;
+  --ui-muted: #4a6159;
+  --ui-line: #c5d2cd;
+  --ui-line-strong: #16382f;
+  --ui-action: #0f5c49;
+  --ui-action-hover: #0a4536;
   --ui-action-ink: #ffffff;
-  --ui-alert-bg: #fff0ed;
-  --ui-alert-ink: #862123;
-  --ui-radius: 0px;
-  --ui-stroke: 2px;
-  --ui-space: 13px;
-  --ui-title-track: -.025em;
-  --ui-font: "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
-  --ui-display: var(--ui-font);
-}
-
-[data-ui-style="field-industrial"] {
-  --ui-canvas: #eae6db;
-  --ui-surface: #fffaf0;
-  --ui-header: #efbb42;
-  --ui-header-ink: #231e14;
-  --ui-ink: #231e14;
-  --ui-muted: #5d5546;
-  --ui-line: #61574a;
-  --ui-action: #302c24;
-  --ui-action-ink: #ffffff;
-  --ui-alert-bg: #fce6a2;
-  --ui-alert-ink: #573b19;
-  --ui-radius: 3px;
-  --ui-stroke: 2px;
-  --ui-space: 17px;
-  --ui-title-track: 0;
-  --ui-font: "Barlow", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --ui-display: "Barlow Semi Condensed", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-}
-
-[data-ui-style="quiet-operations"] {
-  --ui-canvas: #121816;
-  --ui-surface: #1a2320;
-  --ui-header: #1a2320;
-  --ui-header-ink: #e5efea;
-  --ui-ink: #e5efea;
-  --ui-muted: #9cb1a8;
-  --ui-line: #4a6358;
-  --ui-action: #91d1b2;
-  --ui-action-ink: #12281e;
-  --ui-alert-bg: #483722;
-  --ui-alert-ink: #f9d6a4;
-  --ui-radius: 5px;
+  --ui-accent-soft: #e4f3ee;
+  --ui-ok-dot: #147a4c;
+  --ui-warn-bg: #fdf3dc;
+  --ui-warn-ink: #7a4200;
+  --ui-warn-border: #e5c47c;
+  --ui-alert-bg: #fdebec;
+  --ui-alert-ink: #961a28;
+  --ui-alert-border: #e6aeb5;
+  --ui-shadow: none;
+  --ui-radius: 2px;
+  --ui-radius-sm: 2px;
   --ui-stroke: 1px;
-  --ui-space: 16px;
-  --ui-title-track: -.02em;
+  --ui-space: 13px;
+  --ui-title-track: -0.02em;
+  --ui-font: "Source Sans 3", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Source Sans 3", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* 4. 海霧工單 — Light · Nordic Sea-Mist & Clinical Readability */
+[data-ui-style="harbor-slate"] {
+  --ui-canvas: #eaf0f4;
+  --ui-surface: #ffffff;
+  --ui-surface-subtle: #e0e9ef;
+  --ui-header: #ffffff;
+  --ui-header-ink: #102433;
+  --ui-header-border: #c3d2dd;
+  --ui-ink: #102433;
+  --ui-ink-secondary: #2e4759;
+  --ui-muted: #496173;
+  --ui-line: #c3d2dd;
+  --ui-line-strong: #184a68;
+  --ui-action: #0d5b7a;
+  --ui-action-hover: #08435b;
+  --ui-action-ink: #ffffff;
+  --ui-accent-soft: #e3f2f8;
+  --ui-ok-dot: #147c52;
+  --ui-warn-bg: #fef4de;
+  --ui-warn-ink: #7c4400;
+  --ui-warn-border: #e8c67e;
+  --ui-alert-bg: #fdecef;
+  --ui-alert-ink: #9b1c2c;
+  --ui-alert-border: #ebb1b9;
+  --ui-shadow: 0 2px 10px -2px rgba(16, 36, 51, 0.07);
+  --ui-radius: 10px;
+  --ui-radius-sm: 6px;
+  --ui-stroke: 1px;
+  --ui-space: 20px;
+  --ui-title-track: -0.015em;
   --ui-font: "Atkinson Hyperlegible Next", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --ui-display: var(--ui-font);
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
 }
 
-[data-ui-style="humanist-service"] {
-  --ui-canvas: #f1ebf2;
-  --ui-surface: #fffaff;
-  --ui-header: #fffaff;
-  --ui-header-ink: #3e2346;
-  --ui-ink: #3e2346;
-  --ui-muted: #644d6c;
-  --ui-line: #c5b2cd;
-  --ui-action: #65416d;
-  --ui-action-ink: #ffffff;
-  --ui-alert-bg: #f9e5eb;
-  --ui-alert-ink: #7b3450;
-  --ui-radius: 20px;
+/* 5. 玄武夜哨 — Dark · Deep Basalt & Low-Glare Control Room */
+[data-ui-style="obsidian-watch"] {
+  --ui-canvas: #0c0f14;
+  --ui-surface: #141922;
+  --ui-surface-subtle: #1b222e;
+  --ui-header: #080a0e;
+  --ui-header-ink: #edf2f7;
+  --ui-header-border: #2a3444;
+  --ui-ink: #edf2f7;
+  --ui-ink-secondary: #c1cbd6;
+  --ui-muted: #8c99a8;
+  --ui-line: #2a3444;
+  --ui-line-strong: #54657d;
+  --ui-action: #5ec2e6;
+  --ui-action-hover: #7cd0ee;
+  --ui-action-ink: #08131d;
+  --ui-accent-soft: rgba(94, 194, 230, 0.14);
+  --ui-ok-dot: #34c77b;
+  --ui-warn-bg: #382912;
+  --ui-warn-ink: #f7c96e;
+  --ui-warn-border: #785824;
+  --ui-alert-bg: #3d1a1f;
+  --ui-alert-ink: #ff9ca6;
+  --ui-alert-border: #8a3540;
+  --ui-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+  --ui-radius: 6px;
+  --ui-radius-sm: 4px;
   --ui-stroke: 1px;
-  --ui-space: 22px;
-  --ui-title-track: .005em;
-  --ui-font: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --ui-display: "Noto Serif TC", "Noto Serif CJK TC", "PMingLiU", serif;
+  --ui-space: 16px;
+  --ui-title-track: -0.02em;
+  --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: var(--ui-font);
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* 6. 熔爐銅印 — Dark · Warm Charcoal Foundry & Brass Telemetry */
+[data-ui-style="foundry-dark"] {
+  --ui-canvas: #141311;
+  --ui-surface: #1d1b18;
+  --ui-surface-subtle: #272420;
+  --ui-header: #100f0d;
+  --ui-header-ink: #f3efe8;
+  --ui-header-border: #3a352e;
+  --ui-ink: #f3efe8;
+  --ui-ink-secondary: #ccc5b8;
+  --ui-muted: #a39b8e;
+  --ui-line: #3a352e;
+  --ui-line-strong: #73695b;
+  --ui-action: #e5a43a;
+  --ui-action-hover: #f0b654;
+  --ui-action-ink: #1a1409;
+  --ui-accent-soft: rgba(229, 164, 58, 0.15);
+  --ui-ok-dot: #4cc98a;
+  --ui-warn-bg: #3c2d12;
+  --ui-warn-ink: #f5cb75;
+  --ui-warn-border: #7d5d24;
+  --ui-alert-bg: #401c1a;
+  --ui-alert-ink: #ffa39e;
+  --ui-alert-border: #8c3b36;
+  --ui-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+  --ui-radius: 3px;
+  --ui-radius-sm: 2px;
+  --ui-stroke: 1px;
+  --ui-space: 15px;
+  --ui-title-track: -0.01em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: var(--ui-font);
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
 }

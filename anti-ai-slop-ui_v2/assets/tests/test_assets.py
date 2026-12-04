@@ -1,6 +1,9 @@
-"""Check the links and portable SVG assets shipped with the skill."""
+"""Check the links, portable SVG assets, visual presets, contrast, and anti-slop compliance."""
 
+import json
 import re
+import subprocess
+import sys
 import unittest
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -10,7 +13,33 @@ from urllib.parse import urlsplit
 
 SKILL_DIR = Path(__file__).resolve().parents[2]
 ASSETS = SKILL_DIR / "assets"
+DEVIBE = SKILL_DIR / "scripts" / "devibe_scan.py"
+SLOP = SKILL_DIR / "scripts" / "slop_checker.py"
 SVG_NAMESPACE = "{http://www.w3.org/2000/svg}"
+
+
+def _relative_luminance(hex_color: str) -> float:
+    h = hex_color.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
+
+    def channel(v: float) -> float:
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+
+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+
+
+def _contrast_ratio(fg: str, bg: str) -> float:
+    l1, l2 = _relative_luminance(fg), _relative_luminance(bg)
+    return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+
+
+def _parse_presets(css_text: str) -> dict[str, dict[str, str]]:
+    presets: dict[str, dict[str, str]] = {}
+    for match in re.finditer(r'\[data-ui-style="([\w-]+)"\]\s*\{([^}]*)\}', css_text, re.S):
+        name, body = match.group(1), match.group(2)
+        tokens = dict(re.findall(r"(--[\w-]+)\s*:\s*([^;]+);", body))
+        presets[name] = {k: v.strip() for k, v in tokens.items()}
+    return presets
 
 
 class LocalLinks(HTMLParser):
@@ -68,9 +97,57 @@ class TestBundledAssets(unittest.TestCase):
     def test_visual_preview_covers_each_preset(self):
         preset_css = (ASSETS / "styles/presets.css").read_text(encoding="utf-8")
         preview = (ASSETS / "style-preview.html").read_text(encoding="utf-8")
+        guide = (SKILL_DIR / "references/visual-presets.md").read_text(encoding="utf-8")
         defined = re.findall(r'\[data-ui-style="([\w-]+)"\]', preset_css)
         shown = re.findall(r'data-ui-style="([\w-]+)"', preview)
         self.assertEqual(len(defined), 6)
         self.assertEqual(len(set(defined)), len(defined))
         self.assertCountEqual(shown, defined)
         self.assertIn('href="styles/presets.css"', preview)
+        for slug in defined:
+            with self.subTest(preset=slug):
+                self.assertIn(f"`{slug}`", guide)
+
+    def test_visual_presets_meet_wcag_aa_contrast(self):
+        preset_css = (ASSETS / "styles/presets.css").read_text(encoding="utf-8")
+        presets = _parse_presets(preset_css)
+        self.assertEqual(len(presets), 6)
+        pairs = (
+            ("--ui-ink", "--ui-canvas"),
+            ("--ui-ink", "--ui-surface"),
+            ("--ui-ink-secondary", "--ui-surface"),
+            ("--ui-muted", "--ui-surface"),
+            ("--ui-muted", "--ui-canvas"),
+            ("--ui-header-ink", "--ui-header"),
+            ("--ui-action-ink", "--ui-action"),
+            ("--ui-warn-ink", "--ui-warn-bg"),
+            ("--ui-alert-ink", "--ui-alert-bg"),
+        )
+        for name, tokens in presets.items():
+            for fg_key, bg_key in pairs:
+                with self.subTest(preset=name, pair=f"{fg_key}/{bg_key}"):
+                    self.assertIn(fg_key, tokens)
+                    self.assertIn(bg_key, tokens)
+                    ratio = _contrast_ratio(tokens[fg_key], tokens[bg_key])
+                    self.assertGreaterEqual(ratio, 4.5, f"{name} {fg_key}/{bg_key} contrast {ratio:.2f} < 4.5")
+
+    def test_visual_presets_and_preview_pass_strict_scanners(self):
+        for target in (ASSETS / "styles/presets.css", ASSETS / "style-preview.html"):
+            with self.subTest(scanner="devibe", target=target.name):
+                proc = subprocess.run(
+                    [sys.executable, str(DEVIBE), str(target), "--json", "--strict"],
+                    capture_output=True, text=True, check=False,
+                )
+                self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+                report = json.loads(proc.stdout)
+                self.assertEqual(report["vibe_score"], 0, report)
+            with self.subTest(scanner="slop_checker", target=target.name):
+                proc = subprocess.run(
+                    [sys.executable, str(SLOP), "--json", "--strict", str(target)],
+                    capture_output=True, text=True, check=False,
+                )
+                self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+                report = json.loads(proc.stdout)
+                self.assertEqual(report["overall"], "PASS", report)
+                self.assertEqual(report["summary"]["fail"], 0)
+                self.assertEqual(report["summary"]["warn"], 0)

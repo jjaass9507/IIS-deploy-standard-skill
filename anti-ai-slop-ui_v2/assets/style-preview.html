@@ -3,67 +3,306 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>六種預設視覺風格</title>
+  <title>六種非 AI Slop 預設視覺風格</title>
   <link rel="stylesheet" href="styles/presets.css">
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #eceff0; color: #17232a; font: 1rem/1.5 "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
-    main { width: min(77rem, calc(100% - 2rem)); margin: 0 auto; padding: 2.7rem 0; }
-    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; }
-    main > p { margin: .45rem 0 1.65rem; color: #3d515d; }
-    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; }
-    section { min-width: 0; }
-    h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+    body {
+      margin: 0;
+      background: #e9ecee;
+      color: #141c22;
+      font: 1rem/1.55 "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main { width: min(82rem, calc(100% - 2rem)); margin: 0 auto; padding: 2.5rem 0 3.5rem; }
+    .page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; border-bottom: 2px solid #141c22; padding-bottom: 1.1rem; margin-bottom: 1.4rem; }
+    h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.15; }
+    .lead { margin: 0.45rem 0 0; color: #40505b; max-width: 52rem; font-size: 0.95rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .toolbar button {
+      border: 1px solid #8a97a1;
+      background: #ffffff;
+      color: #141c22;
+      padding: 0.42rem 0.78rem;
+      border-radius: 5px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toolbar button[aria-pressed="true"] { background: #141c22; color: #ffffff; border-color: #141c22; }
+    .toolbar button:focus-visible { outline: 3px solid #134c75; outline-offset: 2px; }
+
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.65rem; }
+    .gallery.grayscale .example { filter: grayscale(1); }
+    .gallery.single { grid-template-columns: minmax(0, 1fr); max-width: 52rem; }
+    .gallery.single section[hidden] { display: none; }
+
+    .style-card { min-width: 0; }
+    .style-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .style-meta h2 { margin: 0; font-size: 1.08rem; letter-spacing: -0.015em; }
+    .style-meta code { font: 500 0.78rem/1 "IBM Plex Mono", Consolas, monospace; color: #3d4d58; background: #dde2e6; padding: 0.2rem 0.45rem; border-radius: 4px; }
+    .style-note { margin: 0 0 0.65rem; font-size: 0.84rem; color: #42525e; }
+
     .example {
       padding: var(--ui-space);
       background-color: var(--ui-canvas);
-      background-image: var(--ui-canvas-pattern, none);
-      background-size: var(--ui-pattern-size, auto);
       color: var(--ui-ink);
       font-family: var(--ui-font);
       border: 1px solid var(--ui-line);
+      border-radius: calc(var(--ui-radius) + 2px);
     }
-    .sheet { border: var(--ui-stroke) solid var(--ui-line); border-radius: var(--ui-radius); overflow: hidden; background: var(--ui-surface); }
-    .sheet header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; padding: calc(var(--ui-space) * .75) var(--ui-space); border-bottom: var(--ui-stroke) solid var(--ui-line); background: var(--ui-header); color: var(--ui-header-ink); }
-    h3 { margin: 0; font: bold 1.25rem/1.4 var(--ui-display); letter-spacing: var(--ui-title-track); }
-    .date { font-size: .85rem; font-variant-numeric: tabular-nums; }
-    .record { padding: var(--ui-space); }
-    .issue { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; margin: 0; }
-    .issue b { font: bold 1.05rem/1.4 var(--ui-display); }
-    .status { background: var(--ui-alert-bg); color: var(--ui-alert-ink); border-radius: calc(var(--ui-radius) * .55); padding: .13rem .5rem; font-size: .82rem; white-space: nowrap; }
-    .progress-values { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .7rem 0 .35rem; color: var(--ui-muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
-    meter { display: block; appearance: none; width: 100%; height: .45rem; overflow: hidden; background: var(--ui-line); border: none; border-radius: var(--ui-radius); }
-    meter::-webkit-meter-bar { background: var(--ui-line); border: 0; }
+    .sheet {
+      background: var(--ui-surface);
+      border: var(--ui-stroke) solid var(--ui-line);
+      border-radius: var(--ui-radius);
+      box-shadow: var(--ui-shadow);
+      overflow: hidden;
+    }
+    .sheet-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: calc(var(--ui-space) * 0.75) var(--ui-space);
+      background: var(--ui-header);
+      color: var(--ui-header-ink);
+      border-bottom: 2px solid var(--ui-header-border);
+    }
+    .sheet-title-group { display: flex; align-items: center; gap: 0.55rem; }
+    .sheet-code {
+      font-family: var(--ui-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.42rem;
+      border: 1px solid currentColor;
+      border-radius: var(--ui-radius-sm);
+      opacity: 0.88;
+    }
+    .sheet-head h3 { margin: 0; font: 700 1.08rem/1.3 var(--ui-display); letter-spacing: var(--ui-title-track); }
+    .sheet-date { font-family: var(--ui-mono); font-size: 0.78rem; opacity: 0.85; }
+
+    /* Single-row Tufte inline telemetry ledger */
+    .telemetry {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--ui-line);
+      border-bottom: var(--ui-stroke) solid var(--ui-line);
+    }
+    .telemetry-cell {
+      background: var(--ui-surface-subtle);
+      padding: 0.55rem var(--ui-space);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem;
+    }
+    .telemetry-label { font-size: 0.76rem; color: var(--ui-muted); }
+    .telemetry-val { font-family: var(--ui-mono); font-size: 0.92rem; font-weight: 700; color: var(--ui-ink); }
+
+    .records { padding: var(--ui-space); display: grid; gap: calc(var(--ui-space) * 0.75); }
+    .record-primary {
+      padding: calc(var(--ui-space) * 0.8);
+      border: var(--ui-stroke) solid var(--ui-line);
+      border-left: 3px solid var(--ui-line-strong);
+      border-radius: var(--ui-radius-sm);
+      background: var(--ui-surface);
+    }
+    .record-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.45rem; }
+    .record-top b { font: 700 0.98rem/1.35 var(--ui-display); color: var(--ui-ink); }
+    .pill-alert {
+      background: var(--ui-alert-bg);
+      color: var(--ui-alert-ink);
+      border: 1px solid var(--ui-alert-border);
+      border-radius: var(--ui-radius-sm);
+      padding: 0.12rem 0.48rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-warn {
+      background: var(--ui-warn-bg);
+      color: var(--ui-warn-ink);
+      border: 1px solid var(--ui-warn-border);
+      border-radius: var(--ui-radius-sm);
+      padding: 0.12rem 0.48rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .progress-values {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      margin: 0.65rem 0 0.35rem;
+      color: var(--ui-muted);
+      font-family: var(--ui-mono);
+      font-size: 0.79rem;
+    }
+    meter {
+      display: block;
+      appearance: none;
+      width: 100%;
+      height: 0.44rem;
+      overflow: hidden;
+      background: var(--ui-surface-subtle);
+      border: 1px solid var(--ui-line);
+      border-radius: var(--ui-radius-sm);
+    }
+    meter::-webkit-meter-bar { background: var(--ui-surface-subtle); border: 0; }
     meter::-webkit-meter-optimum-value { background: var(--ui-action); }
     meter::-moz-meter-bar { background: var(--ui-action); }
-    .sheet footer { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: center; margin-top: var(--ui-space); color: var(--ui-muted); font-size: .83rem; }
-    .action { border-radius: calc(var(--ui-radius) * .7); padding: .35rem .7rem; font-weight: bold; background: var(--ui-action); color: var(--ui-action-ink); }
-    @media (max-width: 50rem) { .gallery { grid-template-columns: minmax(0, 1fr); } }
+
+    /* Quiet normal row */
+    .record-quiet {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.6rem;
+      border-top: var(--ui-stroke) solid var(--ui-line);
+      font-size: 0.84rem;
+      color: var(--ui-ink-secondary);
+    }
+    .quiet-status { display: inline-flex; align-items: center; gap: 0.38rem; font-size: 0.78rem; color: var(--ui-muted); }
+    .ok-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ui-ok-dot); display: inline-block; }
+
+    .sheet-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding: calc(var(--ui-space) * 0.7) var(--ui-space);
+      border-top: var(--ui-stroke) solid var(--ui-line);
+      background: var(--ui-surface-subtle);
+      font-size: 0.8rem;
+      color: var(--ui-muted);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .btn-ghost {
+      border: var(--ui-stroke) solid var(--ui-line-strong);
+      background: transparent;
+      color: var(--ui-ink);
+      border-radius: var(--ui-radius-sm);
+      padding: 0.34rem 0.68rem;
+      font: 600 0.8rem/1.2 var(--ui-font);
+    }
+    .btn-primary {
+      border: 1px solid var(--ui-action);
+      background: var(--ui-action);
+      color: var(--ui-action-ink);
+      border-radius: var(--ui-radius-sm);
+      padding: 0.34rem 0.74rem;
+      font: 700 0.8rem/1.2 var(--ui-font);
+    }
+
+    @media (max-width: 56rem) {
+      .gallery { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 30rem) {
+      .telemetry { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>六種預設視覺風格</h1>
-    <p>同一頁型、同一筆 K8 工程資料。比較色彩、字體、邊界、間距及操作樣式。</p>
-    <div class="gallery">
-      <section><h2>礦物編輯</h2><div class="example" data-ui-style="mineral-editorial"></div></section>
-      <section><h2>工程藍圖</h2><div class="example" data-ui-style="engineering-blueprint"></div></section>
-      <section><h2>瑞士網格</h2><div class="example" data-ui-style="swiss-grid"></div></section>
-      <section><h2>現場工業</h2><div class="example" data-ui-style="field-industrial"></div></section>
-      <section><h2>深色監控</h2><div class="example" data-ui-style="quiet-operations"></div></section>
-      <section><h2>柔和服務</h2><div class="example" data-ui-style="humanist-service"></div></section>
+    <div class="page-head">
+      <div>
+        <h1>六種非 AI Slop 預設視覺風格</h1>
+        <p class="lead">同一版型骨架、同一筆 K8 建廠交付工作資料。對照畫布材質、明暗層次、字體配對、圓角密度與例外告警表現；若專案有自訂品牌方向，亦可以此為基準討論調整。</p>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="預覽檢視切換">
+        <button type="button" id="toggle-gray" aria-pressed="false">灰階檢視</button>
+        <button type="button" data-filter="all" aria-pressed="true">全部 6 款</button>
+        <button type="button" data-filter="light" aria-pressed="false">淺色 4 款</button>
+        <button type="button" data-filter="dark" aria-pressed="false">深色 2 款</button>
+      </div>
     </div>
+
+    <div class="gallery" id="gallery">
+      <section class="style-card" data-tone="light">
+        <div class="style-meta"><h2>01 白瓷工坊</h2><code>porcelain-atelier</code></div>
+        <p class="style-note">淺色 · 冷青灰礦物紙、鐵墨頁首、深群青藍主動作、8px 微圓角（企業入口／目錄）</p>
+        <div class="example" data-ui-style="porcelain-atelier"></div>
+      </section>
+
+      <section class="style-card" data-tone="light">
+        <div class="style-meta"><h2>02 精密儀器</h2><code>braun-instrument</code></div>
+        <p class="style-note">淺色 · 霧銀鋁合金畫布、銘牌頂列、信號赤橘焦點、4px 倒角（排程／點檢／工控）</p>
+        <div class="example" data-ui-style="braun-instrument"></div>
+      </section>
+
+      <section class="style-card" data-tone="light">
+        <div class="style-meta"><h2>03 金石帳簿</h2><code>ledger-folio</code></div>
+        <p class="style-note">淺色 · 石板紙白、深松針綠頁首、2px 帳簿銳角、無浮影高密度（報表／比價／台帳）</p>
+        <div class="example" data-ui-style="ledger-folio"></div>
+      </section>
+
+      <section class="style-card" data-tone="light">
+        <div class="style-meta"><h2>04 海霧工單</h2><code>harbor-slate</code></div>
+        <p class="style-note">淺色 · 海霧冷藍灰、純白頂列、深海青藍、10px 克制圓角與寬裕留白（表單／簽核／回報）</p>
+        <div class="example" data-ui-style="harbor-slate"></div>
+      </section>
+
+      <section class="style-card" data-tone="dark">
+        <div class="style-meta"><h2>05 玄武夜哨</h2><code>obsidian-watch</code></div>
+        <p class="style-note">深色 · 深玄武岩低眩光、霧面石墨面板、冰湖青主動作、零霓虹光暈（值班監控）</p>
+        <div class="example" data-ui-style="obsidian-watch"></div>
+      </section>
+
+      <section class="style-card" data-tone="dark">
+        <div class="style-meta"><h2>06 熔爐銅印</h2><code>foundry-dark</code></div>
+        <p class="style-note">深色 · 暖炭黑鑄鐵、鍛鐵面板、鍛造黃銅金焦點、3px 硬派倒角（拓樸／工程工作站）</p>
+        <div class="example" data-ui-style="foundry-dark"></div>
+      </section>
+    </div>
+
     <template id="shared-sample">
       <div class="sheet">
-        <header>
-          <h3>K8 工程交付追蹤</h3><span class="date">12/04 · 2F</span>
+        <header class="sheet-head">
+          <div class="sheet-title-group">
+            <span class="sheet-code">K8-2F</span>
+            <h3>樓層交付追蹤</h3>
+          </div>
+          <span class="sheet-date">12/04 14:30</span>
         </header>
-        <div class="record">
-          <p class="issue"><b>2F 送風測試</b><span class="status">落後 1 日</span></p>
-          <p class="progress-values"><span>預定 70%</span><span>實際 65%</span></p>
-          <meter min="0" max="100" value="65" aria-label="實際累計進度 65%"></meter>
-          <footer><span>空調 8 人 · 待複測</span><span class="action">查看工項</span></footer>
+        <div class="telemetry" aria-label="單行狀態帳本">
+          <div class="telemetry-cell"><span class="telemetry-label">工項</span><span class="telemetry-val">18</span></div>
+          <div class="telemetry-cell"><span class="telemetry-label">異常</span><span class="telemetry-val">1</span></div>
+          <div class="telemetry-cell"><span class="telemetry-label">累計</span><span class="telemetry-val">65%</span></div>
         </div>
+        <div class="records">
+          <div class="record-primary">
+            <div class="record-top">
+              <b>2F 潔淨室送風測試</b>
+              <div class="actions">
+                <span class="pill-warn">待複測</span>
+                <span class="pill-alert">落後 1 日</span>
+              </div>
+            </div>
+            <div class="progress-values">
+              <span>預定 70%</span>
+              <span>實際 65%（-5%）</span>
+            </div>
+            <meter min="0" max="100" value="65" aria-label="實際累計進度 65%"></meter>
+          </div>
+          <div class="record-quiet">
+            <span>1F 主配電盤絕緣測試</span>
+            <span class="quiet-status"><span class="ok-dot" aria-hidden="true"></span>正常完成</span>
+          </div>
+        </div>
+        <footer class="sheet-foot">
+          <span>空調工班 8 人 · 負責人林工</span>
+          <div class="actions">
+            <span class="btn-ghost">檢視歷程</span>
+            <span class="btn-primary">填寫複測結果</span>
+          </div>
+        </footer>
       </div>
     </template>
   </main>
@@ -71,6 +310,27 @@
     const sample = document.querySelector("#shared-sample");
     for (const example of document.querySelectorAll("[data-ui-style]")) {
       example.append(sample.content.cloneNode(true));
+    }
+
+    const gallery = document.querySelector("#gallery");
+    const grayBtn = document.querySelector("#toggle-gray");
+    grayBtn.addEventListener("click", () => {
+      const active = gallery.classList.toggle("grayscale");
+      grayBtn.setAttribute("aria-pressed", String(active));
+    });
+
+    const filterBtns = Array.from(document.querySelectorAll("[data-filter]"));
+    const cards = Array.from(document.querySelectorAll(".style-card"));
+    for (const btn of filterBtns) {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.filter;
+        for (const other of filterBtns) {
+          other.setAttribute("aria-pressed", String(other === btn));
+        }
+        for (const card of cards) {
+          card.hidden = mode !== "all" && card.dataset.tone !== mode;
+        }
+      });
     }
   </script>
 </body>

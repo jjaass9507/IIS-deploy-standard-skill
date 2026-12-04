@@ -297,15 +297,19 @@ python3 anti-ai-slop-ui/scripts/slop_checker.py --verbose <HTML 或 CSS 檔案>
 
 ### 多模板版（anti-ai-slop-ui_v2）
 
-新版依首要任務選版型，並可獨立選擇視覺風格。六種版型包含章節式入口、時程工作台、案件工作台、比較矩陣、拓樸瀏覽器與現場回報。六種預設風格提供可直接引用的 CSS tokens，包含礦物編輯、工程藍圖、瑞士網格、現場工業、深色監控與柔和服務。新版另附五組共 30 枚新 SVG，並收錄原版 Platform Hub 的完整設計與 16 枚徽章。
+新版延續非 AI Slop 設計紀律，將「任務版型」與「視覺風格」獨立拆開，並保留與使用者討論自訂風格的空間：
+
+- **六種任務版型**：章節式入口、時程工作台、案件工作台、比較矩陣、拓樸瀏覽器、現場回報，依首要任務挑選或自訂。
+- **六種全新非 AI Slop 預設風格**（4 淺 2 深，均通過 WCAG AA ≥ 4.5:1 對比與嚴格去 Slop 掃描）：**白瓷工坊**（`porcelain-atelier`）、**精密儀器**（`braun-instrument`）、**金石帳簿**（`ledger-folio`）、**海霧工單**（`harbor-slate`）、**玄武夜哨**（`obsidian-watch`）、**熔爐銅印**（`foundry-dark`）。使用者也可提出自己的品牌色、材質或風格構想與 Agent 共創自訂風格，不限於預設六款。
+- **必走去 AI Slop 五步驟**：鎖定任務骨架 → 選定／共創風格 tokens → 避開兩代 AI Slop 紅線 → Tufte 例外回報、原創 SVG（30 枚新領域 SVG＋16 枚 Platform Hub 徽章）與零廢話文案 → 實機檢查並必跑 `devibe_scan.py` 與 `slop_checker.py`。
 
 - [新版 SKILL.md](anti-ai-slop-ui_v2/SKILL.md)
-- [版型小樣](anti-ai-slop-ui_v2/assets/template-preview.html)、[風格小樣](anti-ai-slop-ui_v2/assets/style-preview.html)和[圖示預覽](anti-ai-slop-ui_v2/assets/icon-gallery.html)可在下載完整資料夾後用本機瀏覽器開啟。[風格索引](anti-ai-slop-ui_v2/references/visual-presets.md)和[圖示索引](anti-ai-slop-ui_v2/references/icon-library.md)可在 GitHub 查看。
+- [版型小樣](anti-ai-slop-ui_v2/assets/template-preview.html)、[風格小樣](anti-ai-slop-ui_v2/assets/style-preview.html)和[圖示預覽](anti-ai-slop-ui_v2/assets/icon-gallery.html)可在下載完整資料夾後用本機瀏覽器開啟。[風格索引與自訂討論指南](anti-ai-slop-ui_v2/references/visual-presets.md)和[圖示索引](anti-ai-slop-ui_v2/references/icon-library.md)可在 GitHub 查看。
 - Release 的安裝檔為 `anti-ai-slop-ui-v2.skill`。手動安裝時，將完整的 `anti-ai-slop-ui_v2` 資料夾複製為 `.claude/skills/anti-ai-slop-ui-v2/`，使安裝後的資料夾與 skill 名稱一致。
 
-> 建廠 1F 與 2F 要分開交付，請使用 anti-ai-slop-ui-v2 設計時程工作台，讓 PM 能從樓層交付里程碑查看前後置及落後天數。
+> 建廠 1F 與 2F 要分開交付，請使用 anti-ai-slop-ui-v2 設計時程工作台，風格先給我「精密儀器」與「金石帳簿」比較，或先一起討論配色再實作。
 
-新版的兩支靜態掃描工具預設回報供複核的提示。需要用作 CI 門檻時可加上 `--strict`。
+新版的兩支靜態掃描工具預設回報供複核的提示，確認屬品牌例外可於該行加 `unslop-ignore: 理由`；需要用作 CI 門檻時可加上 `--strict`。
 
 ---
 
