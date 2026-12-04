@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>合約變更</title>
+  <g fill="currentColor" fill-opacity=".12"><path d="M8 7h23l7 7v9H8Z"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M38 23v-9l-7-7H8v34h15M31 7v7h7M14 17h10m-10 7h13m-13 7h7"/></g>
+  <g stroke="#643f83" style="stroke:var(--icon-accent,#643f83)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 30h16m-4-4 4 4-4 4M42 38H26m4-4-4 4 4 4"/></g>
+</svg>

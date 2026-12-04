@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>比價</title>
+  <g fill="currentColor" fill-opacity=".12"><path d="M8 13h13v24H8Zm19 0h13v24H27Z"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13h13v24H8Zm19 0h13v24H27ZM6 9h36M6 41h36m-29-21h3m16 0h3m-22 5h3m16 0h3"/></g>
+  <g stroke="#643f83" style="stroke:var(--icon-accent,#643f83)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 30 2 2 4-4M31 30h5"/></g>
+</svg>

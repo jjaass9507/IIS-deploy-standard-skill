@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>簽核路徑</title>
+  <g fill="currentColor" fill-opacity=".12"><rect x="27" y="29" width="16" height="13" rx="3"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="16" height="12" rx="3"/><rect x="27" y="29" width="16" height="13" rx="3"/><path d="M21 12h14v14m-3-3 3 3 3-3M13 18v18h11m-3-3 3 3-3 3"/></g>
+  <g stroke="#643f83" style="stroke:var(--icon-accent,#643f83)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m31 35 3 3 5-5"/></g>
+</svg>

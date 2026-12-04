@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>交貨驗收</title>
+  <g fill="currentColor" fill-opacity=".12"><path d="M5 13h25v21H5Z"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13h25v21H5Zm25 7h8l6 8v6H30M5 30h18m10-4h6"/><circle cx="13" cy="37" r="4"/><circle cx="36" cy="37" r="4"/></g>
+  <g stroke="#643f83" style="stroke:var(--icon-accent,#643f83)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 21 3 3 7-7"/></g>
+</svg>

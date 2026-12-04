@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>潔淨室氣流</title>
+  <g fill="currentColor" fill-opacity=".12"><path d="M8 9h32v30H8Z"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h32v30H8ZM8 16h32M7 34h34m-21 5v4m8-4v4"/></g>
+  <g stroke="#14618b" style="stroke:var(--icon-accent,#14618b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v9m-3-3 3 3 3-3m5-6v9m-3-3 3 3 3-3m5-6v9m-3-3 3 3 3-3"/></g>
+</svg>

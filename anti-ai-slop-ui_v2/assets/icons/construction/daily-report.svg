@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>施工日報</title>
+  <g fill="currentColor" fill-opacity=".12"><path d="M11 6h18l8 8v28H11Z"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h18l8 8v28H11ZM29 6v8h8M17 22h14M17 28h14M17 34h7"/></g>
+  <g stroke="#176454" style="stroke:var(--icon-accent,#176454)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m29 36 3 3 5-5"/></g>
+</svg>

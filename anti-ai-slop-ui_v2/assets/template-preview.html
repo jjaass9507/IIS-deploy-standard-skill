@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>六款介面模板小樣</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f1f4f4; color: #1a2d37; font: 1rem/1.5 "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    main { width: min(76rem, calc(100% - 2rem)); margin: auto; padding: 3rem 0; }
+    h1 { margin: 0; font-size: clamp(1.9rem, 6vw, 3rem); letter-spacing: -.05em; }
+    h2 { font-size: 1.2rem; margin: 0; }
+    h3 { margin: 0; font-size: .95rem; }
+    p { margin: .35rem 0 1rem; }
+    a { color: #176458; }
+    a:focus-visible, input:focus-visible { outline: 3px solid #176791; outline-offset: 3px; }
+    label[for="gray"] { display: inline-block; padding: .4rem .15rem .4rem .25rem; }
+    .samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.1rem 1.35rem; margin-top: 1rem; }
+    .samples section { min-width: 0; border-top: 2px solid #2a454b; padding-top: .7rem; }
+    .samples section > p { font-size: .875rem; color: #405866; }
+    .surface { --line: #c7d3d6; background: #fcfefd; border: 1px solid var(--line); font-size: .78rem; min-width: 0; }
+    #gray:checked ~ .samples .surface { filter: grayscale(1); }
+    .surface header { border-bottom: 1px solid var(--line); min-height: 2.65rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .35rem .75rem; padding: .6rem .9rem; }
+    .surface header span, .muted { color: #475b67; font-size: .75rem; }
+    .surface ul { list-style: none; padding: 0; margin: 0; }
+    .surface .caption { font-size: .72rem; color: #475b67; margin: .7rem .9rem; }
+    .portal .search { display: block; padding: .46rem .65rem; border: 1px solid var(--line); background: #f2f6f5; margin: .75rem .9rem; }
+    .portal ul { margin: .75rem .9rem; }
+    .portal li { display: grid; grid-template-columns: 6.6rem 1fr; border-top: 1px solid var(--line); padding: .46rem 0; gap: .4rem; }
+    .portal li b { color: #195849; }
+    .schedule table, .matrix table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .schedule th, .schedule td, .matrix th, .matrix td { padding: .43rem .38rem; border-bottom: 1px solid var(--line); text-align: center; }
+    .schedule th:first-child, .matrix th:first-child { text-align: left; padding-left: .85rem; }
+    .schedule tbody td.today, .schedule thead .today { background: #e2f3ee; color: #18544a; }
+    .schedule .bar { display: block; height: .44rem; background: #236e60; border-radius: 2px; }
+    .schedule .late { color: #8a3b14; font-weight: 700; }
+    .case .decision { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+    .case li { border-bottom: 1px solid var(--line); padding: .5rem .65rem; }
+    .case li:first-child { background: #fff0dd; border-left: 3px solid #8a4b1b; }
+    .case li span { display: block; }
+    .case .inspector { border-left: 1px solid var(--line); padding: .6rem .7rem; }
+    .case .inspector p { margin: .3rem 0 .6rem; }
+    .case .review { display: inline-block; background: #263f47; color: #fff; padding: .26rem .55rem; }
+    .matrix thead th { background: #edf3f6; white-space: nowrap; }
+    .matrix td:last-child { width: 25%; }
+    .matrix td.low { color: #8e3919; font-weight: 700; background: #fff3e9; }
+    .topology .network { width: min(23rem, 100%); display: block; margin: .2rem auto 0; }
+    .network rect { fill: #f2f6f7; stroke: #9aafb8; }
+    .network .selected { fill: #e1f2e9; stroke: #276c5d; stroke-width: 2; }
+    .network path { stroke: #557784; stroke-width: 1.6; fill: none; }
+    .network circle { fill: #557784; }
+    .network text { text-anchor: middle; fill: #1a2d37; font-size: 11px; }
+    .report .fields { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .6rem; padding: .6rem .9rem; align-items: baseline; }
+    .report .fields b { border: 1px solid var(--line); padding: .3rem .5rem; }
+    .report footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .3rem; padding: .5rem .9rem; background: #eaf1ef; }
+    .report footer b { color: #185649; }
+    @media (max-width: 51rem) { .samples { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 26rem) {
+      .portal li { grid-template-columns: 5rem 1fr; }
+      .schedule th, .schedule td { padding-inline: .18rem; }
+      .schedule th:first-child, .matrix th:first-child { padding-left: .35rem; }
+      .case .decision { grid-template-columns: 1fr; }
+      .case .inspector { border-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>介面模板小樣</h1>
+    <p>同一個建廠情境，對照六種首頁主體與操作入口。K8 為示意資料。</p>
+    <input type="checkbox" id="gray"><label for="gray">灰階檢視</label>
+    <div class="samples">
+      <section>
+        <h2><a href="../references/chapter-portal.md">章節式入口</a></h2>
+        <p>找功能進系統，從全域搜尋或業務章節開始。</p>
+        <div class="surface portal">
+          <header><b>K8 建廠工作區</b><span>我的常用入口</span></header>
+          <div class="search">搜尋系統、工程或功能</div>
+          <ul>
+            <li><b>施工管理</b><span>棟別時程 · 承攬商日報</span></li>
+            <li><b>資源核供</b><span>用電需求 · 電表拓樸</span></li>
+            <li><b>異常追蹤</b><span>工程風險 · 待核事項</span></li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2><a href="../references/schedule-workbench.md">時程工作台</a></h2>
+        <p>選交付節點，查看計畫、落差及前後置。</p>
+        <div class="surface schedule">
+          <header><b>K8 樓層交付</b><span>12/02–12/06</span></header>
+          <table>
+            <thead><tr><th scope="col">工項</th><th scope="col">02</th><th scope="col">03</th><th scope="col" class="today">04 今日</th><th scope="col">05</th><th scope="col">06</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1F 驗收</th><td colspan="2" aria-label="計畫工期"><span class="bar"></span></td><td class="today">完成</td><td></td><td></td></tr>
+              <tr><th scope="row">2F 送風</th><td></td><td colspan="2" aria-label="計畫工期"><span class="bar"></span></td><td class="late">晚 1 日</td><td></td></tr>
+              <tr><th scope="row">2F 交付</th><td></td><td></td><td class="today"></td><td></td><td>交付</td></tr>
+            </tbody>
+          </table>
+          <div class="caption">2F 交付前置為送風測試及簽認。</div>
+        </div>
+      </section>
+      <section>
+        <h2><a href="../references/case-workbench.md">案件工作台</a></h2>
+        <p>從按期限排序的佇列處理案件與佐證。</p>
+        <div class="surface case">
+          <header><b>工程待處理案件</b><span>2 件待回覆</span></header>
+          <div class="decision">
+            <ul>
+              <li><b>2F 送風測試推遲</b><span class="muted">今日到期</span></li>
+              <li><b>支路電表讀值缺漏</b><span class="muted">明日到期</span></li>
+            </ul>
+            <div class="inspector">
+              <h3>2F 送風測試推遲</h3>
+              <p>12/04 日報紀錄<br>風管風量複測尚待排定。</p>
+              <span class="review">指派負責人</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2><a href="../references/comparison-matrix.md">比較矩陣</a></h2>
+        <p>先找容量缺口，再下鑽確認核供來源。</p>
+        <div class="surface matrix">
+          <header><b>K8 樓層核供比較</b><span>單位 kW</span></header>
+          <table>
+            <thead><tr><th scope="col">樓層</th><th scope="col">需求</th><th scope="col">核供</th><th scope="col">缺口</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1F</th><td>1,200</td><td>1,200</td><td>0</td></tr>
+              <tr><th scope="row">2F</th><td>1,450</td><td>1,200</td><td class="low">不足 250</td></tr>
+              <tr><th scope="row">3F</th><td>900</td><td>850</td><td class="low">不足 50</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section>
+        <h2><a href="../references/topology-browser.md">拓樸瀏覽器</a></h2>
+        <p>以關係圖為主，從總表追到樓層支路。</p>
+        <div class="surface topology">
+          <header><b>K8 電表上下游</b><span>焦點為 2F 支路</span></header>
+          <svg class="network" viewBox="0 0 350 115" role="img" aria-label="K8 總表往下連到 1F、2F 和 3F 支路，選取 2F 支路">
+            <path d="M175 41v16m-113 17V57h226v17m-113 0V57"/>
+            <circle cx="175" cy="57" r="3"/>
+            <rect x="127" y="9" width="96" height="32" rx="4"/>
+            <text x="175" y="30">K8 總表</text>
+            <rect x="14" y="74" width="96" height="32" rx="4"/>
+            <text x="62" y="95">1F 支路</text>
+            <rect class="selected" x="127" y="74" width="96" height="32" rx="4"/>
+            <text x="175" y="95">2F 支路</text>
+            <rect x="240" y="74" width="96" height="32" rx="4"/>
+            <text x="288" y="95">3F 支路</text>
+          </svg>
+          <div class="caption">2F 支路近一次讀值有缺漏，選取節點可核對時間。</div>
+        </div>
+      </section>
+      <section>
+        <h2><a href="../references/field-report.md">現場回報</a></h2>
+        <p>依工區回填今日進度、出工與異常。</p>
+        <div class="surface report">
+          <header><b>12/04 K8 · 2F 施工日報</b><span>草稿</span></header>
+          <div class="fields">
+            <span>回報工項</span><b>送風系統測試</b>
+            <span>實際累計</span><b>65% <span class="muted">預定 70%</span></b>
+            <span>現場出工</span><b>空調 8 人</b>
+            <span>落後說明</span><b>風量複測尚待排定</b>
+          </div>
+          <footer><span>進度、出工與說明已填</span><b>儲存草稿 · 送出回報</b></footer>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

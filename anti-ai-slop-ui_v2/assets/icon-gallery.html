@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自製業務圖示</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f5f6; color: #1e2f3e; font: 1rem/1.5 "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    main { width: min(69rem, calc(100% - 2rem)); margin: 0 auto; padding: 3rem 0; }
+    h1 { font-size: clamp(1.9rem, 6vw, 3rem); margin: 0 0 .4rem; letter-spacing: -.04em; }
+    p { margin: 0 0 1.2rem; color: #405766; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem .9rem; padding: .75rem 0; border-block: 1px solid #bfccd2; }
+    nav a { padding: .3rem .4rem; color: #21516b; }
+    section { margin-top: 2rem; --accent: #21516b; }
+    h2 { margin: 0 0 .8rem; border-left: 4px solid var(--accent); padding-left: .65rem; font-size: 1.1rem; }
+    ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: .5rem; padding: 0; list-style: none; margin: 0; }
+    li a { min-height: 8rem; padding: .9rem .4rem; display: grid; gap: .2rem; justify-items: center; align-content: center; text-align: center; background: #fff; border: 1px solid #cbd6dc; color: inherit; text-decoration: none; }
+    li a:hover { border-color: var(--accent); color: var(--accent); }
+    a:focus-visible { outline: 3px solid #176791; outline-offset: 2px; }
+    code { color: #445c6b; font-size: .75rem; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>自製業務圖示</h1>
+    <p>選取圖示以開啟個別 SVG 檔。</p>
+    <nav aria-label="圖示分類"><a href="#construction">建廠施工</a><a href="#facilities">廠務系統</a><a href="#energy">能源與用電</a><a href="#procurement">採購與合約</a><a href="#operations">風險與運維</a><a href="#legacy">Platform Hub 徽章</a></nav>
+    <section id="construction" style="--accent:#176454"><h2>建廠施工</h2>
+      <ul>
+        <li><a href="icons/construction/building-section.svg"><img src="icons/construction/building-section.svg" width="48" height="48" alt=""><span>棟別剖面</span><code>building-section</code></a></li>
+        <li><a href="icons/construction/floor-handover.svg"><img src="icons/construction/floor-handover.svg" width="48" height="48" alt=""><span>樓層交付</span><code>floor-handover</code></a></li>
+        <li><a href="icons/construction/milestone.svg"><img src="icons/construction/milestone.svg" width="48" height="48" alt=""><span>工程里程碑</span><code>milestone</code></a></li>
+        <li><a href="icons/construction/site-crew.svg"><img src="icons/construction/site-crew.svg" width="48" height="48" alt=""><span>現場工班</span><code>site-crew</code></a></li>
+        <li><a href="icons/construction/daily-report.svg"><img src="icons/construction/daily-report.svg" width="48" height="48" alt=""><span>施工日報</span><code>daily-report</code></a></li>
+        <li><a href="icons/construction/punch-list.svg"><img src="icons/construction/punch-list.svg" width="48" height="48" alt=""><span>缺失清單</span><code>punch-list</code></a></li>
+      </ul>
+    </section>
+    <section id="facilities" style="--accent:#14618b"><h2>廠務系統</h2>
+      <ul>
+        <li><a href="icons/facilities/power-feed.svg"><img src="icons/facilities/power-feed.svg" width="48" height="48" alt=""><span>主配電</span><code>power-feed</code></a></li>
+        <li><a href="icons/facilities/chilled-water.svg"><img src="icons/facilities/chilled-water.svg" width="48" height="48" alt=""><span>冰水供回</span><code>chilled-water</code></a></li>
+        <li><a href="icons/facilities/compressed-air.svg"><img src="icons/facilities/compressed-air.svg" width="48" height="48" alt=""><span>空壓設備</span><code>compressed-air</code></a></li>
+        <li><a href="icons/facilities/exhaust-duct.svg"><img src="icons/facilities/exhaust-duct.svg" width="48" height="48" alt=""><span>抽氣風管</span><code>exhaust-duct</code></a></li>
+        <li><a href="icons/facilities/fire-loop.svg"><img src="icons/facilities/fire-loop.svg" width="48" height="48" alt=""><span>消防環路</span><code>fire-loop</code></a></li>
+        <li><a href="icons/facilities/cleanroom-air.svg"><img src="icons/facilities/cleanroom-air.svg" width="48" height="48" alt=""><span>潔淨室氣流</span><code>cleanroom-air</code></a></li>
+      </ul>
+    </section>
+    <section id="energy" style="--accent:#8b5009"><h2>能源與用電</h2>
+      <ul>
+        <li><a href="icons/energy/electric-meter.svg"><img src="icons/energy/electric-meter.svg" width="48" height="48" alt=""><span>電表</span><code>electric-meter</code></a></li>
+        <li><a href="icons/energy/peak-demand.svg"><img src="icons/energy/peak-demand.svg" width="48" height="48" alt=""><span>尖峰需量</span><code>peak-demand</code></a></li>
+        <li><a href="icons/energy/capacity-gap.svg"><img src="icons/energy/capacity-gap.svg" width="48" height="48" alt=""><span>供電容量缺口</span><code>capacity-gap</code></a></li>
+        <li><a href="icons/energy/load-curve.svg"><img src="icons/energy/load-curve.svg" width="48" height="48" alt=""><span>負載曲線</span><code>load-curve</code></a></li>
+        <li><a href="icons/energy/water-meter.svg"><img src="icons/energy/water-meter.svg" width="48" height="48" alt=""><span>水表</span><code>water-meter</code></a></li>
+        <li><a href="icons/energy/meter-lineage.svg"><img src="icons/energy/meter-lineage.svg" width="48" height="48" alt=""><span>電表父子關係</span><code>meter-lineage</code></a></li>
+      </ul>
+    </section>
+    <section id="procurement" style="--accent:#643f83"><h2>採購與合約</h2>
+      <ul>
+        <li><a href="icons/procurement/requisition.svg"><img src="icons/procurement/requisition.svg" width="48" height="48" alt=""><span>請購單</span><code>requisition</code></a></li>
+        <li><a href="icons/procurement/approval-route.svg"><img src="icons/procurement/approval-route.svg" width="48" height="48" alt=""><span>簽核路徑</span><code>approval-route</code></a></li>
+        <li><a href="icons/procurement/purchase-order.svg"><img src="icons/procurement/purchase-order.svg" width="48" height="48" alt=""><span>採購訂單</span><code>purchase-order</code></a></li>
+        <li><a href="icons/procurement/bid-compare.svg"><img src="icons/procurement/bid-compare.svg" width="48" height="48" alt=""><span>比價</span><code>bid-compare</code></a></li>
+        <li><a href="icons/procurement/delivery.svg"><img src="icons/procurement/delivery.svg" width="48" height="48" alt=""><span>交貨驗收</span><code>delivery</code></a></li>
+        <li><a href="icons/procurement/contract-change.svg"><img src="icons/procurement/contract-change.svg" width="48" height="48" alt=""><span>合約變更</span><code>contract-change</code></a></li>
+      </ul>
+    </section>
+    <section id="operations" style="--accent:#a03d39"><h2>風險與運維</h2>
+      <ul>
+        <li><a href="icons/operations/alert-triage.svg"><img src="icons/operations/alert-triage.svg" width="48" height="48" alt=""><span>異常分流</span><code>alert-triage</code></a></li>
+        <li><a href="icons/operations/evidence.svg"><img src="icons/operations/evidence.svg" width="48" height="48" alt=""><span>佐證資料</span><code>evidence</code></a></li>
+        <li><a href="icons/operations/mitigation.svg"><img src="icons/operations/mitigation.svg" width="48" height="48" alt=""><span>風險處置</span><code>mitigation</code></a></li>
+        <li><a href="icons/operations/escalation.svg"><img src="icons/operations/escalation.svg" width="48" height="48" alt=""><span>逾期升級</span><code>escalation</code></a></li>
+        <li><a href="icons/operations/sync-job.svg"><img src="icons/operations/sync-job.svg" width="48" height="48" alt=""><span>資料同步</span><code>sync-job</code></a></li>
+        <li><a href="icons/operations/audit-trail.svg"><img src="icons/operations/audit-trail.svg" width="48" height="48" alt=""><span>稽核歷程</span><code>audit-trail</code></a></li>
+      </ul>
+    </section>
+    <section id="legacy">
+      <h2>Platform Hub 徽章</h2>
+      <p><a href="bespoke-emblems.js">開啟既有徽章程式碼</a></p>
+      <ul id="legacy-icons"></ul>
+    </section>
+  </main>
+  <script src="bespoke-emblems.js"></script>
+  <script>
+    const legacy = document.querySelector("#legacy-icons");
+    for (const [key, svg] of Object.entries(globalThis.BESPOKE_SVGS ?? {})) {
+      const row = document.createElement("li");
+      const item = document.createElement("a");
+      item.href = "bespoke-emblems.js";
+      item.style.setProperty("--emblem-signal", "#a04721");
+      item.innerHTML = svg;
+      const graphic = item.querySelector("svg");
+      graphic.setAttribute("width", "48");
+      graphic.setAttribute("height", "48");
+      graphic.querySelectorAll(".svg-signal").forEach(dot => dot.setAttribute("fill", "var(--emblem-signal)"));
+      const caption = document.createElement("code");
+      caption.textContent = key;
+      item.append(caption);
+      row.append(item);
+      legacy.append(row);
+    }
+  </script>
+</body>
+</html>

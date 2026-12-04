@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>空壓設備</title>
+  <g fill="currentColor" fill-opacity=".12"><rect x="6" y="19" width="36" height="18" rx="9"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="19" width="36" height="18" rx="9"/><path d="M13 37v5m22-5v5M24 6a6 6 0 0 0-6 6v7h12v-7a6 6 0 0 0-6-6Z"/></g>
+  <g stroke="#14618b" style="stroke:var(--icon-accent,#14618b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m24 13 3-3M12 28h7m5 0h6m4 0h3"/></g>
+</svg>
