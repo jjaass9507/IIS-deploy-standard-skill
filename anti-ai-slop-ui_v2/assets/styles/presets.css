@@ -1,216 +1,877 @@
 /*
- * Anti-AI-Slop UI v2 — Six Redesigned Visual Presets
- * Scope a preset to the app root (e.g. <html data-ui-style="porcelain-atelier">)
- * or an individual preview container. All 6 palettes satisfy WCAG AA (>= 4.5:1)
- * and avoid both 1st-gen (indigo/purple/pill soup) and 2nd-gen (cream+serif+sage) AI tells.
+ * Anti-AI-Slop UI v2 — Six Radically Distinct Non-AI-Slop Design Grammars
+ *
+ * Unlike superficial color-theme swaps, each [data-ui-style] defines BOTH:
+ *   1. Semantic color & typography tokens (all verified >= 4.5:1 WCAG AA contrast)
+ *   2. Distinct material physics, layout topology, border mechanics, control geometry,
+ *      and data-bar treatments via reusable .ui-* structural classes.
+ *
+ * Apply `data-ui-style="<slug>"` on <html>, <body>, or a preview container.
  */
 
-/* 1. 白瓷工坊 — Light · Mineral Porcelain & Architectural Catalog */
-[data-ui-style="porcelain-atelier"] {
-  --ui-canvas: #eff1ec;
-  --ui-surface: #ffffff;
-  --ui-surface-subtle: #e5e8e1;
-  --ui-header: #13171c;
-  --ui-header-ink: #f3f4ef;
-  --ui-header-border: #13171c;
-  --ui-ink: #14181c;
-  --ui-ink-secondary: #374048;
-  --ui-muted: #555f68;
-  --ui-line: #cfd4ca;
-  --ui-line-strong: #14181c;
-  --ui-action: #134c75;
-  --ui-action-hover: #0d3857;
+/* ==========================================================================
+   1. 報紙跨頁 editorial-broadsheet
+      Frameless print monograph: zero card box, 4px masthead + 3px double rule,
+      editorial serif display, hairline column ledger, underlined text-arrow link.
+   ========================================================================== */
+[data-ui-style="editorial-broadsheet"] {
+  --ui-canvas: #eceee8;
+  --ui-surface: #f7f8f4;
+  --ui-surface-subtle: #e2e5dd;
+  --ui-header: #eceee8;
+  --ui-header-ink: #121619;
+  --ui-header-border: #121619;
+  --ui-ink: #121619;
+  --ui-ink-secondary: #313940;
+  --ui-muted: #4f5861;
+  --ui-line: #b8bdb2;
+  --ui-line-strong: #121619;
+  --ui-action: #134b70;
+  --ui-action-hover: #0c3550;
   --ui-action-ink: #ffffff;
-  --ui-accent-soft: #e6f0f7;
-  --ui-ok-dot: #15804b;
-  --ui-warn-bg: #fef3dc;
-  --ui-warn-ink: #7c3f00;
-  --ui-warn-border: #e6c27a;
-  --ui-alert-bg: #fdecec;
-  --ui-alert-ink: #9f1c1c;
-  --ui-alert-border: #ebb2b2;
-  --ui-shadow: 0 1px 2px rgba(20, 24, 28, 0.05), 0 6px 16px -6px rgba(20, 24, 28, 0.08);
-  --ui-radius: 8px;
-  --ui-radius-sm: 4px;
+  --ui-ok-dot: #167c4a;
+  --ui-warn-bg: #faecc8;
+  --ui-warn-ink: #6e3a00;
+  --ui-warn-border: #cfa855;
+  --ui-alert-bg: #fadede;
+  --ui-alert-ink: #8f1919;
+  --ui-alert-border: #d48787;
+  --ui-radius: 0px;
+  --ui-radius-sm: 0px;
   --ui-stroke: 1px;
   --ui-space: 18px;
   --ui-title-track: -0.03em;
   --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --ui-display: var(--ui-font);
+  --ui-display: "Newsreader", "Noto Serif TC", Georgia, serif;
   --ui-mono: "IBM Plex Mono", Consolas, monospace;
 }
 
-/* 2. 精密儀器 — Light · Anodized Aluminum & Tactile Hardware Panel */
-[data-ui-style="braun-instrument"] {
-  --ui-canvas: #e6e8ea;
-  --ui-surface: #f8f9fa;
-  --ui-surface-subtle: #dcdfe3;
-  --ui-header: #f8f9fa;
-  --ui-header-ink: #1b1f23;
-  --ui-header-border: #1b1f23;
-  --ui-ink: #1b1f23;
-  --ui-ink-secondary: #3b424a;
-  --ui-muted: #505862;
-  --ui-line: #b8bfc7;
-  --ui-line-strong: #1b1f23;
-  --ui-action: #b83714;
-  --ui-action-hover: #942b0e;
+/* ==========================================================================
+   2. 實體機台 cassette-console
+      Machined anodized aluminum chassis, sunken dark olive LCD readout window,
+      segmented 12-cell LED progress array, and 3D tactile mechanical keycaps.
+   ========================================================================== */
+[data-ui-style="cassette-console"] {
+  --ui-canvas: #d8dde2;
+  --ui-surface: #eef1f4;
+  --ui-surface-subtle: #e1e6eb;
+  --ui-header: #dfe4e8;
+  --ui-header-ink: #181d23;
+  --ui-header-border: #aeb7c2;
+  --ui-ink: #181d23;
+  --ui-ink-secondary: #353e47;
+  --ui-muted: #4b5560;
+  --ui-line: #b5bec9;
+  --ui-line-strong: #2a323b;
+  --ui-action: #b83514;
+  --ui-action-hover: #96290d;
   --ui-action-ink: #ffffff;
-  --ui-accent-soft: #fbece7;
-  --ui-ok-dot: #117a48;
-  --ui-warn-bg: #fcf0d2;
-  --ui-warn-ink: #744200;
-  --ui-warn-border: #dfb867;
-  --ui-alert-bg: #fce6e6;
-  --ui-alert-ink: #9b1c1c;
-  --ui-alert-border: #e8a8a8;
-  --ui-shadow: 0 1px 0 #b8bfc7, 0 2px 6px rgba(27, 31, 35, 0.05);
-  --ui-radius: 4px;
-  --ui-radius-sm: 2px;
+  --ui-ok-dot: #12804a;
+  --ui-warn-bg: #fceec9;
+  --ui-warn-ink: #6e3d00;
+  --ui-warn-border: #d9b15b;
+  --ui-alert-bg: #fde2e2;
+  --ui-alert-ink: #941919;
+  --ui-alert-border: #df9898;
+  --ui-lcd-bg: #16211e;
+  --ui-lcd-ink: #d8f3dc;
+  --ui-lcd-muted: #95b8a6;
+  --ui-radius: 12px;
+  --ui-radius-sm: 5px;
   --ui-stroke: 1px;
-  --ui-space: 14px;
+  --ui-space: 16px;
   --ui-title-track: -0.015em;
   --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --ui-display: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --ui-mono: "IBM Plex Mono", Consolas, monospace;
 }
 
-/* 3. 金石帳簿 — Light · Archival Pine Ledger & High-Density Analysis */
-[data-ui-style="ledger-folio"] {
-  --ui-canvas: #f4f6f5;
+/* ==========================================================================
+   3. 活版印票 risograph-stamp
+      Neo-Brutalist factory work-slip: 2px bold ink rules, 6px solid zero-blur
+      offset shadow, perforated tear-off ticket notches, tilted chop stamp,
+      and 45-degree Risograph diagonal hatch bar.
+   ========================================================================== */
+[data-ui-style="risograph-stamp"] {
+  --ui-canvas: #ebede6;
   --ui-surface: #ffffff;
-  --ui-surface-subtle: #eaf0ee;
-  --ui-header: #12352c;
-  --ui-header-ink: #f0f7f4;
-  --ui-header-border: #12352c;
-  --ui-ink: #12201c;
-  --ui-ink-secondary: #2f453e;
-  --ui-muted: #4a6159;
-  --ui-line: #c5d2cd;
-  --ui-line-strong: #16382f;
-  --ui-action: #0f5c49;
-  --ui-action-hover: #0a4536;
+  --ui-surface-subtle: #f3f4ef;
+  --ui-header: #102a56;
+  --ui-header-ink: #f4f6fa;
+  --ui-header-border: #11161c;
+  --ui-ink: #11161c;
+  --ui-ink-secondary: #2b3440;
+  --ui-muted: #4c5664;
+  --ui-line: #11161c;
+  --ui-line-strong: #11161c;
+  --ui-action: #b3261e;
+  --ui-action-hover: #8f1c15;
   --ui-action-ink: #ffffff;
-  --ui-accent-soft: #e4f3ee;
-  --ui-ok-dot: #147a4c;
-  --ui-warn-bg: #fdf3dc;
-  --ui-warn-ink: #7a4200;
-  --ui-warn-border: #e5c47c;
-  --ui-alert-bg: #fdebec;
-  --ui-alert-ink: #961a28;
-  --ui-alert-border: #e6aeb5;
-  --ui-shadow: none;
-  --ui-radius: 2px;
-  --ui-radius-sm: 2px;
-  --ui-stroke: 1px;
-  --ui-space: 13px;
-  --ui-title-track: -0.02em;
-  --ui-font: "Source Sans 3", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --ui-display: "Source Sans 3", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
-}
-
-/* 4. 海霧工單 — Light · Nordic Sea-Mist & Clinical Readability */
-[data-ui-style="harbor-slate"] {
-  --ui-canvas: #eaf0f4;
-  --ui-surface: #ffffff;
-  --ui-surface-subtle: #e0e9ef;
-  --ui-header: #ffffff;
-  --ui-header-ink: #102433;
-  --ui-header-border: #c3d2dd;
-  --ui-ink: #102433;
-  --ui-ink-secondary: #2e4759;
-  --ui-muted: #496173;
-  --ui-line: #c3d2dd;
-  --ui-line-strong: #184a68;
-  --ui-action: #0d5b7a;
-  --ui-action-hover: #08435b;
-  --ui-action-ink: #ffffff;
-  --ui-accent-soft: #e3f2f8;
-  --ui-ok-dot: #147c52;
-  --ui-warn-bg: #fef4de;
-  --ui-warn-ink: #7c4400;
-  --ui-warn-border: #e8c67e;
-  --ui-alert-bg: #fdecef;
-  --ui-alert-ink: #9b1c2c;
-  --ui-alert-border: #ebb1b9;
-  --ui-shadow: 0 2px 10px -2px rgba(16, 36, 51, 0.07);
-  --ui-radius: 10px;
-  --ui-radius-sm: 6px;
-  --ui-stroke: 1px;
-  --ui-space: 20px;
-  --ui-title-track: -0.015em;
-  --ui-font: "Atkinson Hyperlegible Next", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --ui-display: var(--ui-font);
-  --ui-mono: "IBM Plex Mono", Consolas, monospace;
-}
-
-/* 5. 玄武夜哨 — Dark · Deep Basalt & Low-Glare Control Room */
-[data-ui-style="obsidian-watch"] {
-  --ui-canvas: #0c0f14;
-  --ui-surface: #141922;
-  --ui-surface-subtle: #1b222e;
-  --ui-header: #080a0e;
-  --ui-header-ink: #edf2f7;
-  --ui-header-border: #2a3444;
-  --ui-ink: #edf2f7;
-  --ui-ink-secondary: #c1cbd6;
-  --ui-muted: #8c99a8;
-  --ui-line: #2a3444;
-  --ui-line-strong: #54657d;
-  --ui-action: #5ec2e6;
-  --ui-action-hover: #7cd0ee;
-  --ui-action-ink: #08131d;
-  --ui-accent-soft: rgba(94, 194, 230, 0.14);
-  --ui-ok-dot: #34c77b;
-  --ui-warn-bg: #382912;
-  --ui-warn-ink: #f7c96e;
-  --ui-warn-border: #785824;
-  --ui-alert-bg: #3d1a1f;
-  --ui-alert-ink: #ff9ca6;
-  --ui-alert-border: #8a3540;
-  --ui-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
-  --ui-radius: 6px;
-  --ui-radius-sm: 4px;
-  --ui-stroke: 1px;
+  --ui-ok-dot: #107844;
+  --ui-warn-bg: #fff0c2;
+  --ui-warn-ink: #663c00;
+  --ui-warn-border: #11161c;
+  --ui-alert-bg: #ffdcd9;
+  --ui-alert-ink: #871410;
+  --ui-alert-border: #871410;
+  --ui-radius: 0px;
+  --ui-radius-sm: 0px;
+  --ui-stroke: 2px;
   --ui-space: 16px;
   --ui-title-track: -0.02em;
   --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --ui-display: var(--ui-font);
+  --ui-display: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --ui-mono: "IBM Plex Mono", Consolas, monospace;
+  --ui-canvas-pattern: radial-gradient(#b8beb0 1px, transparent 1px);
+  --ui-pattern-size: 12px 12px;
 }
 
-/* 6. 熔爐銅印 — Dark · Warm Charcoal Foundry & Brass Telemetry */
-[data-ui-style="foundry-dark"] {
-  --ui-canvas: #141311;
-  --ui-surface: #1d1b18;
-  --ui-surface-subtle: #272420;
-  --ui-header: #100f0d;
-  --ui-header-ink: #f3efe8;
-  --ui-header-border: #3a352e;
-  --ui-ink: #f3efe8;
-  --ui-ink-secondary: #ccc5b8;
-  --ui-muted: #a39b8e;
-  --ui-line: #3a352e;
-  --ui-line-strong: #73695b;
-  --ui-action: #e5a43a;
-  --ui-action-hover: #f0b654;
-  --ui-action-ink: #1a1409;
-  --ui-accent-soft: rgba(229, 164, 58, 0.15);
-  --ui-ok-dot: #4cc98a;
-  --ui-warn-bg: #3c2d12;
-  --ui-warn-ink: #f5cb75;
-  --ui-warn-border: #7d5d24;
-  --ui-alert-bg: #401c1a;
-  --ui-alert-ink: #ffa39e;
-  --ui-alert-border: #8c3b36;
-  --ui-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
-  --ui-radius: 3px;
-  --ui-radius-sm: 2px;
+/* ==========================================================================
+   4. 切角重工 chamfer-rig
+      Semiconductor fab & heavy gantry armor: 45-degree octagonal bevel cuts
+      (clip-path), diagonal caution rail, 6px I-beam structural flange,
+      and condensed stencil industrial display lettering.
+   ========================================================================== */
+[data-ui-style="chamfer-rig"] {
+  --ui-canvas: #dde2e0;
+  --ui-surface: #f3f6f5;
+  --ui-surface-subtle: #e5ebe9;
+  --ui-header: #161f24;
+  --ui-header-ink: #edf3f1;
+  --ui-header-border: #d99b26;
+  --ui-ink: #141c20;
+  --ui-ink-secondary: #303d44;
+  --ui-muted: #49575f;
+  --ui-line: #9aa8b0;
+  --ui-line-strong: #0c5666;
+  --ui-action: #0c5666;
+  --ui-action-hover: #083e4a;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #127d4e;
+  --ui-warn-bg: #fcedc2;
+  --ui-warn-ink: #6b3e00;
+  --ui-warn-border: #c99218;
+  --ui-alert-bg: #fde0de;
+  --ui-alert-ink: #8f1b16;
+  --ui-alert-border: #c44b45;
+  --ui-radius: 0px;
+  --ui-radius-sm: 0px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.02em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "Chakra Petch", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   5. 向量雷達 phosphor-vector
+      Dark tactical schematic HUD: 16px coordinate dot-matrix void, open panes
+      framed by 4-corner L-shaped target reticles, full monospace tabular grid,
+      and bracketed terminal command triggers.
+   ========================================================================== */
+[data-ui-style="phosphor-vector"] {
+  --ui-canvas: #060b10;
+  --ui-surface: #0c141d;
+  --ui-surface-subtle: #101b27;
+  --ui-header: #091018;
+  --ui-header-ink: #dff2f7;
+  --ui-header-border: #254457;
+  --ui-ink: #dff2f7;
+  --ui-ink-secondary: #b2ccd6;
+  --ui-muted: #7fa0ad;
+  --ui-line: #1e3848;
+  --ui-line-strong: #4fd1e8;
+  --ui-action: #4fd1e8;
+  --ui-action-hover: #7be0f2;
+  --ui-action-ink: #05131a;
+  --ui-ok-dot: #38d388;
+  --ui-warn-bg: #33260d;
+  --ui-warn-ink: #f7c868;
+  --ui-warn-border: #7d5b1a;
+  --ui-alert-bg: #3b151a;
+  --ui-alert-ink: #ff9da5;
+  --ui-alert-border: #963640;
+  --ui-radius: 0px;
+  --ui-radius-sm: 0px;
   --ui-stroke: 1px;
   --ui-space: 15px;
-  --ui-title-track: -0.01em;
+  --ui-title-track: 0.01em;
+  --ui-font: "IBM Plex Mono", "JetBrains Mono", Consolas, "Noto Sans TC", monospace;
+  --ui-display: "IBM Plex Mono", "JetBrains Mono", Consolas, "Noto Sans TC", monospace;
+  --ui-mono: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace;
+  --ui-canvas-pattern: radial-gradient(#1f3b4d 1px, transparent 1px);
+  --ui-pattern-size: 16px 16px;
+}
+
+/* ==========================================================================
+   6. 烏木金繼 kiln-lacquer
+      Architectural urushi lacquerware & burnished brass inlay: flips the header
+      into an asymmetric LEFT VERTICAL BOOK-SPINE column with generous gallery
+      negative space, 1px bronze hairlines, and rotated diamond seals.
+   ========================================================================== */
+[data-ui-style="kiln-lacquer"] {
+  --ui-canvas: #12100e;
+  --ui-surface: #1b1815;
+  --ui-surface-subtle: #231f1b;
+  --ui-header: #15120f;
+  --ui-header-ink: #f4efe6;
+  --ui-header-border: #6e562d;
+  --ui-ink: #f4efe6;
+  --ui-ink-secondary: #cfc6b8;
+  --ui-muted: #a49a8b;
+  --ui-line: #3b342b;
+  --ui-line-strong: #e5ab4c;
+  --ui-action: #e5ab4c;
+  --ui-action-hover: #f0be69;
+  --ui-action-ink: #191308;
+  --ui-ok-dot: #4ac985;
+  --ui-warn-bg: #3b2c11;
+  --ui-warn-ink: #f6cc76;
+  --ui-warn-border: #805f22;
+  --ui-alert-bg: #401b19;
+  --ui-alert-ink: #ffa39e;
+  --ui-alert-border: #8f3b36;
+  --ui-radius: 2px;
+  --ui-radius-sm: 2px;
+  --ui-stroke: 1px;
+  --ui-space: 18px;
+  --ui-title-track: 0.01em;
   --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --ui-display: var(--ui-font);
+  --ui-display: "Noto Serif TC", "Newsreader", Georgia, serif;
   --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   Shared Base Primitives (.ui-*) + Style-Specific Structural Grammars
+   ========================================================================== */
+
+[data-ui-style] {
+  background-color: var(--ui-canvas);
+  background-image: var(--ui-canvas-pattern, none);
+  background-size: var(--ui-pattern-size, auto);
+  color: var(--ui-ink);
+  font-family: var(--ui-font);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-ui-style] .ui-sheet {
+  background: var(--ui-surface);
+  border: var(--ui-stroke) solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  position: relative;
+}
+
+[data-ui-style] .ui-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: calc(var(--ui-space) * 0.78) var(--ui-space);
+  background: var(--ui-header);
+  color: var(--ui-header-ink);
+  border-bottom: var(--ui-stroke) solid var(--ui-header-border);
+}
+
+[data-ui-style] .ui-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+[data-ui-style] .ui-code {
+  font-family: var(--ui-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.14rem 0.42rem;
+  border: 1px solid currentColor;
+  border-radius: var(--ui-radius-sm);
+}
+
+[data-ui-style] .ui-head h3 {
+  margin: 0;
+  font: 700 1.08rem/1.28 var(--ui-display);
+  letter-spacing: var(--ui-title-track);
+}
+
+[data-ui-style] .ui-date {
+  font-family: var(--ui-mono);
+  font-size: 0.76rem;
+  opacity: 0.88;
+}
+
+[data-ui-style] .ui-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--ui-line);
+  border-bottom: var(--ui-stroke) solid var(--ui-line);
+}
+
+[data-ui-style] .ui-telemetry-cell {
+  background: var(--ui-surface-subtle);
+  padding: 0.55rem var(--ui-space);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+[data-ui-style] .ui-telemetry-label {
+  font-size: 0.75rem;
+  color: var(--ui-muted);
+}
+
+[data-ui-style] .ui-telemetry-val {
+  font-family: var(--ui-mono);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ui-ink);
+}
+
+[data-ui-style] .ui-records {
+  padding: var(--ui-space);
+  display: grid;
+  gap: calc(var(--ui-space) * 0.75);
+}
+
+[data-ui-style] .ui-record-primary {
+  padding: calc(var(--ui-space) * 0.82);
+  border: var(--ui-stroke) solid var(--ui-line);
+  border-left: 3px solid var(--ui-line-strong);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-surface);
+  position: relative;
+}
+
+[data-ui-style] .ui-record-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+[data-ui-style] .ui-record-top b {
+  font: 700 0.98rem/1.35 var(--ui-display);
+  color: var(--ui-ink);
+}
+
+[data-ui-style] .ui-badge-warn,
+[data-ui-style] .ui-badge-alert {
+  border-radius: var(--ui-radius-sm);
+  padding: 0.12rem 0.48rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+[data-ui-style] .ui-badge-warn {
+  background: var(--ui-warn-bg);
+  color: var(--ui-warn-ink);
+  border: 1px solid var(--ui-warn-border);
+}
+
+[data-ui-style] .ui-badge-alert {
+  background: var(--ui-alert-bg);
+  color: var(--ui-alert-ink);
+  border: 1px solid var(--ui-alert-border);
+}
+
+[data-ui-style] .ui-progress-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin: 0.62rem 0 0.36rem;
+  color: var(--ui-muted);
+  font-family: var(--ui-mono);
+  font-size: 0.78rem;
+}
+
+[data-ui-style] .ui-progress {
+  position: relative;
+  height: 0.5rem;
+  background: var(--ui-surface-subtle);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius-sm);
+  overflow: hidden;
+}
+
+[data-ui-style] .ui-progress-bar {
+  display: block;
+  height: 100%;
+  background: var(--ui-action);
+}
+
+[data-ui-style] .ui-record-quiet {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.58rem;
+  border-top: var(--ui-stroke) solid var(--ui-line);
+  font-size: 0.83rem;
+  color: var(--ui-ink-secondary);
+}
+
+[data-ui-style] .ui-quiet-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.76rem;
+  color: var(--ui-muted);
+}
+
+[data-ui-style] .ui-ok-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ui-ok-dot);
+  display: inline-block;
+}
+
+[data-ui-style] .ui-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: calc(var(--ui-space) * 0.7) var(--ui-space);
+  border-top: var(--ui-stroke) solid var(--ui-line);
+  background: var(--ui-surface-subtle);
+  font-size: 0.79rem;
+  color: var(--ui-muted);
+  position: relative;
+}
+
+[data-ui-style] .ui-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+[data-ui-style] .ui-btn-ghost {
+  border: 1px solid var(--ui-line-strong);
+  background: transparent;
+  color: var(--ui-ink);
+  border-radius: var(--ui-radius-sm);
+  padding: 0.34rem 0.68rem;
+  font: 600 0.79rem/1.2 var(--ui-font);
+  cursor: pointer;
+}
+
+[data-ui-style] .ui-btn-primary {
+  border: 1px solid var(--ui-action);
+  background: var(--ui-action);
+  color: var(--ui-action-ink);
+  border-radius: var(--ui-radius-sm);
+  padding: 0.34rem 0.74rem;
+  font: 700 0.79rem/1.2 var(--ui-font);
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Grammar 1 Overrides: editorial-broadsheet (Frameless Print Monograph)
+   -------------------------------------------------------------------------- */
+[data-ui-style="editorial-broadsheet"] .ui-sheet {
+  background: transparent;
+  border: 0;
+  border-top: 4px solid var(--ui-ink);
+  border-bottom: 2px solid var(--ui-ink);
+}
+[data-ui-style="editorial-broadsheet"] .ui-head {
+  padding-inline: 0;
+  border-bottom: 3px double var(--ui-ink);
+}
+[data-ui-style="editorial-broadsheet"] .ui-head h3 {
+  font-size: 1.38rem;
+  font-weight: 800;
+}
+[data-ui-style="editorial-broadsheet"] .ui-code {
+  border: 0;
+  border-right: 1px solid var(--ui-ink);
+  padding: 0 0.55rem 0 0;
+}
+[data-ui-style="editorial-broadsheet"] .ui-telemetry {
+  background: var(--ui-line);
+  border-bottom: 1px solid var(--ui-ink);
+}
+[data-ui-style="editorial-broadsheet"] .ui-telemetry-cell {
+  background: var(--ui-canvas);
+  padding-inline: 0.65rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+}
+[data-ui-style="editorial-broadsheet"] .ui-telemetry-val {
+  font-family: var(--ui-display);
+  font-size: 1.24rem;
+}
+[data-ui-style="editorial-broadsheet"] .ui-records {
+  padding-inline: 0;
+}
+[data-ui-style="editorial-broadsheet"] .ui-record-primary {
+  background: transparent;
+  border: 0;
+  border-left: 3px solid var(--ui-action);
+  padding: 0.15rem 0 0.25rem 0.95rem;
+}
+[data-ui-style="editorial-broadsheet"] .ui-progress {
+  height: 4px;
+  border: 0;
+  background: #cfd4c8;
+  overflow: visible;
+}
+[data-ui-style="editorial-broadsheet"] .ui-progress::after {
+  content: "";
+  position: absolute;
+  left: 70%;
+  top: -4px;
+  width: 2px;
+  height: 12px;
+  background: var(--ui-ink);
+}
+[data-ui-style="editorial-broadsheet"] .ui-foot {
+  background: transparent;
+  padding-inline: 0;
+  border-top: 1px solid var(--ui-ink);
+}
+[data-ui-style="editorial-broadsheet"] .ui-btn-ghost {
+  border: 0;
+  border-bottom: 1.5px solid var(--ui-ink);
+  padding: 0.2rem 0.1rem;
+}
+[data-ui-style="editorial-broadsheet"] .ui-btn-ghost::after {
+  content: " ↗";
+}
+
+/* --------------------------------------------------------------------------
+   Grammar 2 Overrides: cassette-console (Anodized Hardware & Sunken LCD)
+   -------------------------------------------------------------------------- */
+[data-ui-style="cassette-console"] .ui-sheet {
+  border: 1px solid #9aa4b0;
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 0 #939da9, 0 12px 20px -8px rgba(24, 29, 35, 0.25);
+  overflow: hidden;
+}
+[data-ui-style="cassette-console"] .ui-head {
+  background: linear-gradient(180deg, #eaedf1 0%, #dce2e8 100%);
+  border-bottom: 1px solid #a4aeb9;
+}
+[data-ui-style="cassette-console"] .ui-code {
+  background: #181d23;
+  color: #eef1f4;
+  border-color: #181d23;
+}
+[data-ui-style="cassette-console"] .ui-telemetry {
+  margin: 0.75rem var(--ui-space) 0;
+  border-radius: 6px;
+  background: #0d1412;
+  border: 2px solid #9aa4b0;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+[data-ui-style="cassette-console"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  padding: 0.5rem 0.75rem;
+}
+[data-ui-style="cassette-console"] .ui-telemetry-label {
+  color: var(--ui-lcd-muted);
+  font-family: var(--ui-mono);
+  font-size: 0.7rem;
+}
+[data-ui-style="cassette-console"] .ui-telemetry-val {
+  color: var(--ui-lcd-ink);
+  font-size: 1rem;
+}
+[data-ui-style="cassette-console"] .ui-record-primary {
+  background: #f7f9fb;
+  border: 1px solid #b5bec9;
+  border-radius: 7px;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+[data-ui-style="cassette-console"] .ui-progress {
+  height: 0.62rem;
+  background: #cfd6de;
+  border: 1px solid #9aa4b0;
+  border-radius: 3px;
+}
+[data-ui-style="cassette-console"] .ui-progress-bar {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ui-action) 0px,
+    var(--ui-action) 10px,
+    #cfd6de 10px,
+    #cfd6de 12px
+  );
+}
+[data-ui-style="cassette-console"] .ui-btn-ghost {
+  background: #f8fafb;
+  border: 1px solid #8c96a3;
+  box-shadow: 0 3px 0 #8c96a3;
+  transform: translateY(-1px);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+[data-ui-style="cassette-console"] .ui-btn-primary {
+  border: 1px solid #7d2009;
+  box-shadow: 0 3px 0 #7d2009;
+  transform: translateY(-1px);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+[data-ui-style="cassette-console"] .ui-btn-ghost:hover,
+[data-ui-style="cassette-console"] .ui-btn-primary:hover {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #5b636e;
+}
+
+/* --------------------------------------------------------------------------
+   Grammar 3 Overrides: risograph-stamp (Neo-Brutalist Work-Slip & Perforation)
+   -------------------------------------------------------------------------- */
+[data-ui-style="risograph-stamp"] .ui-sheet {
+  border: 2px solid #11161c;
+  box-shadow: 6px 6px 0 #11161c;
+}
+[data-ui-style="risograph-stamp"] .ui-head {
+  border-bottom: 2px solid #11161c;
+}
+[data-ui-style="risograph-stamp"] .ui-telemetry {
+  gap: 2px;
+  background: #11161c;
+  border-bottom: 2px solid #11161c;
+}
+[data-ui-style="risograph-stamp"] .ui-record-primary {
+  border: 2px solid #11161c;
+  border-left-width: 6px;
+  box-shadow: 3px 3px 0 #11161c;
+}
+[data-ui-style="risograph-stamp"] .ui-badge-warn {
+  border: 2px solid #11161c;
+}
+[data-ui-style="risograph-stamp"] .ui-badge-alert {
+  border: 2px solid #871410;
+  transform: rotate(-2.5deg);
+  box-shadow: 2px 2px 0 #871410;
+}
+[data-ui-style="risograph-stamp"] .ui-progress {
+  height: 0.72rem;
+  border: 2px solid #11161c;
+  background: #ffffff;
+}
+[data-ui-style="risograph-stamp"] .ui-progress-bar {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--ui-action) 0px,
+    var(--ui-action) 6px,
+    #871410 6px,
+    #871410 10px
+  );
+}
+[data-ui-style="risograph-stamp"] .ui-foot {
+  border-top: 2px dashed #11161c;
+  background: #f5f6f1;
+}
+[data-ui-style="risograph-stamp"] .ui-foot::before,
+[data-ui-style="risograph-stamp"] .ui-foot::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ui-canvas);
+  border: 2px solid #11161c;
+}
+[data-ui-style="risograph-stamp"] .ui-foot::before { left: -9px; }
+[data-ui-style="risograph-stamp"] .ui-foot::after { right: -9px; }
+[data-ui-style="risograph-stamp"] .ui-btn-ghost {
+  background: #ffffff;
+  border: 2px solid #11161c;
+  box-shadow: 3px 3px 0 #11161c;
+}
+[data-ui-style="risograph-stamp"] .ui-btn-primary {
+  border: 2px solid #11161c;
+  box-shadow: 3px 3px 0 #11161c;
+}
+
+/* --------------------------------------------------------------------------
+   Grammar 4 Overrides: chamfer-rig (45° Octagonal Cut Armor & Hazard Rail)
+   -------------------------------------------------------------------------- */
+[data-ui-style="chamfer-rig"] .ui-sheet {
+  border: 2px solid #49575f;
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+[data-ui-style="chamfer-rig"] .ui-head {
+  position: relative;
+  padding-top: calc(var(--ui-space) * 0.78 + 6px);
+  border-bottom: 2px solid #d99b26;
+}
+[data-ui-style="chamfer-rig"] .ui-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #e09f24 0px,
+    #e09f24 8px,
+    #161f24 8px,
+    #161f24 16px
+  );
+}
+[data-ui-style="chamfer-rig"] .ui-head h3 {
+  text-transform: uppercase;
+  font-size: 1.16rem;
+}
+[data-ui-style="chamfer-rig"] .ui-record-primary {
+  border: 1px solid #8a99a1;
+  border-left: 6px solid var(--ui-action);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+[data-ui-style="chamfer-rig"] .ui-badge-warn,
+[data-ui-style="chamfer-rig"] .ui-badge-alert,
+[data-ui-style="chamfer-rig"] .ui-btn-ghost,
+[data-ui-style="chamfer-rig"] .ui-btn-primary {
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+[data-ui-style="chamfer-rig"] .ui-btn-ghost {
+  background: #dce3e1;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Grammar 5 Overrides: phosphor-vector (Coordinate Matrix & Corner Reticles)
+   -------------------------------------------------------------------------- */
+[data-ui-style="phosphor-vector"] .ui-sheet {
+  background: rgba(9, 16, 24, 0.88);
+  border: 1px solid #234357;
+}
+[data-ui-style="phosphor-vector"] .ui-code::before { content: "["; }
+[data-ui-style="phosphor-vector"] .ui-code::after { content: "]"; }
+[data-ui-style="phosphor-vector"] .ui-code {
+  border: 0;
+  padding-inline: 0;
+  color: var(--ui-action);
+}
+[data-ui-style="phosphor-vector"] .ui-record-primary {
+  border: 1px dashed #214054;
+  background:
+    linear-gradient(var(--ui-action), var(--ui-action)) left top / 10px 2px no-repeat,
+    linear-gradient(var(--ui-action), var(--ui-action)) left top / 2px 10px no-repeat,
+    linear-gradient(var(--ui-action), var(--ui-action)) right top / 10px 2px no-repeat,
+    linear-gradient(var(--ui-action), var(--ui-action)) right top / 2px 10px no-repeat,
+    linear-gradient(var(--ui-action), var(--ui-action)) left bottom / 10px 2px no-repeat,
+    linear-gradient(var(--ui-action), var(--ui-action)) left bottom / 2px 10px no-repeat,
+    linear-gradient(var(--ui-action), var(--ui-action)) right bottom / 10px 2px no-repeat,
+    linear-gradient(var(--ui-action), var(--ui-action)) right bottom / 2px 10px no-repeat,
+    #0a121a;
+}
+[data-ui-style="phosphor-vector"] .ui-progress {
+  height: 0.56rem;
+  background: repeating-linear-gradient(
+    90deg,
+    #162a38 0px,
+    #162a38 2px,
+    #091119 2px,
+    #091119 8px
+  );
+}
+[data-ui-style="phosphor-vector"] .ui-btn-ghost::before { content: "[ "; }
+[data-ui-style="phosphor-vector"] .ui-btn-ghost::after { content: " ]"; }
+[data-ui-style="phosphor-vector"] .ui-btn-ghost {
+  border-color: #2c546b;
+}
+[data-ui-style="phosphor-vector"] .ui-btn-primary::before { content: "▸ "; }
+
+/* --------------------------------------------------------------------------
+   Grammar 6 Overrides: kiln-lacquer (Left Vertical Book-Spine & Brass Inlay)
+   -------------------------------------------------------------------------- */
+[data-ui-style="kiln-lacquer"] .ui-sheet {
+  display: grid;
+  grid-template-columns: 7.4rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  border: 1px solid #4a3f31;
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.55);
+}
+[data-ui-style="kiln-lacquer"] .ui-head {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 0;
+  border-right: 1px solid var(--ui-header-border);
+  padding: var(--ui-space) 0.9rem;
+}
+[data-ui-style="kiln-lacquer"] .ui-title-group {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+[data-ui-style="kiln-lacquer"] .ui-code {
+  color: var(--ui-action);
+  border-color: #6e562d;
+}
+[data-ui-style="kiln-lacquer"] .ui-head h3 {
+  font-size: 1.12rem;
+  line-height: 1.4;
+}
+[data-ui-style="kiln-lacquer"] .ui-telemetry,
+[data-ui-style="kiln-lacquer"] .ui-records,
+[data-ui-style="kiln-lacquer"] .ui-foot {
+  grid-column: 2;
+}
+[data-ui-style="kiln-lacquer"] .ui-record-primary {
+  border: 0;
+  border-top: 1px solid #4a3f31;
+  border-bottom: 1px solid #4a3f31;
+  background: #201c18;
+  padding-inline: 0.85rem;
+}
+[data-ui-style="kiln-lacquer"] .ui-record-top b::before {
+  content: "◆ ";
+  color: var(--ui-action);
+  font-size: 0.72em;
+}
+[data-ui-style="kiln-lacquer"] .ui-progress {
+  height: 3px;
+  border: 0;
+  background: #383027;
+}
+
+@media (max-width: 32rem) {
+  [data-ui-style] .ui-telemetry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-ui-style="kiln-lacquer"] .ui-sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-ui-style="kiln-lacquer"] .ui-head {
+    grid-column: 1;
+    grid-row: auto;
+    flex-direction: row;
+    align-items: center;
+    border-right: 0;
+    border-bottom: 1px solid var(--ui-header-border);
+  }
+  [data-ui-style="kiln-lacquer"] .ui-title-group {
+    flex-direction: row;
+    align-items: center;
+  }
+  [data-ui-style="kiln-lacquer"] .ui-telemetry,
+  [data-ui-style="kiln-lacquer"] .ui-records,
+  [data-ui-style="kiln-lacquer"] .ui-foot {
+    grid-column: 1;
+  }
 }

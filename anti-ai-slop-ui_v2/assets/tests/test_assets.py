@@ -1,4 +1,4 @@
-"""Check the links, portable SVG assets, visual presets, contrast, and anti-slop compliance."""
+"""Check the links, portable SVG assets, structural visual grammars, contrast, and anti-slop compliance."""
 
 import json
 import re
@@ -94,11 +94,11 @@ class TestBundledAssets(unittest.TestCase):
         for relative in re.findall(r"\]\(([^):#]+)\)", skill_text):
             self.assertTrue((SKILL_DIR / relative).is_file(), relative)
 
-    def test_visual_preview_covers_each_preset(self):
+    def test_visual_preview_covers_each_preset_and_structural_grammar(self):
         preset_css = (ASSETS / "styles/presets.css").read_text(encoding="utf-8")
         preview = (ASSETS / "style-preview.html").read_text(encoding="utf-8")
         guide = (SKILL_DIR / "references/visual-presets.md").read_text(encoding="utf-8")
-        defined = re.findall(r'\[data-ui-style="([\w-]+)"\]', preset_css)
+        defined = [m.group(1) for m in re.finditer(r'\[data-ui-style="([\w-]+)"\]\s*\{', preset_css)]
         shown = re.findall(r'data-ui-style="([\w-]+)"', preview)
         self.assertEqual(len(defined), 6)
         self.assertEqual(len(set(defined)), len(defined))
@@ -107,6 +107,9 @@ class TestBundledAssets(unittest.TestCase):
         for slug in defined:
             with self.subTest(preset=slug):
                 self.assertIn(f"`{slug}`", guide)
+                # Every preset must ship real structural component rules, not just color tokens
+                structural_rules = re.findall(rf'\[data-ui-style="{re.escape(slug)}"\]\s+\.ui-', preset_css)
+                self.assertGreaterEqual(len(structural_rules), 4, f"{slug} lacks structural .ui-* rules")
 
     def test_visual_presets_meet_wcag_aa_contrast(self):
         preset_css = (ASSETS / "styles/presets.css").read_text(encoding="utf-8")
@@ -124,7 +127,13 @@ class TestBundledAssets(unittest.TestCase):
             ("--ui-alert-ink", "--ui-alert-bg"),
         )
         for name, tokens in presets.items():
-            for fg_key, bg_key in pairs:
+            check_pairs = list(pairs)
+            if "--ui-lcd-bg" in tokens:
+                check_pairs.extend([
+                    ("--ui-lcd-ink", "--ui-lcd-bg"),
+                    ("--ui-lcd-muted", "--ui-lcd-bg"),
+                ])
+            for fg_key, bg_key in check_pairs:
                 with self.subTest(preset=name, pair=f"{fg_key}/{bg_key}"):
                     self.assertIn(fg_key, tokens)
                     self.assertIn(bg_key, tokens)
