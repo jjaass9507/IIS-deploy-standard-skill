@@ -297,10 +297,10 @@ python3 anti-ai-slop-ui/scripts/slop_checker.py --verbose <HTML 或 CSS 檔案>
 
 ### 多模板版（anti-ai-slop-ui_v2）
 
-新版依使用者的首要任務挑選或自訂版型，並沿用專案的品牌、字體及元件。內建章節式入口、時程工作台、案件工作台、比較矩陣、拓樸瀏覽器與現場回報六種設計模板，以及建廠施工、廠務系統、能源與用電、採購與合約、風險與運維五組共 30 枚新 SVG。新版也內附原版 Platform Hub 的完整設計與 16 枚徽章。
+新版依首要任務選版型，並可獨立選擇視覺風格。六種版型包含章節式入口、時程工作台、案件工作台、比較矩陣、拓樸瀏覽器與現場回報。六種預設風格提供可直接引用的 CSS tokens，包含礦物編輯、工程藍圖、瑞士網格、現場工業、深色監控與柔和服務。新版另附五組共 30 枚新 SVG，並收錄原版 Platform Hub 的完整設計與 16 枚徽章。
 
 - [新版 SKILL.md](anti-ai-slop-ui_v2/SKILL.md)
-- [模板小樣](anti-ai-slop-ui_v2/assets/template-preview.html)和[圖示預覽](anti-ai-slop-ui_v2/assets/icon-gallery.html)可下載到本機瀏覽器開啟。[圖示索引](anti-ai-slop-ui_v2/references/icon-library.md)可在 GitHub 逐枚查看。
+- [版型小樣](anti-ai-slop-ui_v2/assets/template-preview.html)、[風格小樣](anti-ai-slop-ui_v2/assets/style-preview.html)和[圖示預覽](anti-ai-slop-ui_v2/assets/icon-gallery.html)可在下載完整資料夾後用本機瀏覽器開啟。[風格索引](anti-ai-slop-ui_v2/references/visual-presets.md)和[圖示索引](anti-ai-slop-ui_v2/references/icon-library.md)可在 GitHub 查看。
 - Release 的安裝檔為 `anti-ai-slop-ui-v2.skill`。手動安裝時，將完整的 `anti-ai-slop-ui_v2` 資料夾複製為 `.claude/skills/anti-ai-slop-ui-v2/`，使安裝後的資料夾與 skill 名稱一致。
 
 > 建廠 1F 與 2F 要分開交付，請使用 anti-ai-slop-ui-v2 設計時程工作台，讓 PM 能從樓層交付里程碑查看前後置及落後天數。

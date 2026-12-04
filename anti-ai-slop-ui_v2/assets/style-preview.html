@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>六種預設視覺風格</title>
+  <link rel="stylesheet" href="styles/presets.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eceff0; color: #17232a; font: 1rem/1.5 "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    main { width: min(77rem, calc(100% - 2rem)); margin: 0 auto; padding: 2.7rem 0; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; }
+    main > p { margin: .45rem 0 1.65rem; color: #3d515d; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; }
+    section { min-width: 0; }
+    h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+    .example {
+      padding: var(--ui-space);
+      background-color: var(--ui-canvas);
+      background-image: var(--ui-canvas-pattern, none);
+      background-size: var(--ui-pattern-size, auto);
+      color: var(--ui-ink);
+      font-family: var(--ui-font);
+      border: 1px solid var(--ui-line);
+    }
+    .sheet { border: var(--ui-stroke) solid var(--ui-line); border-radius: var(--ui-radius); overflow: hidden; background: var(--ui-surface); }
+    .sheet header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; padding: calc(var(--ui-space) * .75) var(--ui-space); border-bottom: var(--ui-stroke) solid var(--ui-line); background: var(--ui-header); color: var(--ui-header-ink); }
+    h3 { margin: 0; font: bold 1.25rem/1.4 var(--ui-display); letter-spacing: var(--ui-title-track); }
+    .date { font-size: .85rem; font-variant-numeric: tabular-nums; }
+    .record { padding: var(--ui-space); }
+    .issue { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; margin: 0; }
+    .issue b { font: bold 1.05rem/1.4 var(--ui-display); }
+    .status { background: var(--ui-alert-bg); color: var(--ui-alert-ink); border-radius: calc(var(--ui-radius) * .55); padding: .13rem .5rem; font-size: .82rem; white-space: nowrap; }
+    .progress-values { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .7rem 0 .35rem; color: var(--ui-muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+    meter { display: block; appearance: none; width: 100%; height: .45rem; overflow: hidden; background: var(--ui-line); border: none; border-radius: var(--ui-radius); }
+    meter::-webkit-meter-bar { background: var(--ui-line); border: 0; }
+    meter::-webkit-meter-optimum-value { background: var(--ui-action); }
+    meter::-moz-meter-bar { background: var(--ui-action); }
+    .sheet footer { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: center; margin-top: var(--ui-space); color: var(--ui-muted); font-size: .83rem; }
+    .action { border-radius: calc(var(--ui-radius) * .7); padding: .35rem .7rem; font-weight: bold; background: var(--ui-action); color: var(--ui-action-ink); }
+    @media (max-width: 50rem) { .gallery { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>六種預設視覺風格</h1>
+    <p>同一頁型、同一筆 K8 工程資料。比較色彩、字體、邊界、間距及操作樣式。</p>
+    <div class="gallery">
+      <section><h2>礦物編輯</h2><div class="example" data-ui-style="mineral-editorial"></div></section>
+      <section><h2>工程藍圖</h2><div class="example" data-ui-style="engineering-blueprint"></div></section>
+      <section><h2>瑞士網格</h2><div class="example" data-ui-style="swiss-grid"></div></section>
+      <section><h2>現場工業</h2><div class="example" data-ui-style="field-industrial"></div></section>
+      <section><h2>深色監控</h2><div class="example" data-ui-style="quiet-operations"></div></section>
+      <section><h2>柔和服務</h2><div class="example" data-ui-style="humanist-service"></div></section>
+    </div>
+    <template id="shared-sample">
+      <div class="sheet">
+        <header>
+          <h3>K8 工程交付追蹤</h3><span class="date">12/04 · 2F</span>
+        </header>
+        <div class="record">
+          <p class="issue"><b>2F 送風測試</b><span class="status">落後 1 日</span></p>
+          <p class="progress-values"><span>預定 70%</span><span>實際 65%</span></p>
+          <meter min="0" max="100" value="65" aria-label="實際累計進度 65%"></meter>
+          <footer><span>空調 8 人 · 待複測</span><span class="action">查看工項</span></footer>
+        </div>
+      </div>
+    </template>
+  </main>
+  <script>
+    const sample = document.querySelector("#shared-sample");
+    for (const example of document.querySelectorAll("[data-ui-style]")) {
+      example.append(sample.content.cloneNode(true));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+/* Scope a preset to the app root or one preview. Tokens are consumed by the app's own components. */
+[data-ui-style="mineral-editorial"] {
+  --ui-canvas: #f1f2ed;
+  --ui-surface: #ffffff;
+  --ui-header: #12161b;
+  --ui-header-ink: #f5f5ef;
+  --ui-ink: #14171a;
+  --ui-muted: #505950;
+  --ui-line: #adb5a9;
+  --ui-action: #164e78;
+  --ui-action-ink: #ffffff;
+  --ui-alert-bg: #fff1e4;
+  --ui-alert-ink: #853a1f;
+  --ui-radius: 7px;
+  --ui-stroke: 1px;
+  --ui-space: 18px;
+  --ui-title-track: -.035em;
+  --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: var(--ui-font);
+}
+
+[data-ui-style="engineering-blueprint"] {
+  --ui-canvas: #091b32;
+  --ui-surface: #102744;
+  --ui-header: #0c203b;
+  --ui-header-ink: #e5f6ff;
+  --ui-ink: #e5f6ff;
+  --ui-muted: #a9c7dc;
+  --ui-line: #477aa0;
+  --ui-action: #7cd9fa;
+  --ui-action-ink: #0a1d2d;
+  --ui-alert-bg: #453520;
+  --ui-alert-ink: #ffda91;
+  --ui-radius: 0px;
+  --ui-stroke: 1px;
+  --ui-space: 15px;
+  --ui-title-track: .02em;
+  --ui-font: "IBM Plex Mono", Consolas, "Noto Sans TC", monospace;
+  --ui-display: var(--ui-font);
+  --ui-canvas-pattern: linear-gradient(#7cd9fa24 1px, transparent 1px), linear-gradient(90deg, #7cd9fa24 1px, transparent 1px);
+  --ui-pattern-size: 16px 16px;
+}
+
+[data-ui-style="swiss-grid"] {
+  --ui-canvas: #ffffff;
+  --ui-surface: #ffffff;
+  --ui-header: #ffffff;
+  --ui-header-ink: #121212;
+  --ui-ink: #121212;
+  --ui-muted: #4b4b4b;
+  --ui-line: #181818;
+  --ui-action: #a62123;
+  --ui-action-ink: #ffffff;
+  --ui-alert-bg: #fff0ed;
+  --ui-alert-ink: #862123;
+  --ui-radius: 0px;
+  --ui-stroke: 2px;
+  --ui-space: 13px;
+  --ui-title-track: -.025em;
+  --ui-font: "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+  --ui-display: var(--ui-font);
+}
+
+[data-ui-style="field-industrial"] {
+  --ui-canvas: #eae6db;
+  --ui-surface: #fffaf0;
+  --ui-header: #efbb42;
+  --ui-header-ink: #231e14;
+  --ui-ink: #231e14;
+  --ui-muted: #5d5546;
+  --ui-line: #61574a;
+  --ui-action: #302c24;
+  --ui-action-ink: #ffffff;
+  --ui-alert-bg: #fce6a2;
+  --ui-alert-ink: #573b19;
+  --ui-radius: 3px;
+  --ui-stroke: 2px;
+  --ui-space: 17px;
+  --ui-title-track: 0;
+  --ui-font: "Barlow", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Semi Condensed", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+
+[data-ui-style="quiet-operations"] {
+  --ui-canvas: #121816;
+  --ui-surface: #1a2320;
+  --ui-header: #1a2320;
+  --ui-header-ink: #e5efea;
+  --ui-ink: #e5efea;
+  --ui-muted: #9cb1a8;
+  --ui-line: #4a6358;
+  --ui-action: #91d1b2;
+  --ui-action-ink: #12281e;
+  --ui-alert-bg: #483722;
+  --ui-alert-ink: #f9d6a4;
+  --ui-radius: 5px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -.02em;
+  --ui-font: "Atkinson Hyperlegible Next", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: var(--ui-font);
+}
+
+[data-ui-style="humanist-service"] {
+  --ui-canvas: #f1ebf2;
+  --ui-surface: #fffaff;
+  --ui-header: #fffaff;
+  --ui-header-ink: #3e2346;
+  --ui-ink: #3e2346;
+  --ui-muted: #644d6c;
+  --ui-line: #c5b2cd;
+  --ui-action: #65416d;
+  --ui-action-ink: #ffffff;
+  --ui-alert-bg: #f9e5eb;
+  --ui-alert-ink: #7b3450;
+  --ui-radius: 20px;
+  --ui-stroke: 1px;
+  --ui-space: 22px;
+  --ui-title-track: .005em;
+  --ui-font: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Noto Serif TC", "Noto Serif CJK TC", "PMingLiU", serif;
+}

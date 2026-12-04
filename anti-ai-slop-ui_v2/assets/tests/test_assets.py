@@ -64,3 +64,13 @@ class TestBundledAssets(unittest.TestCase):
             self.assertIn(path.relative_to(SKILL_DIR).as_posix(), skill_text)
         for relative in re.findall(r"\]\(([^):#]+)\)", skill_text):
             self.assertTrue((SKILL_DIR / relative).is_file(), relative)
+
+    def test_visual_preview_covers_each_preset(self):
+        preset_css = (ASSETS / "styles/presets.css").read_text(encoding="utf-8")
+        preview = (ASSETS / "style-preview.html").read_text(encoding="utf-8")
+        defined = re.findall(r'\[data-ui-style="([\w-]+)"\]', preset_css)
+        shown = re.findall(r'data-ui-style="([\w-]+)"', preview)
+        self.assertEqual(len(defined), 6)
+        self.assertEqual(len(set(defined)), len(defined))
+        self.assertCountEqual(shown, defined)
+        self.assertIn('href="styles/presets.css"', preview)
