@@ -1,4 +1,4 @@
-"""Check the links, portable SVG assets, structural visual grammars, contrast, and anti-slop compliance."""
+"""Check the links, portable SVG assets, 12 interactive tactile presets, contrast, and anti-slop compliance."""
 
 import json
 import re
@@ -94,27 +94,30 @@ class TestBundledAssets(unittest.TestCase):
         for relative in re.findall(r"\]\(([^):#]+)\)", skill_text):
             self.assertTrue((SKILL_DIR / relative).is_file(), relative)
 
-    def test_visual_preview_covers_each_preset_and_structural_grammar(self):
+    def test_visual_preview_covers_each_preset_structure_and_interactivity(self):
         preset_css = (ASSETS / "styles/presets.css").read_text(encoding="utf-8")
         preview = (ASSETS / "style-preview.html").read_text(encoding="utf-8")
         guide = (SKILL_DIR / "references/visual-presets.md").read_text(encoding="utf-8")
         defined = [m.group(1) for m in re.finditer(r'\[data-ui-style="([\w-]+)"\]\s*\{', preset_css)]
         shown = re.findall(r'data-ui-style="([\w-]+)"', preview)
-        self.assertEqual(len(defined), 6)
+        self.assertEqual(len(defined), 12)
         self.assertEqual(len(set(defined)), len(defined))
         self.assertCountEqual(shown, defined)
         self.assertIn('href="styles/presets.css"', preview)
         for slug in defined:
             with self.subTest(preset=slug):
                 self.assertIn(f"`{slug}`", guide)
-                # Every preset must ship real structural component rules, not just color tokens
                 structural_rules = re.findall(rf'\[data-ui-style="{re.escape(slug)}"\]\s+\.ui-', preset_css)
-                self.assertGreaterEqual(len(structural_rules), 4, f"{slug} lacks structural .ui-* rules")
+                self.assertGreaterEqual(len(structural_rules), 5, f"{slug} lacks structural .ui-* rules")
+                hover_rules = re.findall(rf'\[data-ui-style="{re.escape(slug)}"\][^\{{]*:hover', preset_css)
+                active_rules = re.findall(rf'\[data-ui-style="{re.escape(slug)}"\][^\{{]*:active', preset_css)
+                self.assertGreaterEqual(len(hover_rules), 2, f"{slug} lacks dedicated :hover mechanics")
+                self.assertGreaterEqual(len(active_rules), 1, f"{slug} lacks dedicated :active mechanics")
 
     def test_visual_presets_meet_wcag_aa_contrast(self):
         preset_css = (ASSETS / "styles/presets.css").read_text(encoding="utf-8")
         presets = _parse_presets(preset_css)
-        self.assertEqual(len(presets), 6)
+        self.assertEqual(len(presets), 12)
         pairs = (
             ("--ui-ink", "--ui-canvas"),
             ("--ui-ink", "--ui-surface"),

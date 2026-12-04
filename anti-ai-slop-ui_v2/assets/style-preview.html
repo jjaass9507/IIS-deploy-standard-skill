@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>六種實體工業與器物工藝 UI 風格</title>
+  <title>十二種實體工業與器物工藝互動 UI 風格</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -12,12 +12,12 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #dfe3e6;
+      background: #dde2e6;
       color: #151b21;
       font: 1rem/1.55 "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       font-variant-numeric: tabular-nums;
     }
-    main { width: min(84rem, calc(100% - 2rem)); margin: 0 auto; padding: 2.3rem 0 3.5rem; }
+    main { width: min(86rem, calc(100% - 2rem)); margin: 0 auto; padding: 2.2rem 0 3.6rem; }
     .page-head {
       display: flex;
       flex-wrap: wrap;
@@ -26,23 +26,35 @@
       gap: 1.1rem;
       border-bottom: 2px solid #151b21;
       padding-bottom: 1.1rem;
-      margin-bottom: 1.55rem;
+      margin-bottom: 1.45rem;
     }
-    h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -0.03em; line-height: 1.15; }
-    .lead { margin: 0.45rem 0 0; color: #394652; max-width: 53rem; font-size: 0.93rem; }
-    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    h1 { margin: 0; font-size: clamp(1.65rem, 3.8vw, 2.35rem); letter-spacing: -0.03em; line-height: 1.15; }
+    .lead { margin: 0.45rem 0 0; color: #36434f; max-width: 54rem; font-size: 0.92rem; }
+    .hint-bar {
+      margin: 0 0 1.35rem;
+      padding: 0.6rem 0.9rem;
+      background: #eef2f5;
+      border: 1px solid #b5c3ce;
+      border-left: 4px solid #123d5a;
+      border-radius: 5px;
+      font-size: 0.84rem;
+      color: #1d2b36;
+    }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.42rem; }
     .toolbar button {
       border: 1px solid #7c8a96;
       background: #ffffff;
       color: #151b21;
-      padding: 0.42rem 0.76rem;
+      padding: 0.4rem 0.72rem;
       border-radius: 5px;
       font: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 2px 0 #9aa6b0;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
+    .toolbar button:hover { transform: translateY(1px); box-shadow: 0 1px 0 #9aa6b0; }
     .toolbar button[aria-pressed="true"] {
       background: #151b21;
       color: #ffffff;
@@ -58,7 +70,7 @@
       align-items: start;
     }
     .gallery.grayscale .example { filter: grayscale(1); }
-    .gallery.single { grid-template-columns: minmax(0, 1fr); max-width: 50rem; }
+    .gallery.single { grid-template-columns: minmax(0, 1fr); max-width: 52rem; }
 
     .style-card { min-width: 0; }
     .style-meta {
@@ -69,33 +81,42 @@
       gap: 0.5rem;
       margin-bottom: 0.35rem;
     }
-    .style-meta h2 { margin: 0; font-size: 1.12rem; letter-spacing: -0.015em; }
+    .style-meta h2 { margin: 0; font-size: 1.1rem; letter-spacing: -0.015em; display: inline-flex; align-items: center; gap: 0.45rem; }
+    .batch-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.1rem 0.38rem;
+      border-radius: 3px;
+      background: #124734;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
     .style-meta code {
-      font: 600 0.76rem/1 "IBM Plex Mono", Consolas, monospace;
+      font: 600 0.75rem/1 "IBM Plex Mono", Consolas, monospace;
       color: #2c3b47;
       background: #cfd6dc;
-      padding: 0.22rem 0.48rem;
+      padding: 0.2rem 0.46rem;
       border-radius: 4px;
     }
     .grammar-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.35rem;
-      margin: 0 0 0.65rem;
+      margin: 0 0 0.6rem;
       padding: 0;
       list-style: none;
     }
     .grammar-tags li {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #293844;
       background: #eef2f5;
       border: 1px solid #bdcad4;
-      padding: 0.12rem 0.46rem;
+      padding: 0.12rem 0.44rem;
       border-radius: 4px;
     }
 
     .example {
-      padding: 1.3rem;
+      padding: 1.28rem;
       border-radius: 8px;
       border: 1px solid rgba(21, 27, 33, 0.16);
     }
@@ -109,81 +130,155 @@
   <main>
     <div class="page-head">
       <div>
-        <h1>六種實體工業與器物工藝 UI 風格</h1>
-        <p class="lead">完全同一份 HTML 資料（K8-2F 樓層交付追蹤），全數以真實世界精密硬體、儀器與實體文具工藝（凹槽液晶窗、機械翻頁字牌、裁切活頁耳標、雙欄感測卡匣、黑鉻滾花游標尺、導播控台電平錶）建構層次——零卡通粗框陰影、零科幻準星套版、零奶油襯線 AI Slop。</p>
+        <h1>十二種實體工業與器物工藝互動 UI 風格</h1>
+        <p class="lead">每一款皆具備專屬的物理回饋機構（Hover 讀數窗、進度尺與按鍵行程各不相同），且可直接點擊操作卡片內的按鈕與讀數槽。</p>
       </div>
       <div class="toolbar" role="toolbar" aria-label="預覽檢視切換">
         <button type="button" id="toggle-gray" aria-pressed="false">灰階結構檢視</button>
         <button type="button" id="toggle-single" aria-pressed="false">單欄放大</button>
-        <button type="button" data-filter="all" aria-pressed="true">全部 6 款</button>
-        <button type="button" data-filter="light" aria-pressed="false">淺色 4 款</button>
-        <button type="button" data-filter="dark" aria-pressed="false">深色 2 款</button>
+        <button type="button" data-filter="all" aria-pressed="true">全部 12 款</button>
+        <button type="button" data-filter="batch2" aria-pressed="false">新增 6 款 (07–12)</button>
+        <button type="button" data-filter="batch1" aria-pressed="false">前批 6 款 (01–06)</button>
+        <button type="button" data-filter="light" aria-pressed="false">淺色 8 款</button>
+        <button type="button" data-filter="dark" aria-pressed="false">深色 4 款</button>
       </div>
     </div>
 
+    <p class="hint-bar">
+      <b>即時互動實測：</b>將滑鼠移過每款的<b>讀數格、主工項卡、進度刻度與兩顆按鍵</b>觀察各別物理行程；點擊<b>「填寫複測結果」</b>可動態推進燈條／翻頁牌／卡尺／電平錶至 100%，點擊<b>「檢視歷程」</b>可展開檢驗紀錄抽屜。
+    </p>
+
     <div class="gallery" id="gallery">
-      <section class="style-card" data-tone="light">
+      <!-- Batch 2: Newly generated 6 interactive craft styles (07-12) shown first -->
+      <section class="style-card" data-tone="dark" data-batch="batch2">
+        <div class="style-meta"><h2>07 航電撥桿 <span class="batch-tag">NEW</span></h2><code>avionics-cockpit</code></div>
+        <ul class="grammar-tags">
+          <li>空巴灰藍座艙板＋DZUS 扣件</li>
+          <li>Korry 上下雙層燈號窗</li>
+          <li>Hover 掀起紅色防誤觸護蓋</li>
+          <li>襟翼卡位刻度槽</li>
+        </ul>
+        <div class="example" data-ui-style="avionics-cockpit"></div>
+      </section>
+
+      <section class="style-card" data-tone="light" data-batch="batch2">
+        <div class="style-meta"><h2>08 銀行登摺 <span class="batch-tag">NEW</span></h2><code>passbook-ledger</code></div>
+        <ul class="grammar-tags">
+          <li>凹版防偽鈔券綠刊頭</li>
+          <li>Hover 滾輪數字上翻里程窗</li>
+          <li>存摺雙色橫紋列印紙</li>
+          <li>鎳銀圓框打字機凹面鍵帽</li>
+        </ul>
+        <div class="example" data-ui-style="passbook-ledger"></div>
+      </section>
+
+      <section class="style-card" data-tone="light" data-batch="batch2">
+        <div class="style-meta"><h2>09 游標卡尺 <span class="batch-tag">NEW</span></h2><code>mitutoyo-caliper</code></div>
+        <ul class="grammar-tags">
+          <li>三豐拉絲不鏽鋼毫米主尺樑</li>
+          <li>灰綠反射式正顯液晶滑塊</li>
+          <li>Hover 游標卡爪自動滑移對位</li>
+          <li>ORIGIN 黃褐彈性橡膠圓鍵</li>
+        </ul>
+        <div class="example" data-ui-style="mitutoyo-caliper"></div>
+      </section>
+
+      <section class="style-card" data-tone="light" data-batch="batch2">
+        <div class="style-meta"><h2>10 真空螢光 <span class="batch-tag">NEW</span></h2><code>vfd-deck</code></div>
+        <ul class="grammar-tags">
+          <li>香檳鈦拉絲鋁面板</li>
+          <li>燻黑壓克力青綠 VFD 螢光窗</li>
+          <li>Hover 3D 樞軸內傾金屬撥片鍵</li>
+          <li>深色螢光格狀峰值尺</li>
+        </ul>
+        <div class="example" data-ui-style="vfd-deck"></div>
+      </section>
+
+      <section class="style-card" data-tone="light" data-batch="batch2">
+        <div class="style-meta"><h2>11 製圖藍晒 <span class="batch-tag">NEW</span></h2><code>diazo-drafting</code></div>
+        <ul class="grammar-tags">
+          <li>ISO 建築圖框標題欄格線</li>
+          <li>Hover 平行尺紅線導規滑動</li>
+          <li>Rotring 紅環針管筆側滑鍵</li>
+          <li>普魯士青晒方格描圖紙</li>
+        </ul>
+        <div class="example" data-ui-style="diazo-drafting"></div>
+      </section>
+
+      <section class="style-card" data-tone="dark" data-batch="batch2">
+        <div class="style-meta"><h2>12 深海耐壓艙 <span class="batch-tag">NEW</span></h2><code>bathysphere-brass</code></div>
+        <ul class="grammar-tags">
+          <li>雙層耐壓鑄鐵框＋黃銅銘牌</li>
+          <li>內凹琺瑯圓艙讀數錶井</li>
+          <li>船用車鐘扇形分區刻度</li>
+          <li>黃銅外環彈簧柱塞壓鍵</li>
+        </ul>
+        <div class="example" data-ui-style="bathysphere-brass"></div>
+      </section>
+
+      <!-- Batch 1: Original 6 tactile styles (01-06) with full interactive physics added -->
+      <section class="style-card" data-tone="light" data-batch="batch1">
         <div class="style-meta"><h2>01 實體機台</h2><code>cassette-console</code></div>
         <ul class="grammar-tags">
           <li>珠擊鋁合金立體機殼</li>
-          <li>內凹深橄欖 LCD 液晶窗</li>
+          <li>內凹深橄欖 LCD 背光增亮</li>
           <li>12 格分段 LED 燈陣</li>
-          <li>3D 下壓機械鍵帽</li>
+          <li>3D 下壓機械鍵帽行程</li>
         </ul>
         <div class="example" data-ui-style="cassette-console"></div>
       </section>
 
-      <section class="style-card" data-tone="light">
+      <section class="style-card" data-tone="light" data-batch="batch1">
         <div class="style-meta"><h2>02 鐵道翻牌</h2><code>solari-board</code></div>
         <ul class="grammar-tags">
           <li>瑞士 SBB 車站調度盤</li>
-          <li>帶中縫轉軸的機械翻頁字牌</li>
-          <li>鐵道紅圓靶站點進度軌</li>
-          <li>內高光月台搖臂按鍵</li>
+          <li>Hover 3D 翻動中縫機械字牌</li>
+          <li>鐵道紅圓靶指針放大對位</li>
+          <li>月台搖臂按鍵下壓回饋</li>
         </ul>
         <div class="example" data-ui-style="solari-board"></div>
       </section>
 
-      <section class="style-card" data-tone="light">
+      <section class="style-card" data-tone="light" data-batch="batch1">
         <div class="style-meta"><h2>03 活頁圖審</h2><code>index-binder</code></div>
         <ul class="grammar-tags">
           <li>階梯裁切凸出分類耳標</li>
-          <li>左側活頁打孔＋雙重裝訂線</li>
-          <li>5mm 工程方眼檢驗紙</li>
-          <li>毫米刻度直尺進度槽</li>
+          <li>Hover 活頁方眼紙張側移</li>
+          <li>左側打孔＋雙重裝訂線</li>
+          <li>雙向彈起厚紙卡書籤鍵</li>
         </ul>
         <div class="example" data-ui-style="index-binder"></div>
       </section>
 
-      <section class="style-card" data-tone="light">
+      <section class="style-card" data-tone="light" data-batch="batch1">
         <div class="style-meta"><h2>04 實驗卡匣</h2><code>ceramic-lab</code></div>
         <ul class="grammar-tags">
           <li>左感測槽＋右檢驗室雙欄分艙</li>
-          <li>三顆內凹白瓷膠囊讀數槽</li>
-          <li>內凹毛細玻璃液位刻度管</li>
-          <li>無塵室薄膜微動按鍵</li>
+          <li>Hover 白瓷膠囊感測槽鎖定</li>
+          <li>內凹毛細玻璃液位增亮</li>
+          <li>無塵室薄膜微動圓頂壓感</li>
         </ul>
         <div class="example" data-ui-style="ceramic-lab"></div>
       </section>
 
-      <section class="style-card" data-tone="dark">
+      <section class="style-card" data-tone="dark" data-batch="batch1">
         <div class="style-meta"><h2>05 光學測距</h2><code>leica-optical</code></div>
         <ul class="grammar-tags">
-          <li>黑鉻鏡筒＋頂緣精密滾花環</li>
+          <li>Hover 頂緣滾花對焦環微轉</li>
           <li>凹槽紅點對位標＋鏡筒刻字</li>
-          <li>游標尺毫米刻線＋三角指針</li>
-          <li>陽極黑金屬快門撥鍵</li>
+          <li>Hover 游標三角指針轉琥珀色</li>
+          <li>兩段式金屬快門撥鍵行程</li>
         </ul>
         <div class="example" data-ui-style="leica-optical"></div>
       </section>
 
-      <section class="style-card" data-tone="dark">
+      <section class="style-card" data-tone="dark" data-batch="batch1">
         <div class="style-meta"><h2>06 導播控台</h2><code>studio-fader</code></div>
         <ul class="grammar-tags">
-          <li>左右機櫃耳＋混音通道模組</li>
-          <li>手寫紙膠帶通道貼（Scribble Strip）</li>
+          <li>左右機櫃耳＋手寫紙膠帶貼</li>
           <li>內凹錶橋＋三色段 LED 電平錶</li>
-          <li>背光聚碳酸酯導播按鍵</li>
+          <li>Hover 聚碳酸酯導播鍵背光點亮</li>
+          <li>深槽開關按壓到底回饋</li>
         </ul>
         <div class="example" data-ui-style="studio-fader"></div>
       </section>
@@ -199,25 +294,30 @@
           <span class="ui-date">12/04 14:30</span>
         </header>
         <div class="ui-telemetry" aria-label="單行狀態帳本">
-          <div class="ui-telemetry-cell"><span class="ui-telemetry-label">工項</span><span class="ui-telemetry-val">18</span></div>
-          <div class="ui-telemetry-cell"><span class="ui-telemetry-label">異常</span><span class="ui-telemetry-val">01</span></div>
-          <div class="ui-telemetry-cell"><span class="ui-telemetry-label">累計</span><span class="ui-telemetry-val">65%</span></div>
+          <div class="ui-telemetry-cell" title="點擊切換統計視角"><span class="ui-telemetry-label">工項</span><span class="ui-telemetry-val" data-role="items">18</span></div>
+          <div class="ui-telemetry-cell" title="點擊切換統計視角"><span class="ui-telemetry-label">異常</span><span class="ui-telemetry-val" data-role="faults">01</span></div>
+          <div class="ui-telemetry-cell" title="點擊切換統計視角"><span class="ui-telemetry-label">累計</span><span class="ui-telemetry-val" data-role="pct">65%</span></div>
         </div>
         <div class="ui-records">
           <div class="ui-record-primary">
             <div class="ui-record-top">
               <b>2F 潔淨室送風測試</b>
               <div class="ui-actions">
-                <span class="ui-badge-warn">待複測</span>
-                <span class="ui-badge-alert">落後 1 日</span>
+                <span class="ui-badge-warn" data-role="warn-badge">待複測</span>
+                <span class="ui-badge-alert" data-role="alert-badge">落後 1 日</span>
               </div>
             </div>
             <div class="ui-progress-meta">
               <span>預定 70%</span>
-              <span>實際 65%（-5%）</span>
+              <span data-role="actual-text">實際 65%（-5%）</span>
             </div>
-            <div class="ui-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" aria-label="實際累計進度 65%">
-              <span class="ui-progress-bar" style="width: 65%"></span>
+            <div class="ui-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" aria-label="實際累計進度">
+              <span class="ui-progress-bar" data-role="bar" style="width: 65%"></span>
+            </div>
+            <div class="ui-drawer" data-role="drawer" hidden>
+              <div>09:15 · 初測風速壓差 42Pa（累計 65%）</div>
+              <div>11:40 · 機房 HEPA 濾網壓損平衡調校</div>
+              <div>14:30 · 空調林工待複測簽認</div>
             </div>
           </div>
           <div class="ui-record-quiet">
@@ -228,8 +328,8 @@
         <footer class="ui-foot">
           <span>空調工班 8 人 · 負責人林工</span>
           <div class="ui-actions">
-            <button type="button" class="ui-btn-ghost">檢視歷程</button>
-            <button type="button" class="ui-btn-primary">填寫複測結果</button>
+            <button type="button" class="ui-btn-ghost" data-action="history" aria-expanded="false">檢視歷程</button>
+            <button type="button" class="ui-btn-primary" data-action="complete">填寫複測結果</button>
           </div>
         </footer>
       </div>
@@ -238,7 +338,49 @@
   <script>
     const sample = document.querySelector("#shared-sample");
     for (const example of document.querySelectorAll("[data-ui-style]")) {
-      example.append(sample.content.cloneNode(true));
+      const fragment = sample.content.cloneNode(true);
+      example.append(fragment);
+
+      const sheet = example.querySelector(".ui-sheet");
+      const bar = sheet.querySelector('[data-role="bar"]');
+      const progress = sheet.querySelector(".ui-progress");
+      const faults = sheet.querySelector('[data-role="faults"]');
+      const pct = sheet.querySelector('[data-role="pct"]');
+      const actualText = sheet.querySelector('[data-role="actual-text"]');
+      const warnBadge = sheet.querySelector('[data-role="warn-badge"]');
+      const alertBadge = sheet.querySelector('[data-role="alert-badge"]');
+      const drawer = sheet.querySelector('[data-role="drawer"]');
+      const historyBtn = sheet.querySelector('[data-action="history"]');
+      const completeBtn = sheet.querySelector('[data-action="complete"]');
+
+      let done = false;
+      completeBtn.addEventListener("click", () => {
+        done = !done;
+        const nextPct = done ? 100 : 65;
+        bar.style.width = nextPct + "%";
+        progress.setAttribute("aria-valuenow", String(nextPct));
+        faults.textContent = done ? "00" : "01";
+        pct.textContent = nextPct + "%";
+        actualText.textContent = done ? "實際 100%（複測合格）" : "實際 65%（-5%）";
+        warnBadge.textContent = done ? "已簽認" : "待複測";
+        alertBadge.hidden = done;
+        completeBtn.textContent = done ? "撤銷複測" : "填寫複測結果";
+      });
+
+      historyBtn.addEventListener("click", () => {
+        const open = drawer.hidden;
+        drawer.hidden = !open;
+        historyBtn.setAttribute("aria-expanded", String(open));
+        historyBtn.textContent = open ? "收合歷程" : "檢視歷程";
+      });
+
+      for (const cell of sheet.querySelectorAll(".ui-telemetry-cell")) {
+        cell.addEventListener("click", () => {
+          const val = cell.querySelector(".ui-telemetry-val");
+          val.style.transform = "scale(1.14)";
+          setTimeout(() => { val.style.transform = ""; }, 160);
+        });
+      }
     }
 
     const gallery = document.querySelector("#gallery");
@@ -263,7 +405,9 @@
           other.setAttribute("aria-pressed", String(other === btn));
         }
         for (const card of cards) {
-          card.hidden = mode !== "all" && card.dataset.tone !== mode;
+          if (mode === "all") card.hidden = false;
+          else if (mode === "batch1" || mode === "batch2") card.hidden = card.dataset.batch !== mode;
+          else card.hidden = card.dataset.tone !== mode;
         }
       });
     }
