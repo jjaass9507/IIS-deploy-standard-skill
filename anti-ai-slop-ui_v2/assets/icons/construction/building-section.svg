@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>棟別剖面</title>
+  <g fill="currentColor" fill-opacity=".12"><path d="M8 40V20l12-6V7h15v33Z"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 40h38M8 40V20l12-6V7h15v33M8 30h27M20 7v33M20 20h15"/></g>
+  <g stroke="#176454" style="stroke:var(--icon-accent,#176454)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 13h7M24 25h7M12 35h4"/></g>
+</svg>

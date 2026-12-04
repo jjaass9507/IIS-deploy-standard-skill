@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>現場工班</title>
+  <g fill="currentColor" fill-opacity=".12"><path d="M10 27v-3a14 14 0 0 1 28 0v3Z"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 27v-3a14 14 0 0 1 28 0v3M6 27h36v5H6Zm7 15c2-7 7-10 11-10s9 3 11 10"/></g>
+  <g stroke="#176454" style="stroke:var(--icon-accent,#176454)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 18V9h8v9"/></g>
+</svg>

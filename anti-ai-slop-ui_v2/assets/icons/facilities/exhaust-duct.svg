@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>抽氣風管</title>
+  <g fill="currentColor" fill-opacity=".12"><path d="M7 7h15v16h19v14H15a8 8 0 0 1-8-8Z"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h15v16h19v14H15a8 8 0 0 1-8-8ZM4 7h21m16 13v20"/></g>
+  <g stroke="#14618b" style="stroke:var(--icon-accent,#14618b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v13a5 5 0 0 0 5 5h16m-4-4 4 4-4 4"/></g>
+</svg>

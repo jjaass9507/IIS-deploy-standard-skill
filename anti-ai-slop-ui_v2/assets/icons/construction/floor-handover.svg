@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>樓層交付</title>
+  <g fill="currentColor" fill-opacity=".12"><path d="m5 17 19-10 19 10-19 10Z"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 17 19-10 19 10-19 10ZM5 24l19 10 19-10M5 31l19 10 5-3"/></g>
+  <g stroke="#176454" style="stroke:var(--icon-accent,#176454)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m30 34 5 5 9-9"/></g>
+</svg>

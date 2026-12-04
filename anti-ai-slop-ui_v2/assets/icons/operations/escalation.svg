@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>逾期升級</title>
+  <g fill="currentColor" fill-opacity=".12"><path d="M7 38h10V28h9V18h10v20Z"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 38h10V28h9V18h10v20ZM5 38h38"/></g>
+  <g stroke="#a03d39" style="stroke:var(--icon-accent,#a03d39)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 24 15-15m-7 0h7v7"/></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>工程里程碑</title>
+  <g fill="currentColor" fill-opacity=".12"><path d="m24 9 9 9-9 9-9-9Z"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 39h32M9 36v6m15-6v6m15-6v6M24 27v12"/></g>
+  <g stroke="#176454" style="stroke:var(--icon-accent,#176454)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m24 9 9 9-9 9-9-9Z"/></g>
+</svg>

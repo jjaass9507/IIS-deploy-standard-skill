@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>負載曲線</title>
+  <g fill="currentColor" fill-opacity=".12"><path d="M8 37c5-3 6-10 11-10s6 5 10 3 7-16 12-18v25Z"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10v27h33m-24-3v3m9-3v3m9-3v3"/></g>
+  <g stroke="#8b5009" style="stroke:var(--icon-accent,#8b5009)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 37c5-3 6-10 11-10s6 5 10 3 7-16 12-18"/></g>
+</svg>

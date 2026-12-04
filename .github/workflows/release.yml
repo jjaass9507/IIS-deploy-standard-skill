@@ -57,18 +57,25 @@ jobs:
           python -m py_compile scripts/devibe_scan.py scripts/slop_checker.py
           python -m unittest discover -s assets/tests -v
 
+      - name: Anti-AI-Slop UI v2 skill tests
+        working-directory: anti-ai-slop-ui_v2
+        run: |
+          python -m py_compile scripts/devibe_scan.py scripts/slop_checker.py
+          python -m unittest discover -s assets/tests -v
+
       - name: Validate SKILL.md front matter
         run: |
           python - <<'PY'
           import re, sys
-          for skill in ("python-iis-deploy-standard", "internal-agent-integration", "python-job-packaging", "platform-people-access", "anti-ai-slop-ui"):
+          for skill in ("python-iis-deploy-standard", "internal-agent-integration", "python-job-packaging", "platform-people-access", "anti-ai-slop-ui", "anti-ai-slop-ui_v2"):
               text = open(f"{skill}/SKILL.md", encoding="utf-8").read()
               m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
               if not m: sys.exit(f"{skill}/SKILL.md has no YAML front matter")
               fields = dict(line.split(":", 1) for line in m.group(1).splitlines() if ":" in line)
               for key in ("name", "description"):
                   if not fields.get(key, "").strip(): sys.exit(f"{skill}/SKILL.md front matter is missing {key}")
-              if fields["name"].strip() != skill: sys.exit(f"{skill}: name must match the folder name")
+              expected_name = "anti-ai-slop-ui-v2" if skill == "anti-ai-slop-ui_v2" else skill
+              if fields["name"].strip() != expected_name: sys.exit(f"{skill}: expected skill name {expected_name}")
           print("front matter ok")
           PY
 
@@ -90,6 +97,10 @@ jobs:
           zip -qr dist/anti-ai-slop-ui.skill anti-ai-slop-ui -x '*/__pycache__/*' '*/.pytest_cache/*'
           cp dist/anti-ai-slop-ui.skill dist/anti-ai-slop-ui.zip
           (cd dist && sha256sum anti-ai-slop-ui.skill > anti-ai-slop-ui.skill.sha256)
+          cp -R anti-ai-slop-ui_v2 "$RUNNER_TEMP/anti-ai-slop-ui-v2"
+          (cd "$RUNNER_TEMP" && zip -qr "$GITHUB_WORKSPACE/dist/anti-ai-slop-ui-v2.skill" anti-ai-slop-ui-v2 -x '*/__pycache__/*' '*/.pytest_cache/*')
+          cp dist/anti-ai-slop-ui-v2.skill dist/anti-ai-slop-ui-v2.zip
+          (cd dist && sha256sum anti-ai-slop-ui-v2.skill > anti-ai-slop-ui-v2.skill.sha256)
 
       - name: Publish release
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
@@ -102,6 +113,7 @@ jobs:
             dist/python-job-packaging.skill dist/python-job-packaging.zip dist/python-job-packaging.skill.sha256 \
             dist/platform-people-access.skill dist/platform-people-access.zip dist/platform-people-access.skill.sha256 \
             dist/anti-ai-slop-ui.skill dist/anti-ai-slop-ui.zip dist/anti-ai-slop-ui.skill.sha256 \
+            dist/anti-ai-slop-ui-v2.skill dist/anti-ai-slop-ui-v2.zip dist/anti-ai-slop-ui-v2.skill.sha256 \
             --repo "${{ github.repository }}" --target "${{ github.sha }}" \
             --title "python-iis-deploy-standard（規範 v1.2）build ${{ github.run_number }}" \
-            --notes "部署規範 skill（python-iis-deploy-standard）、內部 Agent 串接 skill（internal-agent-integration）、排程打包 skill（python-job-packaging）、人員權限 skill（platform-people-access）與去 AI Slop 前端設計 skill（anti-ai-slop-ui）。下載 .skill（或內容相同的 .zip），安裝方式見 README。"
+            --notes "部署規範 skill（python-iis-deploy-standard）、內部 Agent 串接 skill（internal-agent-integration）、排程打包 skill（python-job-packaging）、人員權限 skill（platform-people-access）、去 AI Slop 前端設計 skill（anti-ai-slop-ui）及多模板新版（anti-ai-slop-ui-v2）。下載 .skill（或內容相同的 .zip），安裝方式見 README。"

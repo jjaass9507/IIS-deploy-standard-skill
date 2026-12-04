@@ -295,6 +295,18 @@ python3 anti-ai-slop-ui/scripts/devibe_scan.py <前端原始碼目錄>
 python3 anti-ai-slop-ui/scripts/slop_checker.py --verbose <HTML 或 CSS 檔案>
 ```
 
+### 多模板版（anti-ai-slop-ui_v2）
+
+新版依使用者的首要任務挑選或自訂版型，並沿用專案的品牌、字體及元件。內建章節式入口、時程工作台、案件工作台、比較矩陣、拓樸瀏覽器與現場回報六種設計模板，以及建廠施工、廠務系統、能源與用電、採購與合約、風險與運維五組共 30 枚新 SVG。新版也內附原版 Platform Hub 的完整設計與 16 枚徽章。
+
+- [新版 SKILL.md](anti-ai-slop-ui_v2/SKILL.md)
+- [模板小樣](anti-ai-slop-ui_v2/assets/template-preview.html)和[圖示預覽](anti-ai-slop-ui_v2/assets/icon-gallery.html)可下載到本機瀏覽器開啟。[圖示索引](anti-ai-slop-ui_v2/references/icon-library.md)可在 GitHub 逐枚查看。
+- Release 的安裝檔為 `anti-ai-slop-ui-v2.skill`。手動安裝時，將完整的 `anti-ai-slop-ui_v2` 資料夾複製為 `.claude/skills/anti-ai-slop-ui-v2/`，使安裝後的資料夾與 skill 名稱一致。
+
+> 建廠 1F 與 2F 要分開交付，請使用 anti-ai-slop-ui-v2 設計時程工作台，讓 PM 能從樓層交付里程碑查看前後置及落後天數。
+
+新版的兩支靜態掃描工具預設回報供複核的提示。需要用作 CI 門檻時可加上 `--strict`。
+
 ---
 
 ## 更新

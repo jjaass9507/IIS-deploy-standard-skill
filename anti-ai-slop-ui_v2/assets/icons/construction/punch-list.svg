@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>缺失清單</title>
+  <g fill="currentColor" fill-opacity=".12"><rect x="10" y="9" width="28" height="32" rx="3"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9h-5a3 3 0 0 0-3 3v26a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V12a3 3 0 0 0-3-3h-5M18 6h12v7H18Zm6 15h8m-8 7h8m-8 7h8"/></g>
+  <g stroke="#176454" style="stroke:var(--icon-accent,#176454)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 21 2 2 4-4m-6 9 2 2 4-4M17 34v2"/></g>
+</svg>
