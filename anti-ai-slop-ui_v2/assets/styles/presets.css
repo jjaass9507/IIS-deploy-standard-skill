@@ -1,55 +1,18 @@
 /*
- * Anti-AI-Slop UI v2 — Six Radically Distinct Non-AI-Slop Design Grammars
+ * Anti-AI-Slop UI v2 — Six Tactile Industrial & Physical Craft Design Systems
  *
- * Unlike superficial color-theme swaps, each [data-ui-style] defines BOTH:
- *   1. Semantic color & typography tokens (all verified >= 4.5:1 WCAG AA contrast)
- *   2. Distinct material physics, layout topology, border mechanics, control geometry,
- *      and data-bar treatments via reusable .ui-* structural classes.
+ * Every preset is engineered around real-world physical & industrial design craft
+ * (multi-material sub-assemblies, recessed readout windows, machined bevels,
+ * mechanical split-flaps, die-cut binder tabs, optical knurling, broadcast VU bridges)
+ * — ZERO generic AI flat color swaps, ZERO sci-fi/cyberpunk cliches, ZERO cream+serif slop.
  *
  * Apply `data-ui-style="<slug>"` on <html>, <body>, or a preview container.
  */
 
 /* ==========================================================================
-   1. 報紙跨頁 editorial-broadsheet
-      Frameless print monograph: zero card box, 4px masthead + 3px double rule,
-      editorial serif display, hairline column ledger, underlined text-arrow link.
-   ========================================================================== */
-[data-ui-style="editorial-broadsheet"] {
-  --ui-canvas: #eceee8;
-  --ui-surface: #f7f8f4;
-  --ui-surface-subtle: #e2e5dd;
-  --ui-header: #eceee8;
-  --ui-header-ink: #121619;
-  --ui-header-border: #121619;
-  --ui-ink: #121619;
-  --ui-ink-secondary: #313940;
-  --ui-muted: #4f5861;
-  --ui-line: #b8bdb2;
-  --ui-line-strong: #121619;
-  --ui-action: #134b70;
-  --ui-action-hover: #0c3550;
-  --ui-action-ink: #ffffff;
-  --ui-ok-dot: #167c4a;
-  --ui-warn-bg: #faecc8;
-  --ui-warn-ink: #6e3a00;
-  --ui-warn-border: #cfa855;
-  --ui-alert-bg: #fadede;
-  --ui-alert-ink: #8f1919;
-  --ui-alert-border: #d48787;
-  --ui-radius: 0px;
-  --ui-radius-sm: 0px;
-  --ui-stroke: 1px;
-  --ui-space: 18px;
-  --ui-title-track: -0.03em;
-  --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --ui-display: "Newsreader", "Noto Serif TC", Georgia, serif;
-  --ui-mono: "IBM Plex Mono", Consolas, monospace;
-}
-
-/* ==========================================================================
-   2. 實體機台 cassette-console
-      Machined anodized aluminum chassis, sunken dark olive LCD readout window,
-      segmented 12-cell LED progress array, and 3D tactile mechanical keycaps.
+   1. 實體機台 cassette-console
+      Bead-blasted anodized aluminum housing, sunken dark olive LCD readout
+      window, discrete 12-cell LED array, and 3D mechanical keycaps.
    ========================================================================== */
 [data-ui-style="cassette-console"] {
   --ui-canvas: #d8dde2;
@@ -87,169 +50,207 @@
 }
 
 /* ==========================================================================
-   3. 活版印票 risograph-stamp
-      Neo-Brutalist factory work-slip: 2px bold ink rules, 6px solid zero-blur
-      offset shadow, perforated tear-off ticket notches, tilted chop stamp,
-      and 45-degree Risograph diagonal hatch bar.
+   2. 鐵道翻牌 solari-board
+      Swiss SBB station dispatch board: cast-charcoal split-flap mechanical
+      drum display (with center hinge split-line), railway red platform sign,
+      transit-stop baton progress rail, and recessed station rocker keys.
    ========================================================================== */
-[data-ui-style="risograph-stamp"] {
-  --ui-canvas: #ebede6;
-  --ui-surface: #ffffff;
-  --ui-surface-subtle: #f3f4ef;
-  --ui-header: #102a56;
-  --ui-header-ink: #f4f6fa;
-  --ui-header-border: #11161c;
-  --ui-ink: #11161c;
-  --ui-ink-secondary: #2b3440;
-  --ui-muted: #4c5664;
-  --ui-line: #11161c;
-  --ui-line-strong: #11161c;
-  --ui-action: #b3261e;
-  --ui-action-hover: #8f1c15;
+[data-ui-style="solari-board"] {
+  --ui-canvas: #e4e6e1;
+  --ui-surface: #f7f8f5;
+  --ui-surface-subtle: #ebede8;
+  --ui-header: #16181b;
+  --ui-header-ink: #f4f5f0;
+  --ui-header-border: #0b0c0e;
+  --ui-ink: #16181b;
+  --ui-ink-secondary: #33383f;
+  --ui-muted: #4f5660;
+  --ui-line: #c4c8bf;
+  --ui-line-strong: #16181b;
+  --ui-action: #b81d1d;
+  --ui-action-hover: #921515;
   --ui-action-ink: #ffffff;
-  --ui-ok-dot: #107844;
-  --ui-warn-bg: #fff0c2;
-  --ui-warn-ink: #663c00;
-  --ui-warn-border: #11161c;
-  --ui-alert-bg: #ffdcd9;
-  --ui-alert-ink: #871410;
-  --ui-alert-border: #871410;
-  --ui-radius: 0px;
-  --ui-radius-sm: 0px;
-  --ui-stroke: 2px;
+  --ui-ok-dot: #147a46;
+  --ui-warn-bg: #fdefc7;
+  --ui-warn-ink: #6b3d00;
+  --ui-warn-border: #d9b252;
+  --ui-alert-bg: #fde0e0;
+  --ui-alert-ink: #8f1717;
+  --ui-alert-border: #dc9393;
+  --ui-lcd-bg: #1d2024;
+  --ui-lcd-ink: #f5f6f2;
+  --ui-lcd-muted: #a7b0ba;
+  --ui-radius: 6px;
+  --ui-radius-sm: 3px;
+  --ui-stroke: 1px;
   --ui-space: 16px;
   --ui-title-track: -0.02em;
   --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --ui-display: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --ui-mono: "IBM Plex Mono", Consolas, monospace;
-  --ui-canvas-pattern: radial-gradient(#b8beb0 1px, transparent 1px);
-  --ui-pattern-size: 12px 12px;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
 }
 
 /* ==========================================================================
-   4. 切角重工 chamfer-rig
-      Semiconductor fab & heavy gantry armor: 45-degree octagonal bevel cuts
-      (clip-path), diagonal caution rail, 6px I-beam structural flange,
-      and condensed stencil industrial display lettering.
+   3. 活頁圖審 index-binder
+      Japanese Kokuyo engineering binder: stepped die-cut top folder tab over
+      pressboard backing, left punched binder-ring margin, 5mm architectural
+      graph paper, graduated millimeter ruler, and cardstock tab buttons.
    ========================================================================== */
-[data-ui-style="chamfer-rig"] {
-  --ui-canvas: #dde2e0;
-  --ui-surface: #f3f6f5;
-  --ui-surface-subtle: #e5ebe9;
-  --ui-header: #161f24;
-  --ui-header-ink: #edf3f1;
-  --ui-header-border: #d99b26;
-  --ui-ink: #141c20;
-  --ui-ink-secondary: #303d44;
-  --ui-muted: #49575f;
-  --ui-line: #9aa8b0;
-  --ui-line-strong: #0c5666;
-  --ui-action: #0c5666;
-  --ui-action-hover: #083e4a;
+[data-ui-style="index-binder"] {
+  --ui-canvas: #d6dde2;
+  --ui-surface: #fbfcfa;
+  --ui-surface-subtle: #edf2f5;
+  --ui-header: #eef2f5;
+  --ui-header-ink: #172430;
+  --ui-header-border: #b8c5cf;
+  --ui-ink: #172430;
+  --ui-ink-secondary: #304252;
+  --ui-muted: #4a5d6e;
+  --ui-line: #bfd0dc;
+  --ui-line-strong: #14533f;
+  --ui-action: #14533f;
+  --ui-action-hover: #0d3b2c;
   --ui-action-ink: #ffffff;
-  --ui-ok-dot: #127d4e;
-  --ui-warn-bg: #fcedc2;
-  --ui-warn-ink: #6b3e00;
-  --ui-warn-border: #c99218;
-  --ui-alert-bg: #fde0de;
-  --ui-alert-ink: #8f1b16;
-  --ui-alert-border: #c44b45;
-  --ui-radius: 0px;
-  --ui-radius-sm: 0px;
+  --ui-ok-dot: #157a4c;
+  --ui-warn-bg: #fceed0;
+  --ui-warn-ink: #6c3e00;
+  --ui-warn-border: #d8b263;
+  --ui-alert-bg: #fce2e4;
+  --ui-alert-ink: #911a24;
+  --ui-alert-border: #dc99a0;
+  --ui-radius: 6px;
+  --ui-radius-sm: 3px;
   --ui-stroke: 1px;
   --ui-space: 16px;
-  --ui-title-track: 0.02em;
+  --ui-title-track: -0.015em;
+  --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   4. 實驗卡匣 ceramic-lab
+      Cleanroom analytical instrument: asymmetric 2-column modular bay (left
+      dock with sunken white capsule sensor wells + right assay chamber),
+      recessed glass capillary gauge, and sealed membrane dome switches.
+   ========================================================================== */
+[data-ui-style="ceramic-lab"] {
+  --ui-canvas: #dce5e8;
+  --ui-surface: #ffffff;
+  --ui-surface-subtle: #e6eef1;
+  --ui-header: #e6eef1;
+  --ui-header-ink: #12232b;
+  --ui-header-border: #bdd0d7;
+  --ui-ink: #12232b;
+  --ui-ink-secondary: #2d434e;
+  --ui-muted: #48606b;
+  --ui-line: #c2d3da;
+  --ui-line-strong: #0c556a;
+  --ui-action: #0c556a;
+  --ui-action-hover: #083d4d;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #118056;
+  --ui-warn-bg: #fef1d1;
+  --ui-warn-ink: #704000;
+  --ui-warn-border: #dfb968;
+  --ui-alert-bg: #fde4e7;
+  --ui-alert-ink: #941b29;
+  --ui-alert-border: #e3a0a9;
+  --ui-radius: 14px;
+  --ui-radius-sm: 6px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.015em;
+  --ui-font: "Atkinson Hyperlegible Next", "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   5. 光學測距 leica-optical
+      German matte black-chrome rangefinder & microscope barrel: top micro-
+      knurled metal grip ring, red enamel index dot, paint-filled engraved
+      depth scale with amber vernier needle, and machined shutter keys.
+   ========================================================================== */
+[data-ui-style="leica-optical"] {
+  --ui-canvas: #111214;
+  --ui-surface: #1a1c1f;
+  --ui-surface-subtle: #141618;
+  --ui-header: #141618;
+  --ui-header-ink: #f0f2f4;
+  --ui-header-border: #2e3238;
+  --ui-ink: #f0f2f4;
+  --ui-ink-secondary: #c4c9d0;
+  --ui-muted: #9299a3;
+  --ui-line: #2d3137;
+  --ui-line-strong: #e09f36;
+  --ui-action: #e09f36;
+  --ui-action-hover: #edb04d;
+  --ui-action-ink: #171208;
+  --ui-ok-dot: #36c97d;
+  --ui-warn-bg: #382a10;
+  --ui-warn-ink: #f7c96d;
+  --ui-warn-border: #7d5d22;
+  --ui-alert-bg: #3e1818;
+  --ui-alert-ink: #ffa1a1;
+  --ui-alert-border: #8f3838;
+  --ui-radius: 8px;
+  --ui-radius-sm: 4px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.01em;
   --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --ui-display: "Barlow Condensed", "Chakra Petch", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
   --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
 }
 
 /* ==========================================================================
-   5. 向量雷達 phosphor-vector
-      Dark tactical schematic HUD: 16px coordinate dot-matrix void, open panes
-      framed by 4-corner L-shaped target reticles, full monospace tabular grid,
-      and bracketed terminal command triggers.
+   6. 導播控台 studio-fader
+      Broadcast mixing console & rack module: bolted dark rack-ears, masking-
+      tape scribble-strip channel label, recessed dark meter bridge, tri-zone
+      16-cell LED VU peak meter, and backlit polycarbonate switcher keys.
    ========================================================================== */
-[data-ui-style="phosphor-vector"] {
-  --ui-canvas: #060b10;
-  --ui-surface: #0c141d;
-  --ui-surface-subtle: #101b27;
-  --ui-header: #091018;
-  --ui-header-ink: #dff2f7;
-  --ui-header-border: #254457;
-  --ui-ink: #dff2f7;
-  --ui-ink-secondary: #b2ccd6;
-  --ui-muted: #7fa0ad;
-  --ui-line: #1e3848;
-  --ui-line-strong: #4fd1e8;
-  --ui-action: #4fd1e8;
-  --ui-action-hover: #7be0f2;
-  --ui-action-ink: #05131a;
-  --ui-ok-dot: #38d388;
-  --ui-warn-bg: #33260d;
-  --ui-warn-ink: #f7c868;
-  --ui-warn-border: #7d5b1a;
-  --ui-alert-bg: #3b151a;
-  --ui-alert-ink: #ff9da5;
-  --ui-alert-border: #963640;
-  --ui-radius: 0px;
-  --ui-radius-sm: 0px;
+[data-ui-style="studio-fader"] {
+  --ui-canvas: #171b20;
+  --ui-surface: #222830;
+  --ui-surface-subtle: #1b2027;
+  --ui-header: #191e24;
+  --ui-header-ink: #ebeef2;
+  --ui-header-border: #323b46;
+  --ui-ink: #ebeef2;
+  --ui-ink-secondary: #c3cbd4;
+  --ui-muted: #94a0ad;
+  --ui-line: #343d48;
+  --ui-line-strong: #e26236;
+  --ui-action: #e26236;
+  --ui-action-hover: #ee744a;
+  --ui-action-ink: #180b06;
+  --ui-ok-dot: #46d185;
+  --ui-warn-bg: #3a2c12;
+  --ui-warn-ink: #f7cb72;
+  --ui-warn-border: #7d5f26;
+  --ui-alert-bg: #401a1d;
+  --ui-alert-ink: #ffa3ab;
+  --ui-alert-border: #8f3a42;
+  --ui-lcd-bg: #101418;
+  --ui-lcd-ink: #7ee2a8;
+  --ui-lcd-muted: #8ea0b0;
+  --ui-radius: 7px;
+  --ui-radius-sm: 4px;
   --ui-stroke: 1px;
-  --ui-space: 15px;
-  --ui-title-track: 0.01em;
-  --ui-font: "IBM Plex Mono", "JetBrains Mono", Consolas, "Noto Sans TC", monospace;
-  --ui-display: "IBM Plex Mono", "JetBrains Mono", Consolas, "Noto Sans TC", monospace;
-  --ui-mono: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace;
-  --ui-canvas-pattern: radial-gradient(#1f3b4d 1px, transparent 1px);
-  --ui-pattern-size: 16px 16px;
+  --ui-space: 16px;
+  --ui-title-track: -0.015em;
+  --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
 }
 
 /* ==========================================================================
-   6. 烏木金繼 kiln-lacquer
-      Architectural urushi lacquerware & burnished brass inlay: flips the header
-      into an asymmetric LEFT VERTICAL BOOK-SPINE column with generous gallery
-      negative space, 1px bronze hairlines, and rotated diamond seals.
-   ========================================================================== */
-[data-ui-style="kiln-lacquer"] {
-  --ui-canvas: #12100e;
-  --ui-surface: #1b1815;
-  --ui-surface-subtle: #231f1b;
-  --ui-header: #15120f;
-  --ui-header-ink: #f4efe6;
-  --ui-header-border: #6e562d;
-  --ui-ink: #f4efe6;
-  --ui-ink-secondary: #cfc6b8;
-  --ui-muted: #a49a8b;
-  --ui-line: #3b342b;
-  --ui-line-strong: #e5ab4c;
-  --ui-action: #e5ab4c;
-  --ui-action-hover: #f0be69;
-  --ui-action-ink: #191308;
-  --ui-ok-dot: #4ac985;
-  --ui-warn-bg: #3b2c11;
-  --ui-warn-ink: #f6cc76;
-  --ui-warn-border: #805f22;
-  --ui-alert-bg: #401b19;
-  --ui-alert-ink: #ffa39e;
-  --ui-alert-border: #8f3b36;
-  --ui-radius: 2px;
-  --ui-radius-sm: 2px;
-  --ui-stroke: 1px;
-  --ui-space: 18px;
-  --ui-title-track: 0.01em;
-  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --ui-display: "Noto Serif TC", "Newsreader", Georgia, serif;
-  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
-}
-
-/* ==========================================================================
-   Shared Base Primitives (.ui-*) + Style-Specific Structural Grammars
+   Shared Base Primitives (.ui-*)
    ========================================================================== */
 
 [data-ui-style] {
   background-color: var(--ui-canvas);
-  background-image: var(--ui-canvas-pattern, none);
-  background-size: var(--ui-pattern-size, auto);
   color: var(--ui-ink);
   font-family: var(--ui-font);
   font-variant-numeric: tabular-nums;
@@ -285,20 +286,20 @@
   font-family: var(--ui-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.14rem 0.42rem;
+  padding: 0.16rem 0.46rem;
   border: 1px solid currentColor;
   border-radius: var(--ui-radius-sm);
 }
 
 [data-ui-style] .ui-head h3 {
   margin: 0;
-  font: 700 1.08rem/1.28 var(--ui-display);
+  font: 700 1.06rem/1.28 var(--ui-display);
   letter-spacing: var(--ui-title-track);
 }
 
 [data-ui-style] .ui-date {
   font-family: var(--ui-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   opacity: 0.88;
 }
 
@@ -326,7 +327,7 @@
 
 [data-ui-style] .ui-telemetry-val {
   font-family: var(--ui-mono);
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--ui-ink);
 }
@@ -355,7 +356,7 @@
 }
 
 [data-ui-style] .ui-record-top b {
-  font: 700 0.98rem/1.35 var(--ui-display);
+  font: 700 0.97rem/1.35 var(--ui-display);
   color: var(--ui-ink);
 }
 
@@ -363,7 +364,7 @@
 [data-ui-style] .ui-badge-alert {
   border-radius: var(--ui-radius-sm);
   padding: 0.12rem 0.48rem;
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 700;
   white-space: nowrap;
   display: inline-block;
@@ -386,15 +387,15 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.4rem 1rem;
-  margin: 0.62rem 0 0.36rem;
+  margin: 0.62rem 0 0.38rem;
   color: var(--ui-muted);
   font-family: var(--ui-mono);
-  font-size: 0.78rem;
+  font-size: 0.77rem;
 }
 
 [data-ui-style] .ui-progress {
   position: relative;
-  height: 0.5rem;
+  height: 0.56rem;
   background: var(--ui-surface-subtle);
   border: 1px solid var(--ui-line);
   border-radius: var(--ui-radius-sm);
@@ -415,7 +416,7 @@
   gap: 0.5rem;
   padding-top: 0.58rem;
   border-top: var(--ui-stroke) solid var(--ui-line);
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   color: var(--ui-ink-secondary);
 }
 
@@ -444,7 +445,7 @@
   padding: calc(var(--ui-space) * 0.7) var(--ui-space);
   border-top: var(--ui-stroke) solid var(--ui-line);
   background: var(--ui-surface-subtle);
-  font-size: 0.79rem;
+  font-size: 0.78rem;
   color: var(--ui-muted);
   position: relative;
 }
@@ -461,7 +462,7 @@
   background: transparent;
   color: var(--ui-ink);
   border-radius: var(--ui-radius-sm);
-  padding: 0.34rem 0.68rem;
+  padding: 0.35rem 0.7rem;
   font: 600 0.79rem/1.2 var(--ui-font);
   cursor: pointer;
 }
@@ -471,89 +472,14 @@
   background: var(--ui-action);
   color: var(--ui-action-ink);
   border-radius: var(--ui-radius-sm);
-  padding: 0.34rem 0.74rem;
+  padding: 0.35rem 0.76rem;
   font: 700 0.79rem/1.2 var(--ui-font);
   cursor: pointer;
 }
 
-/* --------------------------------------------------------------------------
-   Grammar 1 Overrides: editorial-broadsheet (Frameless Print Monograph)
-   -------------------------------------------------------------------------- */
-[data-ui-style="editorial-broadsheet"] .ui-sheet {
-  background: transparent;
-  border: 0;
-  border-top: 4px solid var(--ui-ink);
-  border-bottom: 2px solid var(--ui-ink);
-}
-[data-ui-style="editorial-broadsheet"] .ui-head {
-  padding-inline: 0;
-  border-bottom: 3px double var(--ui-ink);
-}
-[data-ui-style="editorial-broadsheet"] .ui-head h3 {
-  font-size: 1.38rem;
-  font-weight: 800;
-}
-[data-ui-style="editorial-broadsheet"] .ui-code {
-  border: 0;
-  border-right: 1px solid var(--ui-ink);
-  padding: 0 0.55rem 0 0;
-}
-[data-ui-style="editorial-broadsheet"] .ui-telemetry {
-  background: var(--ui-line);
-  border-bottom: 1px solid var(--ui-ink);
-}
-[data-ui-style="editorial-broadsheet"] .ui-telemetry-cell {
-  background: var(--ui-canvas);
-  padding-inline: 0.65rem;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.1rem;
-}
-[data-ui-style="editorial-broadsheet"] .ui-telemetry-val {
-  font-family: var(--ui-display);
-  font-size: 1.24rem;
-}
-[data-ui-style="editorial-broadsheet"] .ui-records {
-  padding-inline: 0;
-}
-[data-ui-style="editorial-broadsheet"] .ui-record-primary {
-  background: transparent;
-  border: 0;
-  border-left: 3px solid var(--ui-action);
-  padding: 0.15rem 0 0.25rem 0.95rem;
-}
-[data-ui-style="editorial-broadsheet"] .ui-progress {
-  height: 4px;
-  border: 0;
-  background: #cfd4c8;
-  overflow: visible;
-}
-[data-ui-style="editorial-broadsheet"] .ui-progress::after {
-  content: "";
-  position: absolute;
-  left: 70%;
-  top: -4px;
-  width: 2px;
-  height: 12px;
-  background: var(--ui-ink);
-}
-[data-ui-style="editorial-broadsheet"] .ui-foot {
-  background: transparent;
-  padding-inline: 0;
-  border-top: 1px solid var(--ui-ink);
-}
-[data-ui-style="editorial-broadsheet"] .ui-btn-ghost {
-  border: 0;
-  border-bottom: 1.5px solid var(--ui-ink);
-  padding: 0.2rem 0.1rem;
-}
-[data-ui-style="editorial-broadsheet"] .ui-btn-ghost::after {
-  content: " ↗";
-}
-
-/* --------------------------------------------------------------------------
-   Grammar 2 Overrides: cassette-console (Anodized Hardware & Sunken LCD)
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   1. cassette-console — Anodized Aluminum, Sunken Olive LCD & 3D Keycaps
+   ========================================================================== */
 [data-ui-style="cassette-console"] .ui-sheet {
   border: 1px solid #9aa4b0;
   box-shadow: inset 0 1px 0 #ffffff, 0 4px 0 #939da9, 0 12px 20px -8px rgba(24, 29, 35, 0.25);
@@ -629,249 +555,474 @@
   box-shadow: 0 1px 0 #5b636e;
 }
 
-/* --------------------------------------------------------------------------
-   Grammar 3 Overrides: risograph-stamp (Neo-Brutalist Work-Slip & Perforation)
-   -------------------------------------------------------------------------- */
-[data-ui-style="risograph-stamp"] .ui-sheet {
-  border: 2px solid #11161c;
-  box-shadow: 6px 6px 0 #11161c;
+/* ==========================================================================
+   2. solari-board — Swiss Split-Flap Mechanical Drums & Railway Baton Track
+   ========================================================================== */
+[data-ui-style="solari-board"] .ui-sheet {
+  border: 1px solid #9ea39a;
+  box-shadow: 0 3px 0 #b8bdb3, 0 10px 18px -8px rgba(22, 24, 27, 0.22);
+  overflow: hidden;
 }
-[data-ui-style="risograph-stamp"] .ui-head {
-  border-bottom: 2px solid #11161c;
+[data-ui-style="solari-board"] .ui-head {
+  background: #16181b;
+  border-bottom: 1px solid #2a2e34;
 }
-[data-ui-style="risograph-stamp"] .ui-telemetry {
-  gap: 2px;
-  background: #11161c;
-  border-bottom: 2px solid #11161c;
+[data-ui-style="solari-board"] .ui-code {
+  background: #b81d1d;
+  color: #ffffff;
+  border: 1px solid #e06c6c;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
-[data-ui-style="risograph-stamp"] .ui-record-primary {
-  border: 2px solid #11161c;
-  border-left-width: 6px;
-  box-shadow: 3px 3px 0 #11161c;
+[data-ui-style="solari-board"] .ui-telemetry {
+  background: #16181b;
+  gap: 0.55rem;
+  padding: 0.55rem var(--ui-space) 0.72rem;
+  border-bottom: 3px solid #b81d1d;
 }
-[data-ui-style="risograph-stamp"] .ui-badge-warn {
-  border: 2px solid #11161c;
+[data-ui-style="solari-board"] .ui-telemetry-cell {
+  background: #111316;
+  border: 1px solid #2b3036;
+  border-radius: 4px;
+  padding: 0.38rem 0.58rem;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
 }
-[data-ui-style="risograph-stamp"] .ui-badge-alert {
-  border: 2px solid #871410;
-  transform: rotate(-2.5deg);
-  box-shadow: 2px 2px 0 #871410;
+[data-ui-style="solari-board"] .ui-telemetry-label {
+  color: var(--ui-lcd-muted);
+  font-size: 0.7rem;
 }
-[data-ui-style="risograph-stamp"] .ui-progress {
-  height: 0.72rem;
-  border: 2px solid #11161c;
-  background: #ffffff;
-}
-[data-ui-style="risograph-stamp"] .ui-progress-bar {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--ui-action) 0px,
-    var(--ui-action) 6px,
-    #871410 6px,
-    #871410 10px
+/* Mechanical split-flap drum card with horizontal center hinge split-line */
+[data-ui-style="solari-board"] .ui-telemetry-val {
+  color: var(--ui-lcd-ink);
+  padding: 0.16rem 0.44rem;
+  border-radius: 3px;
+  border: 1px solid #08090b;
+  background: linear-gradient(
+    180deg,
+    #2a2f35 0%,
+    #22262b 47%,
+    #08090b 47%,
+    #08090b 53%,
+    #1d2126 53%,
+    #171a1e 100%
   );
+  box-shadow: 0 2px 0 #08090b, inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  font-size: 0.98rem;
 }
-[data-ui-style="risograph-stamp"] .ui-foot {
-  border-top: 2px dashed #11161c;
-  background: #f5f6f1;
+[data-ui-style="solari-board"] .ui-record-primary {
+  background: #ffffff;
+  border: 1px solid #c4c8bf;
+  border-left: 4px solid #16181b;
 }
-[data-ui-style="risograph-stamp"] .ui-foot::before,
-[data-ui-style="risograph-stamp"] .ui-foot::after {
+[data-ui-style="solari-board"] .ui-progress {
+  height: 0.44rem;
+  background: #dadcd6;
+  border: 1px solid #aeb3a9;
+  overflow: visible;
+}
+[data-ui-style="solari-board"] .ui-progress-bar {
+  background: #16181b;
+}
+/* SBB Red Second-Hand Baton Lollipop at 70% target */
+[data-ui-style="solari-board"] .ui-progress::after {
   content: "";
   position: absolute;
-  top: -8px;
-  width: 14px;
-  height: 14px;
+  left: 70%;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: var(--ui-canvas);
-  border: 2px solid #11161c;
+  background: #b81d1d;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
-[data-ui-style="risograph-stamp"] .ui-foot::before { left: -9px; }
-[data-ui-style="risograph-stamp"] .ui-foot::after { right: -9px; }
-[data-ui-style="risograph-stamp"] .ui-btn-ghost {
+[data-ui-style="solari-board"] .ui-btn-ghost {
   background: #ffffff;
-  border: 2px solid #11161c;
-  box-shadow: 3px 3px 0 #11161c;
+  border: 1px solid #8f968b;
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 #9ea49a;
 }
-[data-ui-style="risograph-stamp"] .ui-btn-primary {
-  border: 2px solid #11161c;
-  box-shadow: 3px 3px 0 #11161c;
+[data-ui-style="solari-board"] .ui-btn-primary {
+  border: 1px solid #7d1111;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 0 #6e0e0e;
 }
 
-/* --------------------------------------------------------------------------
-   Grammar 4 Overrides: chamfer-rig (45° Octagonal Cut Armor & Hazard Rail)
-   -------------------------------------------------------------------------- */
-[data-ui-style="chamfer-rig"] .ui-sheet {
-  border: 2px solid #49575f;
-  clip-path: polygon(
-    14px 0,
-    100% 0,
-    100% calc(100% - 14px),
-    calc(100% - 14px) 100%,
-    0 100%,
-    0 14px
-  );
+/* ==========================================================================
+   3. index-binder — Die-Cut Folder Tab, Punched Ring Spine & 5mm Graph Sheet
+   ========================================================================== */
+[data-ui-style="index-binder"] .ui-sheet {
+  background: transparent;
+  border: 0;
+  filter: drop-shadow(0 6px 12px rgba(23, 36, 48, 0.12));
 }
-[data-ui-style="chamfer-rig"] .ui-head {
+/* Stepped die-cut top index folder tab over pressboard back-cover */
+[data-ui-style="index-binder"] .ui-head {
+  background:
+    linear-gradient(90deg, #14533f 0%, #14533f 64%, transparent 64%) top / 100% 4px no-repeat,
+    linear-gradient(108deg, #fbfcfa 0%, #fbfcfa 64%, #bac7d2 64.2%, #bac7d2 100%);
+  border: 1px solid #9fb0be;
+  border-bottom: 1px solid #bfd0dc;
+  border-radius: 7px 7px 0 0;
+  padding-top: calc(var(--ui-space) * 0.78 + 3px);
+}
+[data-ui-style="index-binder"] .ui-code {
+  background: #e3efe9;
+  color: #14533f;
+  border-color: #96bfae;
+}
+[data-ui-style="index-binder"] .ui-date {
+  color: #1c2c3b;
+  font-weight: 700;
+}
+[data-ui-style="index-binder"] .ui-telemetry {
+  border-inline: 1px solid #9fb0be;
+  padding-left: 2.1rem;
+  background:
+    radial-gradient(circle, #b8c6d1 4px, #8fa1b0 5px, transparent 5.5px) 0.7rem center / 2.1rem 100% no-repeat,
+    #edf2f5;
+}
+[data-ui-style="index-binder"] .ui-telemetry-cell {
+  border-left: 1px solid #cbd8e2;
+  background: #f4f7f9;
+}
+/* Left punched loose-leaf binder holes + double ledger margin rule */
+[data-ui-style="index-binder"] .ui-records {
+  background:
+    radial-gradient(circle, #bcc9d4 4.5px, #92a4b3 5.5px, transparent 6px) 0.7rem 1.3rem / 2.1rem 2.6rem repeat-y,
+    linear-gradient(90deg, #eef3f6 0, #eef3f6 2.05rem, #9eb6c8 2.05rem, #9eb6c8 2.12rem, transparent 2.12rem, transparent 2.25rem, #9eb6c8 2.25rem, #9eb6c8 2.3rem, #fbfcfa 2.3rem),
+    #fbfcfa;
+  border-inline: 1px solid #9fb0be;
+  padding-left: 3.05rem;
+}
+[data-ui-style="index-binder"] .ui-record-primary {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(#edf3f7 1px, transparent 1px),
+    linear-gradient(90deg, #edf3f7 1px, transparent 1px);
+  background-size: 12px 12px;
+  border: 1px solid #aec1cf;
+  border-left: 3px solid #14533f;
+}
+/* Graduated millimeter drafting ruler */
+[data-ui-style="index-binder"] .ui-progress {
+  height: 0.68rem;
+  background:
+    repeating-linear-gradient(90deg, #7f95a6 0 1px, transparent 1px 6px) top / 100% 4px no-repeat,
+    #e8eff4;
+  border: 1px solid #90a5b5;
+}
+[data-ui-style="index-binder"] .ui-foot {
+  border: 1px solid #9fb0be;
+  border-top: 1px solid #cbd8e2;
+  border-radius: 0 0 6px 6px;
+  padding-left: 3.05rem;
+  background:
+    linear-gradient(90deg, #e5edf2 0, #e5edf2 2.05rem, #9eb6c8 2.05rem, #9eb6c8 2.12rem, #edf2f5 2.12rem);
+}
+[data-ui-style="index-binder"] .ui-btn-ghost {
+  background: #ffffff;
+  border: 1px solid #8ea3b4;
+  box-shadow: 0 2px 0 #b3c3cf;
+}
+[data-ui-style="index-binder"] .ui-btn-primary {
+  border: 1px solid #0b3628;
+  box-shadow: 0 2px 0 #0b3628;
+}
+
+/* ==========================================================================
+   4. ceramic-lab — 2-Column Cleanroom Cartridge Dock & Capillary Gauge
+   ========================================================================== */
+[data-ui-style="ceramic-lab"] .ui-sheet {
+  display: grid;
+  grid-template-columns: 9.8rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  border: 1px solid #9eb5be;
+  box-shadow: inset 0 2px 0 #ffffff, 0 3px 0 #acc1c9, 0 12px 22px -10px rgba(18, 35, 43, 0.2);
+  overflow: hidden;
+}
+[data-ui-style="ceramic-lab"] .ui-head {
+  grid-column: 1;
+  grid-row: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  background: #dfeaee;
+  border-right: 1px solid #b6cad2;
+  border-bottom: 1px solid #c5d6dd;
+  padding: 0.9rem 0.85rem 0.7rem;
+}
+[data-ui-style="ceramic-lab"] .ui-title-group {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+[data-ui-style="ceramic-lab"] .ui-code {
+  background: #ffffff;
+  color: #0c556a;
+  border: 1px solid #9eb8c2;
+  box-shadow: 0 1px 2px rgba(18, 35, 43, 0.08);
+}
+[data-ui-style="ceramic-lab"] .ui-head h3 {
+  font-size: 0.98rem;
+}
+/* Sunken white capsule sensor wells stacked inside the left dock */
+[data-ui-style="ceramic-lab"] .ui-telemetry {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.48rem;
+  padding: 0.7rem 0.75rem 0.9rem;
+  background: #dfeaee;
+  border-right: 1px solid #b6cad2;
+  border-bottom: 0;
+  align-content: start;
+}
+[data-ui-style="ceramic-lab"] .ui-telemetry-cell {
+  background: #ffffff;
+  border: 1px solid #b8ccd4;
+  border-radius: 8px;
+  padding: 0.42rem 0.62rem;
+  box-shadow: inset 0 2px 3px rgba(18, 35, 43, 0.08), 0 1px 0 #ffffff;
+}
+[data-ui-style="ceramic-lab"] .ui-records {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+[data-ui-style="ceramic-lab"] .ui-record-primary {
+  background: #f6fafb;
+  border: 1px solid #c2d4db;
+  border-left: 4px solid #0c556a;
+  border-radius: 9px;
+}
+/* Recessed glass fluid-level capillary tube */
+[data-ui-style="ceramic-lab"] .ui-progress {
+  height: 0.66rem;
+  border-radius: 7px;
+  background: #dde8ec;
+  border: 1px solid #9fb6bf;
+  box-shadow: inset 0 2px 3px rgba(18, 35, 43, 0.18);
+}
+[data-ui-style="ceramic-lab"] .ui-progress-bar {
+  border-radius: 6px;
+  background: linear-gradient(180deg, #27849e 0%, #0c556a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+[data-ui-style="ceramic-lab"] .ui-foot {
+  grid-column: 2;
+  grid-row: 3;
+  background: #f2f7f9;
+}
+[data-ui-style="ceramic-lab"] .ui-btn-ghost {
+  background: #ffffff;
+  border: 1px solid #96b0ba;
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 #b7ccd4;
+}
+[data-ui-style="ceramic-lab"] .ui-btn-primary {
+  border: 1px solid #073847;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 0 #073847;
+}
+
+/* ==========================================================================
+   5. leica-optical — Matte Black-Chrome, Knurled Grip Ring & Vernier Scale
+   ========================================================================== */
+[data-ui-style="leica-optical"] .ui-sheet {
+  border: 1px solid #353940;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 4px 0 #08090a, 0 14px 24px -10px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+/* Tactile vertical micro-knurling grip band along top bezel */
+[data-ui-style="leica-optical"] .ui-head {
   position: relative;
-  padding-top: calc(var(--ui-space) * 0.78 + 6px);
-  border-bottom: 2px solid #d99b26;
+  padding-top: calc(var(--ui-space) * 0.78 + 8px);
+  background: linear-gradient(180deg, #1d2024 0%, #141619 100%);
+  border-bottom: 1px solid #2e3238;
 }
-[data-ui-style="chamfer-rig"] .ui-head::before {
+[data-ui-style="leica-optical"] .ui-head::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 6px;
-  background: repeating-linear-gradient(
-    -45deg,
-    #e09f24 0px,
-    #e09f24 8px,
-    #161f24 8px,
-    #161f24 16px
-  );
-}
-[data-ui-style="chamfer-rig"] .ui-head h3 {
-  text-transform: uppercase;
-  font-size: 1.16rem;
-}
-[data-ui-style="chamfer-rig"] .ui-record-primary {
-  border: 1px solid #8a99a1;
-  border-left: 6px solid var(--ui-action);
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
-}
-[data-ui-style="chamfer-rig"] .ui-badge-warn,
-[data-ui-style="chamfer-rig"] .ui-badge-alert,
-[data-ui-style="chamfer-rig"] .ui-btn-ghost,
-[data-ui-style="chamfer-rig"] .ui-btn-primary {
-  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
-}
-[data-ui-style="chamfer-rig"] .ui-btn-ghost {
-  background: #dce3e1;
-  border: 0;
-}
-
-/* --------------------------------------------------------------------------
-   Grammar 5 Overrides: phosphor-vector (Coordinate Matrix & Corner Reticles)
-   -------------------------------------------------------------------------- */
-[data-ui-style="phosphor-vector"] .ui-sheet {
-  background: rgba(9, 16, 24, 0.88);
-  border: 1px solid #234357;
-}
-[data-ui-style="phosphor-vector"] .ui-code::before { content: "["; }
-[data-ui-style="phosphor-vector"] .ui-code::after { content: "]"; }
-[data-ui-style="phosphor-vector"] .ui-code {
-  border: 0;
-  padding-inline: 0;
-  color: var(--ui-action);
-}
-[data-ui-style="phosphor-vector"] .ui-record-primary {
-  border: 1px dashed #214054;
-  background:
-    linear-gradient(var(--ui-action), var(--ui-action)) left top / 10px 2px no-repeat,
-    linear-gradient(var(--ui-action), var(--ui-action)) left top / 2px 10px no-repeat,
-    linear-gradient(var(--ui-action), var(--ui-action)) right top / 10px 2px no-repeat,
-    linear-gradient(var(--ui-action), var(--ui-action)) right top / 2px 10px no-repeat,
-    linear-gradient(var(--ui-action), var(--ui-action)) left bottom / 10px 2px no-repeat,
-    linear-gradient(var(--ui-action), var(--ui-action)) left bottom / 2px 10px no-repeat,
-    linear-gradient(var(--ui-action), var(--ui-action)) right bottom / 10px 2px no-repeat,
-    linear-gradient(var(--ui-action), var(--ui-action)) right bottom / 2px 10px no-repeat,
-    #0a121a;
-}
-[data-ui-style="phosphor-vector"] .ui-progress {
-  height: 0.56rem;
+  height: 8px;
   background: repeating-linear-gradient(
     90deg,
-    #162a38 0px,
-    #162a38 2px,
-    #091119 2px,
-    #091119 8px
+    #2a2e34 0px,
+    #2a2e34 2px,
+    #0d0e10 2px,
+    #0d0e10 4px
   );
+  border-bottom: 1px solid #383d45;
 }
-[data-ui-style="phosphor-vector"] .ui-btn-ghost::before { content: "[ "; }
-[data-ui-style="phosphor-vector"] .ui-btn-ghost::after { content: " ]"; }
-[data-ui-style="phosphor-vector"] .ui-btn-ghost {
-  border-color: #2c546b;
+[data-ui-style="leica-optical"] .ui-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: #0e1012;
+  border-color: #383d45;
+  color: #f0f2f4;
 }
-[data-ui-style="phosphor-vector"] .ui-btn-primary::before { content: "▸ "; }
+/* Iconic concave crimson enamel index dot */
+[data-ui-style="leica-optical"] .ui-code::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d93829;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+[data-ui-style="leica-optical"] .ui-head h3 {
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+[data-ui-style="leica-optical"] .ui-telemetry {
+  background: #2a2e34;
+  border-bottom: 1px solid #32363d;
+}
+[data-ui-style="leica-optical"] .ui-telemetry-cell {
+  background: #111315;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+[data-ui-style="leica-optical"] .ui-telemetry-val {
+  color: #e09f36;
+}
+[data-ui-style="leica-optical"] .ui-record-primary {
+  background: #15171a;
+  border: 1px solid #2f333a;
+  border-left: 3px solid #e09f36;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+/* Engraved lens-barrel vernier scale + amber index needle */
+[data-ui-style="leica-optical"] .ui-progress {
+  height: 0.72rem;
+  background:
+    repeating-linear-gradient(90deg, #565d68 0 1px, transparent 1px 8px) bottom / 100% 5px no-repeat,
+    #0d0e10;
+  border: 1px solid #343941;
+  overflow: visible;
+}
+[data-ui-style="leica-optical"] .ui-progress-bar {
+  height: 4px;
+  background: #e09f36;
+}
+[data-ui-style="leica-optical"] .ui-progress::after {
+  content: "";
+  position: absolute;
+  left: 70%;
+  top: -5px;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #f0f2f4;
+}
+[data-ui-style="leica-optical"] .ui-btn-ghost {
+  background: linear-gradient(180deg, #26292e 0%, #1b1e22 100%);
+  border: 1px solid #3c4149;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 0 #090a0c;
+}
+[data-ui-style="leica-optical"] .ui-btn-primary {
+  border: 1px solid #966414;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 0 #5e3d08;
+}
 
-/* --------------------------------------------------------------------------
-   Grammar 6 Overrides: kiln-lacquer (Left Vertical Book-Spine & Brass Inlay)
-   -------------------------------------------------------------------------- */
-[data-ui-style="kiln-lacquer"] .ui-sheet {
-  display: grid;
-  grid-template-columns: 7.4rem minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
-  border: 1px solid #4a3f31;
-  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.55);
+/* ==========================================================================
+   6. studio-fader — Rack Console, Scribble-Strip Tape & VU Meter Bridge
+   ========================================================================== */
+[data-ui-style="studio-fader"] .ui-sheet {
+  border-top: 1px solid #3d4754;
+  border-bottom: 4px solid #0d1014;
+  border-left: 8px solid #12161b;
+  border-right: 8px solid #12161b;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 22px -8px rgba(0, 0, 0, 0.62);
+  overflow: hidden;
 }
-[data-ui-style="kiln-lacquer"] .ui-head {
-  grid-column: 1;
-  grid-row: 1 / 4;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  border-bottom: 0;
-  border-right: 1px solid var(--ui-header-border);
-  padding: var(--ui-space) 0.9rem;
+[data-ui-style="studio-fader"] .ui-head {
+  background: linear-gradient(180deg, #252c35 0%, #1a2027 100%);
+  border-bottom: 1px solid #101419;
 }
-[data-ui-style="kiln-lacquer"] .ui-title-group {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.7rem;
+/* High-contrast masking-tape console scribble strip */
+[data-ui-style="studio-fader"] .ui-code {
+  background: #e8e3d5;
+  color: #16191d;
+  border: 1px solid #c2bba8;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
-[data-ui-style="kiln-lacquer"] .ui-code {
-  color: var(--ui-action);
-  border-color: #6e562d;
+/* Sunken dark studio meter bridge */
+[data-ui-style="studio-fader"] .ui-telemetry {
+  margin: 0.7rem var(--ui-space) 0;
+  background: #090c0f;
+  border: 2px solid #11151a;
+  border-radius: 5px;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
 }
-[data-ui-style="kiln-lacquer"] .ui-head h3 {
-  font-size: 1.12rem;
-  line-height: 1.4;
+[data-ui-style="studio-fader"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  padding: 0.48rem 0.72rem;
 }
-[data-ui-style="kiln-lacquer"] .ui-telemetry,
-[data-ui-style="kiln-lacquer"] .ui-records,
-[data-ui-style="kiln-lacquer"] .ui-foot {
-  grid-column: 2;
+[data-ui-style="studio-fader"] .ui-telemetry-label {
+  color: var(--ui-lcd-muted);
+  font-family: var(--ui-mono);
+  font-size: 0.7rem;
 }
-[data-ui-style="kiln-lacquer"] .ui-record-primary {
-  border: 0;
-  border-top: 1px solid #4a3f31;
-  border-bottom: 1px solid #4a3f31;
-  background: #201c18;
-  padding-inline: 0.85rem;
+[data-ui-style="studio-fader"] .ui-telemetry-val {
+  color: var(--ui-lcd-ink);
 }
-[data-ui-style="kiln-lacquer"] .ui-record-top b::before {
-  content: "◆ ";
-  color: var(--ui-action);
-  font-size: 0.72em;
+[data-ui-style="studio-fader"] .ui-record-primary {
+  background: #1b2027;
+  border: 1px solid #323b46;
+  border-left: 4px solid #e26236;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
-[data-ui-style="kiln-lacquer"] .ui-progress {
-  height: 3px;
-  border: 0;
-  background: #383027;
+/* Multi-zone discrete LED VU Peak Meter */
+[data-ui-style="studio-fader"] .ui-progress {
+  height: 0.68rem;
+  background: #0d1014;
+  border: 1px solid #101419;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.75);
+  padding: 2px;
+}
+[data-ui-style="studio-fader"] .ui-progress-bar {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, #0d1014 6px 8px),
+    linear-gradient(90deg, #35c477 0%, #35c477 62%, #eab338 62%, #eab338 86%, #e25336 86%, #e25336 100%);
+}
+/* Backlit polycarbonate broadcast switcher keys */
+[data-ui-style="studio-fader"] .ui-btn-ghost {
+  background: linear-gradient(180deg, #303843 0%, #242b34 100%);
+  border: 2px solid #101419;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -2px 0 rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+[data-ui-style="studio-fader"] .ui-btn-primary {
+  background: linear-gradient(180deg, #ee7248 0%, #d9562b 100%);
+  border: 2px solid #101419;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -2px 0 rgba(0, 0, 0, 0.25), 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-@media (max-width: 32rem) {
+@media (max-width: 34rem) {
   [data-ui-style] .ui-telemetry {
     grid-template-columns: minmax(0, 1fr);
   }
-  [data-ui-style="kiln-lacquer"] .ui-sheet {
+  [data-ui-style="ceramic-lab"] .ui-sheet {
     grid-template-columns: minmax(0, 1fr);
   }
-  [data-ui-style="kiln-lacquer"] .ui-head {
+  [data-ui-style="ceramic-lab"] .ui-head {
     grid-column: 1;
     grid-row: auto;
     flex-direction: row;
     align-items: center;
     border-right: 0;
-    border-bottom: 1px solid var(--ui-header-border);
   }
-  [data-ui-style="kiln-lacquer"] .ui-title-group {
+  [data-ui-style="ceramic-lab"] .ui-title-group {
     flex-direction: row;
     align-items: center;
   }
-  [data-ui-style="kiln-lacquer"] .ui-telemetry,
-  [data-ui-style="kiln-lacquer"] .ui-records,
-  [data-ui-style="kiln-lacquer"] .ui-foot {
+  [data-ui-style="ceramic-lab"] .ui-telemetry {
     grid-column: 1;
+    grid-row: auto;
+    border-right: 0;
+    border-bottom: 1px solid #c5d6dd;
+  }
+  [data-ui-style="ceramic-lab"] .ui-records,
+  [data-ui-style="ceramic-lab"] .ui-foot {
+    grid-column: 1;
+    grid-row: auto;
   }
 }

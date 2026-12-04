@@ -3,51 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>六種大膽結構差異的非 AI Slop 視覺風格</title>
+  <title>六種實體工業與器物工藝 UI 風格</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/presets.css">
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #e3e6e8;
-      color: #131a20;
+      background: #dfe3e6;
+      color: #151b21;
       font: 1rem/1.55 "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       font-variant-numeric: tabular-nums;
     }
-    main { width: min(84rem, calc(100% - 2rem)); margin: 0 auto; padding: 2.4rem 0 3.6rem; }
+    main { width: min(84rem, calc(100% - 2rem)); margin: 0 auto; padding: 2.3rem 0 3.5rem; }
     .page-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
       gap: 1.1rem;
-      border-bottom: 2px solid #131a20;
-      padding-bottom: 1.15rem;
+      border-bottom: 2px solid #151b21;
+      padding-bottom: 1.1rem;
       margin-bottom: 1.55rem;
     }
-    h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.45rem); letter-spacing: -0.03em; line-height: 1.15; }
-    .lead { margin: 0.48rem 0 0; color: #3a4854; max-width: 53rem; font-size: 0.94rem; }
+    h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -0.03em; line-height: 1.15; }
+    .lead { margin: 0.45rem 0 0; color: #394652; max-width: 53rem; font-size: 0.93rem; }
     .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
     .toolbar button {
-      border: 1px solid #7d8b96;
+      border: 1px solid #7c8a96;
       background: #ffffff;
-      color: #131a20;
+      color: #151b21;
       padding: 0.42rem 0.76rem;
-      border-radius: 4px;
+      border-radius: 5px;
       font: inherit;
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 2px 0 #9aa6b0;
     }
     .toolbar button[aria-pressed="true"] {
-      background: #131a20;
+      background: #151b21;
       color: #ffffff;
-      border-color: #131a20;
+      border-color: #151b21;
+      box-shadow: 0 2px 0 #080b0e;
     }
-    .toolbar button:focus-visible { outline: 3px solid #134b70; outline-offset: 2px; }
+    .toolbar button:focus-visible { outline: 3px solid #0c556a; outline-offset: 2px; }
 
     .gallery {
       display: grid;
@@ -70,10 +72,10 @@
     .style-meta h2 { margin: 0; font-size: 1.12rem; letter-spacing: -0.015em; }
     .style-meta code {
       font: 600 0.76rem/1 "IBM Plex Mono", Consolas, monospace;
-      color: #2f3e4a;
-      background: #d4dade;
-      padding: 0.22rem 0.46rem;
-      border-radius: 3px;
+      color: #2c3b47;
+      background: #cfd6dc;
+      padding: 0.22rem 0.48rem;
+      border-radius: 4px;
     }
     .grammar-tags {
       display: flex;
@@ -84,17 +86,18 @@
       list-style: none;
     }
     .grammar-tags li {
-      font-size: 0.76rem;
-      color: #2b3944;
-      background: #eff2f4;
-      border: 1px solid #c2ccd3;
+      font-size: 0.75rem;
+      color: #293844;
+      background: #eef2f5;
+      border: 1px solid #bdcad4;
       padding: 0.12rem 0.46rem;
-      border-radius: 3px;
+      border-radius: 4px;
     }
 
     .example {
-      padding: 1.35rem;
-      border: 1px solid rgba(19, 26, 32, 0.16);
+      padding: 1.3rem;
+      border-radius: 8px;
+      border: 1px solid rgba(21, 27, 33, 0.16);
     }
 
     @media (max-width: 58rem) {
@@ -106,8 +109,8 @@
   <main>
     <div class="page-head">
       <div>
-        <h1>六種結構級差異的非 AI Slop 視覺風格</h1>
-        <p class="lead">完全同一份 HTML 資料（K8-2F 樓層交付追蹤），不靠換色充數，而是改變版面拓樸、外框物理、表面材質、進度條工藝與按鈕力學。可切「灰階結構檢視」驗證：即使抽掉全部顏色，六套風格依然一眼可辨。</p>
+        <h1>六種實體工業與器物工藝 UI 風格</h1>
+        <p class="lead">完全同一份 HTML 資料（K8-2F 樓層交付追蹤），全數以真實世界精密硬體、儀器與實體文具工藝（凹槽液晶窗、機械翻頁字牌、裁切活頁耳標、雙欄感測卡匣、黑鉻滾花游標尺、導播控台電平錶）建構層次——零卡通粗框陰影、零科幻準星套版、零奶油襯線 AI Slop。</p>
       </div>
       <div class="toolbar" role="toolbar" aria-label="預覽檢視切換">
         <button type="button" id="toggle-gray" aria-pressed="false">灰階結構檢視</button>
@@ -120,69 +123,69 @@
 
     <div class="gallery" id="gallery">
       <section class="style-card" data-tone="light">
-        <div class="style-meta"><h2>01 報紙跨頁</h2><code>editorial-broadsheet</code></div>
+        <div class="style-meta"><h2>01 實體機台</h2><code>cassette-console</code></div>
         <ul class="grammar-tags">
-          <li>無外框印刷紙面</li>
-          <li>4px 頂線＋雙線刊頭</li>
-          <li>70% 基準垂直刻度針</li>
-          <li>底線文字箭頭動作</li>
-        </ul>
-        <div class="example" data-ui-style="editorial-broadsheet"></div>
-      </section>
-
-      <section class="style-card" data-tone="light">
-        <div class="style-meta"><h2>02 實體機台</h2><code>cassette-console</code></div>
-        <ul class="grammar-tags">
-          <li>鋁合金立體倒角機殼</li>
-          <li>內凹深色 LCD 液晶窗</li>
-          <li>12 格分段式 LED 燈條</li>
-          <li>3D 實體按壓鍵帽</li>
+          <li>珠擊鋁合金立體機殼</li>
+          <li>內凹深橄欖 LCD 液晶窗</li>
+          <li>12 格分段 LED 燈陣</li>
+          <li>3D 下壓機械鍵帽</li>
         </ul>
         <div class="example" data-ui-style="cassette-console"></div>
       </section>
 
       <section class="style-card" data-tone="light">
-        <div class="style-meta"><h2>03 活版印票</h2><code>risograph-stamp</code></div>
+        <div class="style-meta"><h2>02 鐵道翻牌</h2><code>solari-board</code></div>
         <ul class="grammar-tags">
-          <li>網點紙＋6px 零模糊硬影</li>
-          <li>撕票半圓齒孔＋虛線裁切</li>
-          <li>微傾 -2.5° 蓋章警示印</li>
-          <li>45° 斜線網版進度條</li>
+          <li>瑞士 SBB 車站調度盤</li>
+          <li>帶中縫轉軸的機械翻頁字牌</li>
+          <li>鐵道紅圓靶站點進度軌</li>
+          <li>內高光月台搖臂按鍵</li>
         </ul>
-        <div class="example" data-ui-style="risograph-stamp"></div>
+        <div class="example" data-ui-style="solari-board"></div>
       </section>
 
       <section class="style-card" data-tone="light">
-        <div class="style-meta"><h2>04 切角重工</h2><code>chamfer-rig</code></div>
+        <div class="style-meta"><h2>03 活頁圖審</h2><code>index-binder</code></div>
         <ul class="grammar-tags">
-          <li>45° 八角削角裝甲板</li>
-          <li>頂部斜紋工程警戒樑</li>
-          <li>6px H 型鋼結構側翼</li>
-          <li>削角按鈕與工業窄體字</li>
+          <li>階梯裁切凸出分類耳標</li>
+          <li>左側活頁打孔＋雙重裝訂線</li>
+          <li>5mm 工程方眼檢驗紙</li>
+          <li>毫米刻度直尺進度槽</li>
         </ul>
-        <div class="example" data-ui-style="chamfer-rig"></div>
+        <div class="example" data-ui-style="index-binder"></div>
+      </section>
+
+      <section class="style-card" data-tone="light">
+        <div class="style-meta"><h2>04 實驗卡匣</h2><code>ceramic-lab</code></div>
+        <ul class="grammar-tags">
+          <li>左感測槽＋右檢驗室雙欄分艙</li>
+          <li>三顆內凹白瓷膠囊讀數槽</li>
+          <li>內凹毛細玻璃液位刻度管</li>
+          <li>無塵室薄膜微動按鍵</li>
+        </ul>
+        <div class="example" data-ui-style="ceramic-lab"></div>
       </section>
 
       <section class="style-card" data-tone="dark">
-        <div class="style-meta"><h2>05 向量雷達</h2><code>phosphor-vector</code></div>
+        <div class="style-meta"><h2>05 光學測距</h2><code>leica-optical</code></div>
         <ul class="grammar-tags">
-          <li>深空 16px 座標點陣</li>
-          <li>四角 L 型準星取代實框</li>
-          <li>全等寬終端數據排版</li>
-          <li>[ 指令 ] 括號觸發器</li>
+          <li>黑鉻鏡筒＋頂緣精密滾花環</li>
+          <li>凹槽紅點對位標＋鏡筒刻字</li>
+          <li>游標尺毫米刻線＋三角指針</li>
+          <li>陽極黑金屬快門撥鍵</li>
         </ul>
-        <div class="example" data-ui-style="phosphor-vector"></div>
+        <div class="example" data-ui-style="leica-optical"></div>
       </section>
 
       <section class="style-card" data-tone="dark">
-        <div class="style-meta"><h2>06 烏木金繼</h2><code>kiln-lacquer</code></div>
+        <div class="style-meta"><h2>06 導播控台</h2><code>studio-fader</code></div>
         <ul class="grammar-tags">
-          <li>左欄直立書脊刊頭轉置</li>
-          <li>1px 鍛金鑲線與大漆留白</li>
-          <li>◆ 菱形金印標題引導</li>
-          <li>3px 極細金絲進度軌</li>
+          <li>左右機櫃耳＋混音通道模組</li>
+          <li>手寫紙膠帶通道貼（Scribble Strip）</li>
+          <li>內凹錶橋＋三色段 LED 電平錶</li>
+          <li>背光聚碳酸酯導播按鍵</li>
         </ul>
-        <div class="example" data-ui-style="kiln-lacquer"></div>
+        <div class="example" data-ui-style="studio-fader"></div>
       </section>
     </div>
 
