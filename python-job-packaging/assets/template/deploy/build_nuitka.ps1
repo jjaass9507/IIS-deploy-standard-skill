@@ -259,9 +259,12 @@ Python：$info
 C 編譯器：$Compiler
 "@ | Out-File -Encoding utf8 (Join-Path $Release "VERSION.txt")
 
-Get-ChildItem -Recurse -File $Release |
-    ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash, $_.FullName.Substring($Release.Length + 1) } |
-    Out-File -Encoding utf8 (Join-Path $Release "SHA256SUMS.txt")
+# 先列出檔案、算完雜湊再寫檔：若邊列邊寫，SHA256SUMS.txt 本身會被列入並在寫入中被讀取（「檔案使用中」）
+$SumsFile = Join-Path $Release "SHA256SUMS.txt"
+$sums = @(Get-ChildItem -Recurse -File $Release | Where-Object { $_.FullName -ne $SumsFile } | ForEach-Object {
+    "{0}  {1}" -f (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash, $_.FullName.Substring($Release.Length + 1)
+})
+$sums | Out-File -Encoding utf8 $SumsFile
 
 $Zip = "$Release.zip"
 if (Test-Path $Zip) { Remove-Item $Zip }

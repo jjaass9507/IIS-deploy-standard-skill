@@ -498,6 +498,7 @@ MinGW64 不需管理員權限。若公司不允許下載編譯器，請 IT 安�
 | B12 | 單元測試輸出大量錯誤訊息 | 測試刻意模擬錯誤 | 以 `Ran N tests ... OK` 為準 |
 | B13 | 編譯版 `No module named 'xxx'` | 漏帶隱藏相依 | 加入 `$HiddenModules` 重建；查 `build\nuitka-report.xml` |
 | B14 | 建置時 `selfcheck` 的 ODBC 項 FAIL | 建置機沒裝 ODBC | 可忽略；其餘套件必須 OK |
+| B15 | 打包時 `Get-FileHash : 無法讀取檔案 ...\SHA256SUMS.txt`（另一個處理序正在使用） | 舊版 `build_nuitka.ps1` 邊列檔案邊寫 SHA256SUMS.txt，把正在寫的自己也列入 | 更新 `build_nuitka.ps1`（先算完雜湊再寫檔，並排除 SHA256SUMS.txt）；刪除不完整的 `release\<名稱>` 後重跑（可加 `-SkipTests`） |
 
 ### 13.3 目標主機部署
 
