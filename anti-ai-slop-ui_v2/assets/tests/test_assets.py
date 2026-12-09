@@ -161,6 +161,9 @@ class TestBundledAssets(unittest.TestCase):
             ".tm-dock", ".tm-magnetic", ".tm-morph-bar", ".tm-reorder-list",
             ".tm-tilt-plate", ".tm-radial-dial", ".tm-scramble", ".tm-icon-morph",
             ".tm-scroll-fade", ".tm-sort-table", ".tm-gantt-scrub", ".tm-tree-view",
+            ".tm-flow-beam", ".tm-ring-gauge", ".tm-heatmap", ".tm-bar-chart",
+            ".tm-diff-ledger", ".tm-pin-map", ".tm-terminal", ".tm-inline-edit",
+            ".tm-otp-cells", ".tm-countdown", ".tm-undo-bar", ".tm-ticker-strip",
         )
         attrs = (
             "data-tm-odometer", "data-tm-splitflap", "data-tm-gauge", "data-tm-detent",
@@ -175,9 +178,12 @@ class TestBundledAssets(unittest.TestCase):
             "data-tm-dock", "data-tm-magnetic", "data-tm-morph-bar", "data-tm-reorder-list",
             "data-tm-tilt-plate", "data-tm-radial-dial", "data-tm-scramble", "data-tm-icon-morph",
             "data-tm-scroll-fade", "data-tm-sort-table", "data-tm-gantt-scrub", "data-tm-tree-view",
+            "data-tm-flow-beam", "data-tm-ring-gauge", "data-tm-heatmap", "data-tm-bar-chart",
+            "data-tm-diff-ledger", "data-tm-pin-map", "data-tm-terminal", "data-tm-inline-edit",
+            "data-tm-otp-cells", "data-tm-countdown", "data-tm-undo-bar", "data-tm-ticker-strip",
         )
-        self.assertEqual(len(classes), 48)
-        self.assertEqual(len(attrs), 48)
+        self.assertEqual(len(classes), 60)
+        self.assertEqual(len(attrs), 60)
         for cls in classes:
             with self.subTest(widget=cls):
                 self.assertIn(cls, motion_css)

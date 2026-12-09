@@ -304,7 +304,7 @@ python3 anti-ai-slop-ui/scripts/slop_checker.py --verbose <HTML 或 CSS 檔案>
   - 淺色：**實體機台**（`cassette-console`）、**鐵道翻牌**（`solari-board`）、**活頁圖審**（`index-binder`）、**實驗卡匣**（`ceramic-lab`）、**銀行登摺**（`passbook-ledger`）、**游標卡尺**（`mitutoyo-caliper`）、**真空螢光**（`vfd-deck`）、**製圖藍晒**（`diazo-drafting`）
   - 深色：**光學測距**（`leica-optical`）、**導播控台**（`studio-fader`）、**航電撥桿**（`avionics-cockpit`）、**深海耐壓艙**（`bathysphere-brass`）
   - 使用者也可提出自己的參考器物與構想與 Agent 共創自訂風格與互動力學，不限於內建十二款。
-- **零依賴實體與工藝微互動素材庫**（`assets/motion/tactile-motion.{css,js}`）：內建 **48 款（8 大功能分類 × 6 款）**可直接複製進 Flask／FastAPI／React 的動態零件——涵蓋遙測讀數、安全閘門、參數輸入、流程切換、比對收納、回饋檢核，以及最新擴充的**空間手勢**（距離感應工具列、磁吸致動鍵、變形狀態島、FLIP 重排佇列、3D 金屬傾斜銘牌、圓盤快選菜單）與**數據排版**（電傳解碼文字、SVG 線段形變鍵、漸隱邊緣捲動帶、FLIP 排序資料表、可拖移伸縮時程條、導線設備樹）——並匯出 `TactileMotion.createSpring` 與 3 層造新元件合成公式；同時明訂**按功能需求節制選用**原則（只放必要或合適的零件，不全部塞進同一個平台）。
+- **零依賴實體與工藝微互動素材庫**（`assets/motion/tactile-motion.{css,js}`）：內建 **60 款（10 大功能分類 × 6 款）**可直接複製進 Flask／FastAPI／React 的動態零件——涵蓋遙測讀數、安全閘門、參數輸入、流程切換、比對收納、回饋檢核、空間手勢、數據排版，以及最新擴充的**圖表拓樸**（訊號流向圖、雙環彈簧 KPI、28 日熱力矩陣、焦點柱狀圖、版本 Diff 比對器、廠區平面圖點位盤）與**現場表單**（檢核終端機、原地編輯格、六格自動跳格碼槽、SLA 倒數條、可復原刪除條、可暫停狀態跑馬帶）——並匯出 `TactileMotion.createSpring` 與 3 層造新元件合成公式；同時明訂**按功能需求節制選用**原則（只放必要或合適的零件，不全部塞進同一個平台）。
 - **必走去 AI Slop 五步驟**：鎖定任務骨架 → 選定／共創器物工藝與互動力學 → 避開三代 AI Slop 紅線 → Tufte 例外回報、原創 SVG（30 枚新領域 SVG＋16 枚 Platform Hub 徽章）與零廢話文案 → 實機互動／灰階檢查並必跑 `devibe_scan.py` 與 `slop_checker.py`。
 
 - [新版 SKILL.md](anti-ai-slop-ui_v2/SKILL.md)

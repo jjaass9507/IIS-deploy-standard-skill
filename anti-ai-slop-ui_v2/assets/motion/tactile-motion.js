@@ -1,11 +1,11 @@
 /**
- * Tactile Motion Asset Library (tactile-motion.js) — 48 Physical & Craft UI Mechanisms
+ * Tactile Motion Asset Library (tactile-motion.js) — 60 Physical & Craft UI Mechanisms
  * Zero-dependency vanilla JS controllers + reusable Hooke's-law spring engine.
  *
  * Works in plain HTML/Flask/FastAPI templates or React/Vue wrappers:
  *   TactileMotion.init(document);
  *
- * Widgets (TM-01 ~ TM-48, organized across 8 functional domains x 6):
+ * Widgets (TM-01 ~ TM-60, organized across 10 functional domains x 6):
  *   - [data-tm-odometer]      : TM-01 Per-digit mechanical carry-drum counter
  *   - [data-tm-splitflap]     : TM-02 3D mechanical split-flap character cells
  *   - [data-tm-gauge]         : TM-03 Spring-damped analog needle & vernier gauge
@@ -54,6 +54,18 @@
  *   - [data-tm-sort-table]    : TM-46 FLIP-animated sortable data ledger table
  *   - [data-tm-gantt-scrub]   : TM-47 Draggable & edge-resizable interactive schedule bar
  *   - [data-tm-tree-view]     : TM-48 Guided-line collapsible equipment hierarchy tree
+ *   - [data-tm-flow-beam]     : TM-49 Animated SVG topology signal-flow diagram
+ *   - [data-tm-ring-gauge]    : TM-50 Dual-ring spring-damped circular KPI gauge
+ *   - [data-tm-heatmap]       : TM-51 28-cell interactive shift/calendar anomaly heatmap
+ *   - [data-tm-bar-chart]     : TM-52 Focus-dimming interactive GPU scaleY bar chart
+ *   - [data-tm-diff-ledger]   : TM-53 Version/permission diff viewer
+ *   - [data-tm-pin-map]       : TM-54 Interactive floorplan coordinate pin board
+ *   - [data-tm-terminal]      : TM-55 Line-by-line selfcheck diagnostic terminal
+ *   - [data-tm-inline-edit]   : TM-56 Click-to-edit inline table/note cell
+ *   - [data-tm-otp-cells]     : TM-57 6-cell auto-advance segmented code input
+ *   - [data-tm-countdown]     : TM-58 Precision SLA countdown timer
+ *   - [data-tm-undo-bar]      : TM-59 Optimistic delete undo bar with timer rail
+ *   - [data-tm-ticker-strip]  : TM-60 Pause-on-hover control-room telemetry marquee
  *
  * Reusable Engine Primitives (for synthesizing new custom physical widgets):
  *   - TactileMotion.createSpring({ initial, stiffness, damping, onUpdate })
@@ -2113,6 +2125,328 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     TM-49: Animated SVG Topology Signal-Flow Diagram
+     ------------------------------------------------------------------------ */
+  function createFlowBeam(el) {
+    const nodes = Array.from(el.querySelectorAll(".tm-flow-node"));
+    function sync() {
+      const fault = nodes.some((n) => n.classList.contains("is-fault"));
+      el.classList.toggle("is-halted", fault);
+      el.dispatchEvent(new CustomEvent("tm:flow", { bubbles: true, detail: { halted: fault } }));
+    }
+    nodes.forEach((node) => {
+      node.addEventListener("click", () => {
+        node.classList.toggle("is-fault");
+        sync();
+      });
+    });
+    sync();
+    el._tmFlowBeam = {
+      reset() { nodes.forEach((n) => n.classList.remove("is-fault")); sync(); },
+    };
+    return el._tmFlowBeam;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-50: Dual-Ring Spring-Damped Circular KPI Gauge
+     ------------------------------------------------------------------------ */
+  function createRingGauge(el) {
+    const fg = el.querySelector(".tm-ring-fg");
+    const num = el.querySelector(".tm-ring-num");
+    const lowAt = Number(el.dataset.tmLow || 60);
+    const circ = 2 * Math.PI * 26;
+
+    function apply(pct) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      if (fg) {
+        fg.style.strokeDasharray = circ.toFixed(1);
+        fg.style.strokeDashoffset = (circ * (1 - clamped / 100)).toFixed(1);
+      }
+      if (num) num.textContent = Math.round(clamped) + "%";
+      el.classList.toggle("is-low", clamped < lowAt);
+    }
+
+    const spring = createSpring({
+      initial: Number(el.dataset.tmValue || 86),
+      stiffness: 155,
+      damping: 17,
+      onUpdate: apply,
+    });
+    apply(spring.get());
+    el._tmRingGauge = { set: (v) => spring.set(Math.max(0, Math.min(100, Number(v)))) };
+    return el._tmRingGauge;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-51: 28-Cell Interactive Shift/Calendar Anomaly Heatmap
+     ------------------------------------------------------------------------ */
+  function createHeatmap(el) {
+    const grid = el.querySelector(".tm-hm-grid");
+    const out = el.querySelector(".tm-hm-readout");
+    const raw = (el.dataset.tmData || "0,1,0,2,1,0,0,1,3,2,1,0,0,1,0,2,4,2,1,0,0,1,1,2,3,1,0,0")
+      .split(",")
+      .map((s) => Number(s.trim()) || 0);
+
+    if (grid) {
+      grid.textContent = "";
+      raw.forEach((lvl, idx) => {
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "tm-hm-cell";
+        cell.dataset.lvl = String(Math.max(0, Math.min(4, lvl)));
+        cell.setAttribute("aria-label", "第 " + (idx + 1) + " 天 異常 " + lvl + " 件");
+        const report = () => {
+          if (out) out.textContent = "D-" + String(idx + 1).padStart(2, "0") + " · 異常 " + lvl + " 件";
+        };
+        cell.addEventListener("mouseenter", report);
+        cell.addEventListener("focus", report);
+        cell.addEventListener("click", () => {
+          grid.querySelectorAll(".tm-hm-cell").forEach((c) => c.classList.remove("is-selected"));
+          cell.classList.add("is-selected");
+          report();
+          el.dispatchEvent(new CustomEvent("tm:heatmap", { bubbles: true, detail: { day: idx + 1, count: lvl } }));
+        });
+        grid.appendChild(cell);
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-52: Focus-Dimming Interactive GPU ScaleY Bar Chart
+     ------------------------------------------------------------------------ */
+  function createBarChart(el) {
+    const barsHost = el.querySelector(".tm-bars");
+    const out = el.querySelector(".tm-bar-readout");
+    const cols = Array.from(el.querySelectorAll(".tm-bar-col"));
+
+    function setValues(vals) {
+      const maxVal = Math.max.apply(null, vals.concat([1]));
+      cols.forEach((col, i) => {
+        const v = Number(vals[i] !== undefined ? vals[i] : col.dataset.val || 50);
+        col.dataset.val = String(v);
+        const stick = col.querySelector(".tm-bar-stick");
+        if (stick) stick.style.transform = "scaleY(" + Math.max(0.08, v / maxVal).toFixed(3) + ")";
+      });
+    }
+
+    cols.forEach((col) => {
+      const focus = () => {
+        if (barsHost) barsHost.classList.add("has-focus");
+        cols.forEach((c) => c.classList.toggle("is-focused", c === col));
+        if (out) out.textContent = (col.dataset.label || "") + "：" + (col.dataset.val || 0) + (el.dataset.tmUnit || " kWh");
+      };
+      col.addEventListener("mouseenter", focus);
+      col.addEventListener("click", focus);
+    });
+    if (barsHost) {
+      barsHost.addEventListener("mouseleave", () => {
+        barsHost.classList.remove("has-focus");
+        cols.forEach((c) => c.classList.remove("is-focused"));
+      });
+    }
+
+    setValues(cols.map((c) => Number(c.dataset.val || 50)));
+    el._tmBarChart = { setValues };
+    return el._tmBarChart;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-53: Version/Permission Diff Ledger
+     ------------------------------------------------------------------------ */
+  function createDiffLedger(el) {
+    el._tmDiffLedger = {
+      setOnlyChanged(only) { el.classList.toggle("only-changed", Boolean(only)); },
+      toggleOnlyChanged() { return el.classList.toggle("only-changed"); },
+    };
+    return el._tmDiffLedger;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-54: Interactive Floorplan Coordinate Pin Board
+     ------------------------------------------------------------------------ */
+  function createPinMap(el) {
+    const pins = Array.from(el.querySelectorAll(".tm-map-pin"));
+    const titleOut = el.querySelector(".tm-map-title");
+    const metaOut = el.querySelector(".tm-map-meta");
+
+    function selectPin(pin) {
+      pins.forEach((p) => p.classList.toggle("is-active", p === pin));
+      if (titleOut) titleOut.textContent = pin.dataset.label || "";
+      if (metaOut) metaOut.textContent = pin.dataset.meta || "";
+      el.dispatchEvent(new CustomEvent("tm:pin-select", { bubbles: true, detail: { label: pin.dataset.label, meta: pin.dataset.meta } }));
+    }
+
+    pins.forEach((pin) => pin.addEventListener("click", () => selectPin(pin)));
+    if (pins.length) selectPin(pins[0]);
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-55: Line-by-Line Selfcheck Diagnostic Terminal
+     ------------------------------------------------------------------------ */
+  function createTerminal(el) {
+    const lines = Array.from(el.querySelectorAll(".tm-term-line"));
+    let timers = [];
+
+    function run() {
+      timers.forEach((t) => clearTimeout(t));
+      timers = [];
+      lines.forEach((line) => line.classList.remove("is-shown"));
+      lines.forEach((line, idx) => {
+        if (prefersReducedMotion()) {
+          line.classList.add("is-shown");
+        } else {
+          timers.push(setTimeout(() => line.classList.add("is-shown"), 110 + idx * 170));
+        }
+      });
+    }
+
+    run();
+    el._tmTerminal = { run };
+    return el._tmTerminal;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-56: Click-to-Edit Inline Table/Note Cell
+     ------------------------------------------------------------------------ */
+  function createInlineEdit(el) {
+    const input = el.querySelector(".tm-inline-input");
+    if (!input) return null;
+    let savedVal = input.value;
+    let flashTimer = null;
+
+    function commit() {
+      savedVal = input.value.trim() || savedVal;
+      input.value = savedVal;
+      el.classList.add("is-saved");
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(() => el.classList.remove("is-saved"), 1100);
+      el.dispatchEvent(new CustomEvent("tm:inline-save", { bubbles: true, detail: { value: savedVal } }));
+    }
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); input.blur(); commit(); }
+      else if (e.key === "Escape") { input.value = savedVal; input.blur(); }
+    });
+    input.addEventListener("blur", () => { if (input.value.trim() !== savedVal) commit(); });
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-57: 6-Cell Auto-Advance Segmented Code Input
+     ------------------------------------------------------------------------ */
+  function createOtpCells(el) {
+    const boxes = Array.from(el.querySelectorAll(".tm-otp-box"));
+
+    function checkComplete() {
+      const code = boxes.map((b) => b.value).join("");
+      const done = code.length === boxes.length;
+      el.classList.toggle("is-complete", done);
+      el.dispatchEvent(new CustomEvent("tm:otp", { bubbles: true, detail: { code, complete: done } }));
+    }
+
+    boxes.forEach((box, idx) => {
+      box.addEventListener("input", () => {
+        box.value = box.value.replace(/[^0-9A-Za-z]/g, "").slice(-1).toUpperCase();
+        if (box.value && boxes[idx + 1]) boxes[idx + 1].focus();
+        checkComplete();
+      });
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !box.value && boxes[idx - 1]) boxes[idx - 1].focus();
+      });
+      box.addEventListener("paste", (e) => {
+        const text = (e.clipboardData && e.clipboardData.getData("text") || "").replace(/[^0-9A-Za-z]/g, "").toUpperCase();
+        if (!text) return;
+        e.preventDefault();
+        boxes.forEach((b, i) => { b.value = text[i] || ""; });
+        checkComplete();
+      });
+    });
+
+    el._tmOtp = { clear() { boxes.forEach((b) => { b.value = ""; }); checkComplete(); if (boxes[0]) boxes[0].focus(); } };
+    return el._tmOtp;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-58: Precision SLA Countdown Timer
+     ------------------------------------------------------------------------ */
+  function createCountdown(el) {
+    const totalSec = Number(el.dataset.tmSeconds || 90);
+    const timeNode = el.querySelector(".tm-cd-time");
+    const fill = el.querySelector(".tm-cd-fill");
+    let remain = totalSec;
+    let timer = null;
+
+    function paint() {
+      const mm = String(Math.floor(remain / 60)).padStart(2, "0");
+      const ss = String(remain % 60).padStart(2, "0");
+      if (timeNode) timeNode.textContent = mm + ":" + ss;
+      if (fill) fill.style.transform = "scaleX(" + Math.max(0, remain / (totalSec || 1)).toFixed(3) + ")";
+      el.classList.toggle("is-urgent", remain <= totalSec * 0.25);
+    }
+
+    function start() {
+      if (timer) return;
+      timer = setInterval(() => {
+        if (remain > 0) { remain -= 1; paint(); }
+        else stop();
+      }, 1000);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function reset() { stop(); remain = totalSec; paint(); }
+
+    paint();
+    el._tmCountdown = { start, stop, reset, toggle: () => (timer ? stop() : start()) };
+    return el._tmCountdown;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-59: Optimistic Delete Undo Bar with Timer Rail
+     ------------------------------------------------------------------------ */
+  function createUndoBar(el) {
+    const duration = Number(el.dataset.tmUndoMs || 4000);
+    const msgNode = el.querySelector(".tm-undo-msg");
+    const undoBtn = el.querySelector(".tm-undo-btn");
+    el.style.setProperty("--tm-undo-ms", duration + "ms");
+    let timer = null;
+
+    function trigger(label) {
+      clearTimeout(timer);
+      el.classList.remove("is-active", "is-idle");
+      if (msgNode) msgNode.textContent = label || "已封存 1 筆工單（4 秒內可復原）";
+      void el.offsetWidth;
+      el.classList.add("is-active");
+      timer = setTimeout(() => {
+        el.classList.remove("is-active");
+        el.classList.add("is-idle");
+        if (msgNode) msgNode.textContent = "已確認寫入封存";
+        el.dispatchEvent(new CustomEvent("tm:undo-commit", { bubbles: true }));
+      }, duration);
+    }
+
+    if (undoBtn) {
+      undoBtn.addEventListener("click", () => {
+        clearTimeout(timer);
+        el.classList.remove("is-active");
+        el.classList.add("is-idle");
+        if (msgNode) msgNode.textContent = "✓ 已復原先前操作";
+        el.dispatchEvent(new CustomEvent("tm:undo-revert", { bubbles: true }));
+      });
+    }
+
+    el._tmUndoBar = { trigger };
+    return el._tmUndoBar;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-60: Pause-on-Hover Control-Room Telemetry Marquee
+     ------------------------------------------------------------------------ */
+  function createTickerStrip(el) {
+    el._tmTickerStrip = {
+      toggle() { return el.classList.toggle("is-paused"); },
+    };
+    return el._tmTickerStrip;
+  }
+
   function init(root) {
     const scope = root || document;
     scope.querySelectorAll("[data-tm-odometer]").forEach(createOdometer);
@@ -2163,6 +2497,18 @@
     scope.querySelectorAll("[data-tm-sort-table]").forEach(createSortTable);
     scope.querySelectorAll("[data-tm-gantt-scrub]").forEach(createGanttScrub);
     scope.querySelectorAll("[data-tm-tree-view]").forEach(createTreeView);
+    scope.querySelectorAll("[data-tm-flow-beam]").forEach(createFlowBeam);
+    scope.querySelectorAll("[data-tm-ring-gauge]").forEach(createRingGauge);
+    scope.querySelectorAll("[data-tm-heatmap]").forEach(createHeatmap);
+    scope.querySelectorAll("[data-tm-bar-chart]").forEach(createBarChart);
+    scope.querySelectorAll("[data-tm-diff-ledger]").forEach(createDiffLedger);
+    scope.querySelectorAll("[data-tm-pin-map]").forEach(createPinMap);
+    scope.querySelectorAll("[data-tm-terminal]").forEach(createTerminal);
+    scope.querySelectorAll("[data-tm-inline-edit]").forEach(createInlineEdit);
+    scope.querySelectorAll("[data-tm-otp-cells]").forEach(createOtpCells);
+    scope.querySelectorAll("[data-tm-countdown]").forEach(createCountdown);
+    scope.querySelectorAll("[data-tm-undo-bar]").forEach(createUndoBar);
+    scope.querySelectorAll("[data-tm-ticker-strip]").forEach(createTickerStrip);
   }
 
   return {
@@ -2216,5 +2562,17 @@
     createSortTable,
     createGanttScrub,
     createTreeView,
+    createFlowBeam,
+    createRingGauge,
+    createHeatmap,
+    createBarChart,
+    createDiffLedger,
+    createPinMap,
+    createTerminal,
+    createInlineEdit,
+    createOtpCells,
+    createCountdown,
+    createUndoBar,
+    createTickerStrip,
   };
 });
