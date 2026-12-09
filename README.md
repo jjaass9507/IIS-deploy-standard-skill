@@ -304,7 +304,7 @@ python3 anti-ai-slop-ui/scripts/slop_checker.py --verbose <HTML 或 CSS 檔案>
   - 淺色：**實體機台**（`cassette-console`）、**鐵道翻牌**（`solari-board`）、**活頁圖審**（`index-binder`）、**實驗卡匣**（`ceramic-lab`）、**銀行登摺**（`passbook-ledger`）、**游標卡尺**（`mitutoyo-caliper`）、**真空螢光**（`vfd-deck`）、**製圖藍晒**（`diazo-drafting`）
   - 深色：**光學測距**（`leica-optical`）、**導播控台**（`studio-fader`）、**航電撥桿**（`avionics-cockpit`）、**深海耐壓艙**（`bathysphere-brass`）
   - 使用者也可提出自己的參考器物與構想與 Agent 共創自訂風格與互動力學，不限於內建十二款。
-- **零依賴實體機構微互動素材庫**（`assets/motion/tactile-motion.{css,js}`）：內建 **12 款**可直接複製進 Flask／FastAPI／React 的實體動態元件（滾輪計數器、機械翻頁字牌、彈簧阻尼指針錶、無閃爍多段撥桿、游標拖曳數值器、長按充能簽認鍵、兩段式掀蓋撥桿、12 檔棘輪旋鈕、雙推桿區間滑軌、活頁檔案抽屜、堆疊告警紙條、機械打孔核銷清單），並匯出 `TactileMotion.createSpring` 與 3 層造新元件合成公式。
+- **零依賴實體機構微互動素材庫**（`assets/motion/tactile-motion.{css,js}`）：內建 **12 款**可直接複製進 Flask／FastAPI／React 的實體動態元件（滾輪計數器、機械翻頁字牌、彈簧阻尼指針錶、無閃爍多段撥桿、游標拖曳數值器、長按充能簽認鍵、兩段式掀蓋撥桿、12 檔棘輪旋鈕、雙推桿區間滑軌、活頁檔案抽屜、堆疊告警紙條、機械打孔核銷清單），並匯出 `TactileMotion.createSpring` 與 3 層造新元件合成公式；同時明訂**按功能需求節制選用**原則（只放必要或合適的零件，不全部塞進同一個平台）。
 - **必走去 AI Slop 五步驟**：鎖定任務骨架 → 選定／共創器物工藝與互動力學 → 避開三代 AI Slop 紅線 → Tufte 例外回報、原創 SVG（30 枚新領域 SVG＋16 枚 Platform Hub 徽章）與零廢話文案 → 實機互動／灰階檢查並必跑 `devibe_scan.py` 與 `slop_checker.py`。
 
 - [新版 SKILL.md](anti-ai-slop-ui_v2/SKILL.md)
