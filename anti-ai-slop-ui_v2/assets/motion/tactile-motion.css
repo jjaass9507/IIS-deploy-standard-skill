@@ -1,14 +1,22 @@
 /*
- * Tactile Motion Asset Library (tactile-motion.css)
+ * Tactile Motion Asset Library (tactile-motion.css) — 12 Physical UI Mechanisms
  * Zero-dependency physical & mechanical micro-interaction components.
  *
- * Components:
- *   1. .tm-odometer   — Per-digit mechanical carry-drum rolling counter
- *   2. .tm-splitflap  — 3D split-flap station/status character display
- *   3. .tm-gauge      — Velocity-preserving spring-damped dial & vernier bar
- *   4. .tm-detent     — Multi-position detent switch with clip-path overlay
- *   5. .tm-scrubber   — Pointer-captured vernier ruler scrubbable numeric input
- *   6. .tm-hold-guard — Hold-to-confirm guarded industrial safety actuator
+ * Batch 1 (TM-01 ~ TM-06):
+ *   1.  .tm-odometer      — Per-digit mechanical carry-drum rolling counter
+ *   2.  .tm-splitflap     — 3D split-flap station/status character display
+ *   3.  .tm-gauge         — Velocity-preserving spring-damped dial & vernier bar
+ *   4.  .tm-detent        — Multi-position detent switch with clip-path overlay
+ *   5.  .tm-scrubber      — Pointer-captured vernier ruler scrubbable numeric input
+ *   6.  .tm-hold-guard    — Hold-to-confirm guarded industrial safety actuator
+ *
+ * Batch 2 (TM-07 ~ TM-12):
+ *   7.  .tm-toggle-guard  — Two-stage flip-cover guarded metallic toggle switch
+ *   8.  .tm-knob          — 12-detent rotary precision encoder knob with arc ring
+ *   9.  .tm-fader         — Dual-thumb mixing console range fader (LO / HI band)
+ *   10. .tm-drawer-stack  — Mechanical index-file accordion drawer with pull handle
+ *   11. .tm-toast-stack   — Stacked thermal-slip notifications that fan out on hover
+ *   12. .tm-punch-list    — Mechanical hole-punch inspection checklist with stamp
  *
  * Consumes --ui-* tokens from presets.css when present, with standalone fallbacks.
  * Strictly animates GPU-friendly transform, opacity, and clip-path, and honors
@@ -42,7 +50,6 @@
   overflow: hidden;
 }
 
-/* Top & bottom cylindrical drum shadow mask */
 .tm-odometer::after {
   content: "";
   position: absolute;
@@ -50,10 +57,10 @@
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.38) 0%,
+    rgba(0, 0, 0, 0.34) 0%,
     transparent 24%,
     transparent 76%,
-    rgba(0, 0, 0, 0.38) 100%
+    rgba(0, 0, 0, 0.34) 100%
   );
 }
 
@@ -63,12 +70,10 @@
   overflow: hidden;
   position: relative;
   padding-inline: 0.04em;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(128, 128, 128, 0.2);
 }
 
-.tm-odo-col:last-child {
-  border-right: 0;
-}
+.tm-odo-col:last-child { border-right: 0; }
 
 .tm-odo-sep {
   display: inline-flex;
@@ -151,71 +156,17 @@
   border: 1px solid var(--ui-line, #b8c2cc);
 }
 
-.tm-gauge-dial-row {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.tm-gauge-dial {
-  width: 5.5rem;
-  height: 3.2rem;
-  position: relative;
-  flex-shrink: 0;
-}
-
-.tm-gauge-dial svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: visible;
-}
-
-.tm-gauge-arc-bg {
-  stroke: var(--ui-line, #b8c2cc);
-  stroke-width: 5;
-  fill: none;
-  stroke-linecap: round;
-}
-
-.tm-gauge-ticks {
-  stroke: var(--ui-muted, #55606b);
-  stroke-width: 1.4;
-}
-
-.tm-gauge-needle {
-  transform-origin: 48px 48px;
-  transform: rotate(-75deg);
-  will-change: transform;
-}
-
-.tm-gauge-needle line {
-  stroke: var(--ui-action, #b83514);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-}
-
-.tm-gauge-needle circle {
-  fill: var(--ui-ink, #181d23);
-}
-
-.tm-gauge-readout {
-  display: grid;
-  gap: 0.18rem;
-  min-width: 0;
-}
-
-.tm-gauge-label {
-  font-size: 0.76rem;
-  color: var(--ui-muted, #55606b);
-}
-
-.tm-gauge-value {
-  font-family: var(--ui-mono, "IBM Plex Mono", Consolas, monospace);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--ui-ink, #181d23);
-}
+.tm-gauge-dial-row { display: flex; align-items: center; gap: 1rem; }
+.tm-gauge-dial { width: 5.5rem; height: 3.2rem; position: relative; flex-shrink: 0; }
+.tm-gauge-dial svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.tm-gauge-arc-bg { stroke: var(--ui-line, #b8c2cc); stroke-width: 5; fill: none; stroke-linecap: round; }
+.tm-gauge-ticks { stroke: var(--ui-muted, #55606b); stroke-width: 1.4; }
+.tm-gauge-needle { transform-origin: 48px 48px; transform: rotate(-75deg); will-change: transform; }
+.tm-gauge-needle line { stroke: var(--ui-action, #b83514); stroke-width: 2.4; stroke-linecap: round; }
+.tm-gauge-needle circle { fill: var(--ui-ink, #181d23); }
+.tm-gauge-readout { display: grid; gap: 0.18rem; min-width: 0; }
+.tm-gauge-label { font-size: 0.76rem; color: var(--ui-muted, #55606b); }
+.tm-gauge-value { font-family: var(--ui-mono, "IBM Plex Mono", Consolas, monospace); font-size: 1.25rem; font-weight: 700; color: var(--ui-ink, #181d23); }
 
 .tm-vernier-rail {
   position: relative;
@@ -263,24 +214,16 @@
   background: transparent;
   color: var(--ui-ink-secondary, #343e48);
   font: 700 0.78rem/1.2 var(--ui-mono, "IBM Plex Mono", Consolas, monospace);
-  padding: 0.45rem 0.78rem;
+  padding: 0.45rem 0.72rem;
   cursor: pointer;
   position: relative;
   z-index: 1;
   transition: transform 120ms var(--tm-ease-out);
 }
 
-.tm-detent-btn:active {
-  transform: scale(0.96);
-}
+.tm-detent-btn:active { transform: scale(0.96); }
+.tm-detent-btn:focus-visible { outline: 2px solid var(--ui-action, #134b70); outline-offset: -2px; border-radius: 3px; }
 
-.tm-detent-btn:focus-visible {
-  outline: 2px solid var(--ui-action, #134b70);
-  outline-offset: -2px;
-  border-radius: 3px;
-}
-
-/* Duplicate clipped overlay layer for seamless zero-flicker text+bg color wipe */
 .tm-detent-overlay {
   position: absolute;
   inset: 3px;
@@ -302,7 +245,7 @@
   align-items: center;
   justify-content: center;
   font: 700 0.78rem/1.2 var(--ui-mono, "IBM Plex Mono", Consolas, monospace);
-  padding: 0.45rem 0.78rem;
+  padding: 0.45rem 0.72rem;
 }
 
 /* ==========================================================================
@@ -315,42 +258,18 @@
   border-radius: var(--ui-radius-sm, 5px);
   background: var(--ui-surface, #ffffff);
   border: 1px solid var(--ui-line, #a8b4bf);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 0 var(--ui-line, #a8b4bf);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 0 var(--ui-line, #a8b4bf);
   cursor: ew-resize;
   user-select: none;
   touch-action: none;
   transition: border-color 140ms ease, transform 120ms var(--tm-ease-out);
 }
 
-.tm-scrubber:focus-visible {
-  outline: 2px solid var(--ui-action, #b83514);
-  outline-offset: 2px;
-}
-
-.tm-scrubber.is-scrubbing {
-  border-color: var(--ui-action, #b83514);
-  transform: scale(0.99);
-}
-
-.tm-scrubber-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.6rem;
-}
-
-.tm-scrubber-label {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--ui-muted, #4f5963);
-}
-
-.tm-scrubber-val {
-  font-family: var(--ui-mono, "IBM Plex Mono", Consolas, monospace);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--ui-ink, #181d23);
-}
+.tm-scrubber:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+.tm-scrubber.is-scrubbing { border-color: var(--ui-action, #b83514); transform: scale(0.99); }
+.tm-scrubber-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
+.tm-scrubber-label { font-size: 0.76rem; font-weight: 600; color: var(--ui-muted, #4f5963); }
+.tm-scrubber-val { font-family: var(--ui-mono, "IBM Plex Mono", Consolas, monospace); font-size: 1.05rem; font-weight: 700; color: var(--ui-ink, #181d23); }
 
 .tm-scrubber-ruler {
   position: relative;
@@ -403,15 +322,8 @@
   transition: transform 140ms var(--tm-ease-out), box-shadow 140ms var(--tm-ease-out);
 }
 
-.tm-hold-guard:focus-visible {
-  outline: 2px solid var(--ui-action, #b83514);
-  outline-offset: 2px;
-}
-
-.tm-hold-guard.is-holding {
-  transform: translateY(2px) scale(0.975);
-  box-shadow: 0 1px 0 var(--ui-line, #96a2ae);
-}
+.tm-hold-guard:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+.tm-hold-guard.is-holding { transform: translateY(2px) scale(0.975); box-shadow: 0 1px 0 var(--ui-line, #96a2ae); }
 
 .tm-hold-fill {
   position: absolute;
@@ -432,10 +344,7 @@
   transition: clip-path var(--tm-hold-ms, 1000ms) linear;
 }
 
-.tm-hold-guard.is-confirmed {
-  border-top-color: var(--ui-ok-dot, #14804a);
-}
-
+.tm-hold-guard.is-confirmed { border-top-color: var(--ui-ok-dot, #14804a); }
 .tm-hold-guard.is-confirmed .tm-hold-fill {
   background: var(--ui-ok-dot, #14804a);
   color: #ffffff;
@@ -444,19 +353,469 @@
 }
 
 /* ==========================================================================
+   7. Two-Stage Flip-Cover Guarded Toggle Switch (.tm-toggle-guard)
+   ========================================================================== */
+.tm-toggle-guard {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9aa5b0);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.tm-tg-well {
+  position: relative;
+  width: 3.1rem;
+  height: 4.1rem;
+  border-radius: 5px;
+  background: #14191e;
+  border: 2px solid #4d5966;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.75);
+  perspective: 260px;
+  flex-shrink: 0;
+}
+
+.tm-tg-bat {
+  appearance: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.5rem;
+  height: 2.35rem;
+  margin: -1.175rem 0 0 -0.75rem;
+  border-radius: 4px;
+  border: 1px solid #8a96a3;
+  background: linear-gradient(180deg, #e5eaef 0%, #98a4b0 50%, #5b6672 100%);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transform-origin: center center;
+  transform: rotateX(-26deg) translateY(5px);
+  transition: transform 190ms var(--tm-ease-out), background 160ms ease;
+}
+
+.tm-toggle-guard.is-armed .tm-tg-bat {
+  transform: rotateX(26deg) translateY(-5px);
+  background: linear-gradient(180deg, #ffffff 0%, #c6d0da 50%, #6f7c8a 100%);
+}
+
+/* Hinged translucent red safety cover that flips open upward */
+.tm-tg-cover {
+  appearance: none;
+  position: absolute;
+  inset: -2px;
+  border-radius: 5px;
+  border: 1.5px solid #ff8c7a;
+  background: linear-gradient(180deg, rgba(196, 42, 24, 0.88) 0%, rgba(145, 22, 12, 0.94) 100%);
+  color: #ffffff;
+  font: 700 0.6rem/1 var(--ui-mono, monospace);
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.35rem;
+  cursor: pointer;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 240ms var(--tm-ease-out), opacity 180ms ease;
+  z-index: 3;
+}
+
+.tm-toggle-guard.is-open .tm-tg-cover {
+  transform: rotateX(118deg) translateY(-4px);
+  opacity: 0.52;
+  pointer-events: none;
+}
+
+.tm-tg-info { display: grid; gap: 0.25rem; }
+.tm-tg-title { font-weight: 700; font-size: 0.86rem; color: var(--ui-ink, #181d23); }
+.tm-tg-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.74rem;
+  color: var(--ui-muted, #4f5963);
+}
+.tm-tg-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6c7782;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+.tm-toggle-guard.is-open .tm-tg-led { background: #e5a43a; }
+.tm-toggle-guard.is-armed .tm-tg-led { background: var(--ui-ok-dot, #159957); }
+
+/* ==========================================================================
+   8. 12-Detent Rotary Precision Encoder Knob (.tm-knob)
+   ========================================================================== */
+.tm-knob {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #a8b4bf);
+  user-select: none;
+  touch-action: none;
+  cursor: ns-resize;
+}
+
+.tm-knob:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+
+.tm-knob-ring {
+  position: relative;
+  width: 4.1rem;
+  height: 4.1rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.tm-knob-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tm-knob-track { fill: none; stroke: var(--ui-line, #b5c0ca); stroke-width: 4; stroke-linecap: round; }
+.tm-knob-arc { fill: none; stroke: var(--ui-action, #b83514); stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 140ms var(--tm-ease-out); }
+
+.tm-knob-cap {
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f5f7f9 0%, #c6cfd7 55%, #8d98a4 100%);
+  border: 1.5px solid #596470;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  position: relative;
+  transform: rotate(-135deg);
+  transition: transform 140ms var(--tm-ease-out);
+  will-change: transform;
+}
+
+.tm-knob.is-turning .tm-knob-cap { transition-duration: 30ms; }
+
+.tm-knob-cap::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 3px;
+  height: 10px;
+  margin-left: -1.5px;
+  border-radius: 1.5px;
+  background: var(--ui-action, #b83514);
+}
+
+.tm-knob-meta { display: grid; gap: 0.16rem; }
+.tm-knob-label { font-size: 0.74rem; color: var(--ui-muted, #4f5963); }
+.tm-knob-val { font-family: var(--ui-mono, monospace); font-size: 1.15rem; font-weight: 700; color: var(--ui-ink, #181d23); }
+
+/* ==========================================================================
+   9. Dual-Thumb Mixing Console Range Fader (.tm-fader)
+   ========================================================================== */
+.tm-fader {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #a8b4bf);
+  user-select: none;
+  touch-action: none;
+}
+
+.tm-fader-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+}
+
+.tm-fader-readout {
+  font-family: var(--ui-mono, monospace);
+  font-weight: 700;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-fader-slot {
+  position: relative;
+  height: 1.9rem;
+  display: flex;
+  align-items: center;
+}
+
+.tm-fader-groove {
+  position: relative;
+  width: 100%;
+  height: 0.48rem;
+  border-radius: 3px;
+  background: var(--ui-surface-subtle, #dce2e8);
+  border: 1px solid var(--ui-line, #9aa5b0);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.tm-fader-band {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  background: var(--ui-action, #134b70);
+  border-radius: 2px;
+}
+
+.tm-fader-thumb {
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1.35rem;
+  height: 1.7rem;
+  margin: -0.85rem 0 0 -0.675rem;
+  border-radius: 3px;
+  border: 1.5px solid #2b343d;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(0, 0, 0, 0.25) 3px 4px) center / 60% 55% no-repeat,
+    linear-gradient(180deg, #ffffff 0%, #cfd7df 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
+  cursor: ew-resize;
+  transition: transform 110ms var(--tm-ease-out), border-color 120ms ease;
+}
+
+.tm-fader-thumb:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+.tm-fader-thumb.is-grabbed { border-color: var(--ui-action, #b83514); transform: scale(1.06); }
+
+/* ==========================================================================
+   10. Mechanical Index-File Accordion Drawer (.tm-drawer-stack)
+   ========================================================================== */
+.tm-drawer-stack {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.tm-drawer-item {
+  border: 1px solid var(--ui-line, #a8b4bf);
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  box-shadow: 0 2px 0 var(--ui-line, #b5c0ca);
+  overflow: hidden;
+  transition: transform 160ms var(--tm-ease-out), border-color 160ms ease;
+}
+
+.tm-drawer-item.is-open {
+  border-color: var(--ui-line-strong, #242c35);
+}
+
+.tm-drawer-trigger {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.58rem 0.85rem;
+  border: 0;
+  background: var(--ui-surface-subtle, #e8edf1);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.82rem/1.25 var(--ui-font, sans-serif);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tm-drawer-trigger:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: -2px; }
+
+.tm-drawer-handle {
+  width: 1.8rem;
+  height: 0.42rem;
+  border-radius: 2px;
+  border: 1.5px solid var(--ui-line-strong, #353e47);
+  background: var(--ui-surface, #ffffff);
+  transition: transform 180ms var(--tm-ease-out), background-color 160ms ease;
+  flex-shrink: 0;
+}
+
+.tm-drawer-item.is-open .tm-drawer-handle {
+  background: var(--ui-action, #b83514);
+  border-color: var(--ui-action, #b83514);
+  transform: translateY(2px);
+}
+
+.tm-drawer-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--tm-ease-out);
+}
+
+.tm-drawer-item.is-open .tm-drawer-panel {
+  grid-template-rows: 1fr;
+}
+
+.tm-drawer-inner {
+  overflow: hidden;
+}
+
+.tm-drawer-content {
+  padding: 0.65rem 0.85rem;
+  border-top: 1px dashed var(--ui-line, #b5c0ca);
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.76rem;
+  color: var(--ui-ink-secondary, #353e47);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   11. Stacked Thermal-Slip Toast Tray (.tm-toast-stack)
+   ========================================================================== */
+.tm-toast-stack {
+  position: relative;
+  min-height: 5.8rem;
+  display: grid;
+  align-content: start;
+}
+
+.tm-toast-slip {
+  grid-area: 1 / 1;
+  padding: 0.58rem 0.82rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  border-left: 4px solid var(--ui-action, #b83514);
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--ui-ink, #181d23);
+  transform-origin: top center;
+  transition: transform 240ms var(--tm-ease-out), opacity 200ms ease;
+}
+
+.tm-toast-slip[data-depth="0"] { transform: translateY(0px) scale(1); z-index: 3; opacity: 1; }
+.tm-toast-slip[data-depth="1"] { transform: translateY(10px) scale(0.96); z-index: 2; opacity: 0.86; }
+.tm-toast-slip[data-depth="2"] { transform: translateY(20px) scale(0.92); z-index: 1; opacity: 0.68; }
+
+.tm-toast-stack.is-fanned .tm-toast-slip[data-depth="1"] { transform: translateY(48px) scale(1); opacity: 1; }
+.tm-toast-stack.is-fanned .tm-toast-slip[data-depth="2"] { transform: translateY(96px) scale(1); opacity: 1; }
+
+.tm-toast-close {
+  appearance: none;
+  border: 1px solid var(--ui-line, #a8b4bf);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  border-radius: 3px;
+  padding: 0.14rem 0.42rem;
+  font: 700 0.7rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   12. Mechanical Hole-Punch Inspection Checklist (.tm-punch-list)
+   ========================================================================== */
+.tm-punch-list {
+  display: grid;
+  gap: 0.42rem;
+}
+
+.tm-punch-row {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.52rem 0.78rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #b3bec8);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 600 0.82rem/1.3 var(--ui-font, sans-serif);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 130ms var(--tm-ease-out), border-color 150ms ease, background-color 150ms ease;
+}
+
+.tm-punch-row:active { transform: scale(0.985); }
+.tm-punch-row:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+
+.tm-punch-hole {
+  width: 1.18rem;
+  height: 1.18rem;
+  border-radius: 50%;
+  border: 2px solid var(--ui-line-strong, #353e47);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.25);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 180ms var(--tm-ease-out), border-color 180ms ease, transform 180ms var(--tm-ease-out);
+}
+
+.tm-punch-hole::after {
+  content: "";
+  width: 0.44rem;
+  height: 0.44rem;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: scale(0.2);
+  opacity: 0;
+  transition: transform 190ms var(--tm-ease-out), opacity 140ms ease;
+}
+
+.tm-punch-row[aria-checked="true"] {
+  background: var(--ui-surface-subtle, #e9eef2);
+  color: var(--ui-muted, #55606b);
+}
+
+.tm-punch-row[aria-checked="true"] .tm-punch-hole {
+  background: var(--ui-ok-dot, #15804b);
+  border-color: var(--ui-ok-dot, #15804b);
+  transform: scale(1.06);
+}
+
+.tm-punch-row[aria-checked="true"] .tm-punch-hole::after {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.tm-punch-text {
+  position: relative;
+}
+
+.tm-punch-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 1.5px;
+  background: var(--ui-muted, #55606b);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 220ms var(--tm-ease-out);
+}
+
+.tm-punch-row[aria-checked="true"] .tm-punch-text::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
    Accessibility & Device Capability Safeguards
    ========================================================================== */
 @media (hover: hover) and (pointer: fine) {
-  .tm-detent-btn:hover {
-    color: var(--ui-ink, #181d23);
-  }
-  .tm-scrubber:hover {
-    border-color: var(--ui-line-strong, #2a323b);
-  }
-  .tm-hold-guard:hover:not(.is-holding) {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 0 var(--ui-line, #96a2ae);
-  }
+  .tm-detent-btn:hover { color: var(--ui-ink, #181d23); }
+  .tm-scrubber:hover { border-color: var(--ui-line-strong, #2a323b); }
+  .tm-hold-guard:hover:not(.is-holding) { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ui-line, #96a2ae); }
+  .tm-punch-row:hover { border-color: var(--ui-line-strong, #2a323b); }
+  .tm-toast-stack:hover .tm-toast-slip[data-depth="1"] { transform: translateY(48px) scale(1); opacity: 1; }
+  .tm-toast-stack:hover .tm-toast-slip[data-depth="2"] { transform: translateY(96px) scale(1); opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -465,7 +824,17 @@
   .tm-detent-overlay,
   .tm-detent-btn,
   .tm-scrubber,
-  .tm-hold-guard {
+  .tm-hold-guard,
+  .tm-tg-bat,
+  .tm-tg-cover,
+  .tm-knob-cap,
+  .tm-knob-arc,
+  .tm-fader-thumb,
+  .tm-drawer-panel,
+  .tm-drawer-handle,
+  .tm-toast-slip,
+  .tm-punch-hole,
+  .tm-punch-text::after {
     transition-duration: 0.01ms !important;
   }
 }

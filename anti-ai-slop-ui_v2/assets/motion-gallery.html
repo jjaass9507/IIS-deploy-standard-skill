@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>實體機構微互動素材庫 (Tactile Motion Library)</title>
+  <title>十二款實體機構微互動素材庫 (Tactile Motion Library)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
       padding: 2.2rem 1rem 3.5rem;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
-    main { width: min(80rem, 100%); margin: 0 auto; }
+    main { width: min(82rem, 100%); margin: 0 auto; }
     .top-bar {
       display: flex;
       flex-wrap: wrap;
@@ -26,25 +26,33 @@
       gap: 1rem;
       border-bottom: 2px solid var(--ui-line-strong);
       padding-bottom: 1rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
     }
     h1 { margin: 0; font: 800 clamp(1.55rem, 3.6vw, 2.25rem)/1.15 var(--ui-display); letter-spacing: var(--ui-title-track); }
-    .sub { margin: 0.4rem 0 0; color: var(--ui-muted); font-size: 0.9rem; max-width: 48rem; }
-    .theme-switcher {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .theme-switcher label { font-size: 0.8rem; font-weight: 700; color: var(--ui-muted); margin-right: 0.25rem; }
-    .theme-switcher select {
-      font: 700 0.83rem/1.3 var(--ui-font);
-      padding: 0.42rem 0.7rem;
+    .sub { margin: 0.4rem 0 0; color: var(--ui-muted); font-size: 0.9rem; max-width: 50rem; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .controls select {
+      font: 700 0.82rem/1.3 var(--ui-font);
+      padding: 0.4rem 0.68rem;
       border-radius: var(--ui-radius-sm);
       border: 1px solid var(--ui-line-strong);
       background: var(--ui-surface);
       color: var(--ui-ink);
       cursor: pointer;
+    }
+    .filter-btn {
+      font: 700 0.8rem/1.2 var(--ui-font);
+      padding: 0.42rem 0.72rem;
+      border-radius: var(--ui-radius-sm);
+      border: 1px solid var(--ui-line-strong);
+      background: var(--ui-surface);
+      color: var(--ui-ink);
+      cursor: pointer;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ui-action);
+      color: var(--ui-action-ink);
+      border-color: var(--ui-action);
     }
 
     .grid {
@@ -52,159 +60,232 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.35rem;
     }
-    .module.ui-sheet {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .mod-body {
-      padding: var(--ui-space);
-      display: grid;
-      gap: 0.9rem;
-      align-content: start;
-    }
-    .mod-desc {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--ui-ink-secondary);
-      line-height: 1.5;
-    }
+    .module.ui-sheet { display: flex; flex-direction: column; justify-content: space-between; }
+    .mod-body { padding: var(--ui-space); display: grid; gap: 0.85rem; align-content: start; }
+    .mod-desc { margin: 0; font-size: 0.83rem; color: var(--ui-ink-secondary); line-height: 1.5; }
     .stage {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.75rem;
-      padding: 0.85rem;
+      padding: 0.82rem;
       border-radius: var(--ui-radius-sm);
       background: var(--ui-surface-subtle);
       border: 1px solid var(--ui-line);
     }
-    .status-note {
-      font-family: var(--ui-mono);
-      font-size: 0.76rem;
-      color: var(--ui-muted);
+    .new-pill {
+      font: 700 0.65rem/1 var(--ui-mono);
+      padding: 0.14rem 0.36rem;
+      border-radius: 3px;
+      background: var(--ui-action);
+      color: var(--ui-action-ink);
     }
-    @media (max-width: 54rem) {
-      .grid { grid-template-columns: minmax(0, 1fr); }
-    }
+    .status-note { font-family: var(--ui-mono); font-size: 0.75rem; color: var(--ui-muted); }
+    @media (max-width: 54rem) { .grid { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body data-ui-style="cassette-console">
   <main>
     <div class="top-bar">
       <div>
-        <h1>實體機構微互動素材庫</h1>
-        <p class="sub">零框架依賴（Vanilla CSS + JS），僅驅動 GPU 合成層（transform / opacity / clip-path），自動適配 12 套實體工藝風格與 prefers-reduced-motion。參考說明見 <a href="../references/tactile-motion.md" style="color: var(--ui-action);">tactile-motion.md</a>。</p>
+        <h1>十二款實體機構微互動素材庫</h1>
+        <p class="sub">零框架依賴（Vanilla CSS + JS），僅驅動 GPU 合成層（transform / opacity / clip-path），含可複用彈簧引擎 <code>TactileMotion.createSpring</code> 與造新元件合成公式。說明見 <a href="../references/tactile-motion.md" style="color: var(--ui-action);">tactile-motion.md</a>。</p>
       </div>
-      <div class="theme-switcher">
-        <label for="preset-select">切換機殼風格：</label>
-        <select id="preset-select">
-          <option value="cassette-console">01 實體機台 (cassette-console)</option>
-          <option value="solari-board">02 鐵道翻牌 (solari-board)</option>
-          <option value="index-binder">03 活頁圖審 (index-binder)</option>
-          <option value="leica-optical">05 光學測距 (leica-optical)</option>
-          <option value="studio-fader">06 導播控台 (studio-fader)</option>
-          <option value="avionics-cockpit">07 航電撥桿 (avionics-cockpit)</option>
-          <option value="passbook-ledger">08 銀行登摺 (passbook-ledger)</option>
-          <option value="mitutoyo-caliper">09 游標卡尺 (mitutoyo-caliper)</option>
-          <option value="vfd-deck">10 真空螢光 (vfd-deck)</option>
-          <option value="diazo-drafting">11 製圖藍晒 (diazo-drafting)</option>
-          <option value="bathysphere-brass">12 深海耐壓艙 (bathysphere-brass)</option>
+      <div class="controls">
+        <button type="button" class="filter-btn" data-batch-filter="all" aria-pressed="true">全部 12 款</button>
+        <button type="button" class="filter-btn" data-batch-filter="new" aria-pressed="false">新增 6 款 (07–12)</button>
+        <button type="button" class="filter-btn" data-batch-filter="base" aria-pressed="false">前批 6 款 (01–06)</button>
+        <select id="preset-select" aria-label="切換機殼風格">
+          <option value="cassette-console">01 實體機台</option>
+          <option value="solari-board">02 鐵道翻牌</option>
+          <option value="index-binder">03 活頁圖審</option>
+          <option value="leica-optical">05 光學測距</option>
+          <option value="studio-fader">06 導播控台</option>
+          <option value="avionics-cockpit">07 航電撥桿</option>
+          <option value="passbook-ledger">08 銀行登摺</option>
+          <option value="mitutoyo-caliper">09 游標卡尺</option>
+          <option value="vfd-deck">10 真空螢光</option>
+          <option value="diazo-drafting">11 製圖藍晒</option>
+          <option value="bathysphere-brass">12 深海耐壓艙</option>
         </select>
       </div>
     </div>
 
     <div class="grid">
-      <!-- 1. Mechanical Carry-Drum Odometer -->
-      <section class="module ui-sheet">
+      <!-- Batch 2: Newly added 6 mechanisms (TM-07 ~ TM-12) shown first -->
+      <section class="module ui-sheet" data-batch="new">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-01</span><h3>機械進位滾輪計數器</h3></div>
-          <span class="ui-date">.tm-odometer</span>
+          <div class="ui-title-group"><span class="ui-code">TM-07</span><h3>兩段式防誤觸掀蓋撥桿</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-toggle-guard</span>
         </header>
         <div class="mod-body">
-          <p class="mod-desc">每個位數各自擁有獨立 0–9 垂直字輪與上下滾筒曲率陰影，數值變動時僅有實際改變的位數平滑滾動，取代呆板的瞬間跳字。</p>
+          <p class="mod-desc">先點擊紅色保護蓋向上 3D 掀開，再切換底下的金屬撥桿（再按一次自動歸位闔蓋），徹底防止高危開關被誤觸。</p>
+          <div class="stage">
+            <div class="tm-toggle-guard" id="demo-tg" data-tm-toggle-guard>
+              <div class="tm-tg-well">
+                <button type="button" class="tm-tg-cover" aria-label="掀開防誤觸護蓋">GUARD</button>
+                <button type="button" class="tm-tg-bat" aria-label="主備援切換撥桿"></button>
+              </div>
+              <div class="tm-tg-info">
+                <span class="tm-tg-title">緊急備援電源切離</span>
+                <span class="tm-tg-state"><span class="tm-tg-led" aria-hidden="true"></span><span class="tm-tg-state-text">SAFE · 護蓋鎖定</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Two-Stage Guarded Toggle</span><button type="button" class="ui-btn-ghost" id="tg-reset">蓋回護蓋</button></footer>
+      </section>
+
+      <section class="module ui-sheet" data-batch="new">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-08</span><h3>12 檔棘輪刻度旋鈕</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-knob</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">按住上下拖曳、滾動滑鼠滾輪或按方向鍵旋轉，具 12 檔卡點吸附（Detent Snap）與外環進度弧線，適合頻率／倍率／權重微調。</p>
+          <div class="stage">
+            <div class="tm-knob" data-tm-knob data-tm-min="0" data-tm-max="120" data-tm-steps="12" data-tm-value="60" data-tm-unit=" Hz" aria-label="變頻器輸出頻率">
+              <div class="tm-knob-ring">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <path class="tm-knob-track" d="M 14 50 A 26 26 0 1 1 50 50" />
+                  <path class="tm-knob-arc" d="M 14 50 A 26 26 0 1 1 50 50" />
+                </svg>
+                <div class="tm-knob-cap"></div>
+              </div>
+              <div class="tm-knob-meta">
+                <span class="tm-knob-label">空調變頻頻率（上下拖曳／滾輪）</span>
+                <span class="tm-knob-val">60 Hz</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>12-Detent Rotary Encoder</span><span class="status-note">支援拖曳、滾輪與方向鍵</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-batch="new">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-09</span><h3>雙推桿上下限區間滑軌</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-fader</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">取代兩個枯燥的最小／最大輸入框：在內凹混音導軌上獨立拖曳帶防滑刻紋的 LO／HI 雙推桿，即時鎖定安全運轉區間。</p>
+          <div class="tm-fader" data-tm-fader data-tm-min="0" data-tm-max="100" data-tm-lo="22" data-tm-hi="74" data-tm-unit="°C">
+            <div class="tm-fader-head">
+              <span class="status-note">冰水回水溫度正常區間</span>
+              <span class="tm-fader-readout">22°C – 74°C</span>
+            </div>
+            <div class="tm-fader-slot">
+              <div class="tm-fader-groove"><span class="tm-fader-band"></span></div>
+              <button type="button" class="tm-fader-thumb" data-thumb="lo" aria-label="下限推桿"></button>
+              <button type="button" class="tm-fader-thumb" data-thumb="hi" aria-label="上限推桿"></button>
+            </div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Dual-Thumb Console Fader</span><span class="status-note">防交錯碰撞保護</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-batch="new">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-10</span><h3>活頁檔案抽屜手風琴</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-drawer-stack</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">採用 CSS Grid <code>0fr → 1fr</code> 零跳動展開，搭配右側實體金屬抽屜拉把位移動畫，適合工單歷程、簽核步驟與巡檢規範。</p>
+          <div class="tm-drawer-stack" data-tm-drawer-stack>
+            <div class="tm-drawer-item is-open">
+              <button type="button" class="tm-drawer-trigger" aria-expanded="true"><span>01 · 2F 潔淨室 HEPA 壓差初測</span><span class="tm-drawer-handle" aria-hidden="true"></span></button>
+              <div class="tm-drawer-panel"><div class="tm-drawer-inner"><div class="tm-drawer-content">09:15 實測 42Pa（規範 ≥ 45Pa），已通知空調工班微調風門。</div></div></div>
+            </div>
+            <div class="tm-drawer-item">
+              <button type="button" class="tm-drawer-trigger" aria-expanded="false"><span>02 · 主配電盤紅外線熱像複查</span><span class="tm-drawer-handle" aria-hidden="true"></span></button>
+              <div class="tm-drawer-panel"><div class="tm-drawer-inner"><div class="tm-drawer-content">11:30 各相接點最高溫 36.4°C，全數低於警戒值 55°C，簽認通過。</div></div></div>
+            </div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Zero-Reflow Grid Accordion</span><span class="status-note">點擊抽屜把切換展開</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-batch="new">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-11</span><h3>堆疊告警紙條通知盤</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-toast-stack</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">靈感源自熱感應工單紙條與 Sonner 堆疊通知：新通知自動把舊紙條微縮疊在後方，滑鼠移入或點擊整疊扇形展開閱讀。</p>
+          <div class="tm-toast-stack" id="demo-toasts" data-tm-toast-stack>
+            <div class="tm-toast-slip"><span>[14:30] 2F 送風複測排程已指派林工</span><button type="button" class="tm-toast-close" onclick="this.parentElement.remove()">收起</button></div>
+            <div class="tm-toast-slip"><span>[14:12] B1 冰水主機 #2 負載回穩至 68%</span><button type="button" class="tm-toast-close" onclick="this.parentElement.remove()">收起</button></div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Hover / Click to Fan Out</span><button type="button" class="ui-btn-primary" id="toast-push">+ 印出一張新紙條</button></footer>
+      </section>
+
+      <section class="module ui-sheet" data-batch="new">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-12</span><h3>機械打孔點檢核銷清單</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-punch-list</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">取代無聊的預設 checkbox：點擊項目即觸發圓形打孔印記落印＋左至右橫線劃銷，並即時觸發 <code>tm:punch</code> 完成度事件。</p>
+          <div class="tm-punch-list" id="demo-punch" data-tm-punch-list>
+            <button type="button" class="tm-punch-row" aria-checked="true"><span class="tm-punch-hole" aria-hidden="true"></span><span class="tm-punch-text">1F 主配電盤絕緣阻抗量測 (≥ 100MΩ)</span></button>
+            <button type="button" class="tm-punch-row" aria-checked="false"><span class="tm-punch-hole" aria-hidden="true"></span><span class="tm-punch-text">2F 無塵室正壓差 45Pa 複測簽認</span></button>
+            <button type="button" class="tm-punch-row" aria-checked="false"><span class="tm-punch-hole" aria-hidden="true"></span><span class="tm-punch-text">緊急排煙風門連動斷電演練</span></button>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Mechanical Punch Checklist</span><span class="status-note" id="punch-count">完成 1 / 3 項</span></footer>
+      </section>
+
+      <!-- Batch 1 (TM-01 ~ TM-06) -->
+      <section class="module ui-sheet" data-batch="base">
+        <header class="ui-head"><div class="ui-title-group"><span class="ui-code">TM-01</span><h3>機械進位滾輪計數器</h3></div><span class="ui-date">.tm-odometer</span></header>
+        <div class="mod-body">
+          <p class="mod-desc">每個位數各自擁有獨立 0–9 垂直字輪與上下滾筒曲率陰影，數值變動時僅有實際改變的位數平滑滾動。</p>
           <div class="stage">
             <div class="tm-odometer" id="demo-odo" data-tm-odometer data-tm-value="04,825"></div>
             <span class="status-note">kWh · 主配電累計</span>
           </div>
         </div>
-        <footer class="ui-foot">
-          <span>data-tm-odometer</span>
-          <div class="ui-actions">
-            <button type="button" class="ui-btn-ghost" id="odo-step">+17 進位</button>
-            <button type="button" class="ui-btn-primary" id="odo-random">隨機跳轉讀值</button>
-          </div>
-        </footer>
+        <footer class="ui-foot"><span>data-tm-odometer</span><div class="ui-actions"><button type="button" class="ui-btn-ghost" id="odo-step">+17 進位</button><button type="button" class="ui-btn-primary" id="odo-random">隨機跳轉讀值</button></div></footer>
       </section>
 
-      <!-- 2. 3D Mechanical Split-Flap -->
-      <section class="module ui-sheet">
-        <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-02</span><h3>雙葉機械翻頁字牌</h3></div>
-          <span class="ui-date">.tm-splitflap</span>
-        </header>
+      <section class="module ui-sheet" data-batch="base">
+        <header class="ui-head"><div class="ui-title-group"><span class="ui-code">TM-02</span><h3>雙葉機械翻頁字牌</h3></div><span class="ui-date">.tm-splitflap</span></header>
         <div class="mod-body">
-          <p class="mod-desc">模擬車站與航班時刻牌的獨立字元葉片：字元切換時依序經過多張中繼字片並帶水平中縫轉軸陰影，適合狀態碼、棟別與排程節點。</p>
-          <div class="stage">
-            <div class="tm-splitflap" id="demo-flap" data-tm-splitflap data-tm-length="7" data-tm-value="K8-PASS"></div>
-          </div>
+          <p class="mod-desc">模擬車站與航班時刻牌的獨立字元葉片，切換時經中繼字片做 3D 水平中縫翻轉。</p>
+          <div class="stage"><div class="tm-splitflap" id="demo-flap" data-tm-splitflap data-tm-length="7" data-tm-value="K8-PASS"></div></div>
         </div>
-        <footer class="ui-foot">
-          <span>data-tm-splitflap</span>
-          <div class="ui-actions">
-            <button type="button" class="ui-btn-ghost" data-flap="2F-HOLD">2F-HOLD</button>
-            <button type="button" class="ui-btn-ghost" data-flap="B1-TEST">B1-TEST</button>
-            <button type="button" class="ui-btn-primary" data-flap="K8-DONE">K8-DONE</button>
-          </div>
-        </footer>
+        <footer class="ui-foot"><span>data-tm-splitflap</span><div class="ui-actions"><button type="button" class="ui-btn-ghost" data-flap="2F-HOLD">2F-HOLD</button><button type="button" class="ui-btn-ghost" data-flap="B1-TEST">B1-TEST</button><button type="button" class="ui-btn-primary" data-flap="K8-DONE">K8-DONE</button></div></footer>
       </section>
 
-      <!-- 3. Spring-Damped Analog Needle & Vernier Gauge -->
-      <section class="module ui-sheet">
-        <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-03</span><h3>物理彈簧阻尼指針與游標錶</h3></div>
-          <span class="ui-date">.tm-gauge</span>
-        </header>
+      <section class="module ui-sheet" data-batch="base">
+        <header class="ui-head"><div class="ui-title-group"><span class="ui-code">TM-03</span><h3>物理彈簧阻尼指針與游標錶</h3></div><span class="ui-date">.tm-gauge</span></header>
         <div class="mod-body">
-          <p class="mod-desc">內建二階虎克定律彈簧解算器（保留中途打斷時的慣性速度，不重頭死板重播），同步驅動扇形指針與毫米游標卡爪。</p>
+          <p class="mod-desc">內建二階虎克定律彈簧引擎（保留中途打斷慣性速度），同步驅動扇形指針與毫米游標卡爪。</p>
           <div class="tm-gauge" id="demo-gauge" data-tm-gauge data-tm-min="0" data-tm-max="100" data-tm-value="64" data-tm-unit="%">
             <div class="tm-gauge-dial-row">
               <div class="tm-gauge-dial">
                 <svg viewBox="0 0 96 56" aria-hidden="true">
                   <path class="tm-gauge-arc-bg" d="M 10 48 A 38 38 0 0 1 86 48" />
                   <path class="tm-gauge-ticks" d="M 48 6 V 12 M 19 20 L 23 24 M 77 20 L 73 24" />
-                  <g class="tm-gauge-needle">
-                    <line x1="48" y1="48" x2="48" y2="13" />
-                    <circle cx="48" cy="48" r="4" />
-                  </g>
+                  <g class="tm-gauge-needle"><line x1="48" y1="48" x2="48" y2="13" /><circle cx="48" cy="48" r="4" /></g>
                 </svg>
               </div>
               <div class="tm-gauge-readout">
-                <span class="tm-gauge-label">冰水主機負載率（可連續快速連點測試中途打斷慣性）</span>
+                <span class="tm-gauge-label">冰水主機負載率（可連點測試中途打斷）</span>
                 <span class="tm-gauge-value">64.0%</span>
               </div>
             </div>
             <div class="tm-vernier-rail"><span class="tm-vernier-cursor"></span></div>
           </div>
         </div>
-        <footer class="ui-foot">
-          <span>Hooke's Law Spring</span>
-          <div class="ui-actions">
-            <button type="button" class="ui-btn-ghost" data-gauge="22">低載 22%</button>
-            <button type="button" class="ui-btn-ghost" data-gauge="68">額定 68%</button>
-            <button type="button" class="ui-btn-primary" data-gauge="94">尖峰 94%</button>
-          </div>
-        </footer>
+        <footer class="ui-foot"><span>Hooke's Law Spring</span><div class="ui-actions"><button type="button" class="ui-btn-ghost" data-gauge="22">低載 22%</button><button type="button" class="ui-btn-ghost" data-gauge="68">額定 68%</button><button type="button" class="ui-btn-primary" data-gauge="94">尖峰 94%</button></div></footer>
       </section>
 
-      <!-- 4. Multi-Position Detent Switch (Clip-Path Overlay) -->
-      <section class="module ui-sheet">
-        <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-04</span><h3>多段卡位撥桿（無閃爍雙層裁切）</h3></div>
-          <span class="ui-date">.tm-detent</span>
-        </header>
+      <section class="module ui-sheet" data-batch="base">
+        <header class="ui-head"><div class="ui-title-group"><span class="ui-code">TM-04</span><h3>多段卡位撥桿（無閃爍雙層裁切）</h3></div><span class="ui-date">.tm-detent</span></header>
         <div class="mod-body">
-          <p class="mod-desc">採用雙層重疊＋clip-path: inset() 裁切滑移技術，讓滑塊跨越文字邊界時文字與底色同步精準反白，零顏色過渡混濁感，支援鍵盤左右方向鍵。</p>
+          <p class="mod-desc">雙層重疊＋clip-path: inset() 裁切滑移，滑塊跨越文字邊界時底色與反白字同步精準切換。</p>
           <div class="stage">
             <div class="tm-detent" id="demo-detent" data-tm-detent data-tm-index="1" aria-label="運轉模式切換">
               <button type="button" class="tm-detent-btn" data-value="OFF">停機 OFF</button>
@@ -215,56 +296,34 @@
             <span class="status-note" id="detent-out">目前檔位：AUTO</span>
           </div>
         </div>
-        <footer class="ui-foot">
-          <span>role="radiogroup" + Arrow Keys</span>
-          <span class="status-note">點擊或按 ← → 切換檔位</span>
-        </footer>
+        <footer class="ui-foot"><span>role="radiogroup"</span><span class="status-note">點擊或按 ← → 切換</span></footer>
       </section>
 
-      <!-- 5. Scrubbable Vernier Numeric Input -->
-      <section class="module ui-sheet">
-        <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-05</span><h3>游標拖曳微調數值器</h3></div>
-          <span class="ui-date">.tm-scrubber</span>
-        </header>
+      <section class="module ui-sheet" data-batch="base">
+        <header class="ui-head"><div class="ui-title-group"><span class="ui-code">TM-05</span><h3>游標拖曳微調數值器</h3></div><span class="ui-date">.tm-scrubber</span></header>
         <div class="mod-body">
-          <p class="mod-desc">按住左右拖曳即可如轉動精密儀器刻度環般連續調值（採用 setPointerCapture，滑鼠移出框外亦不斷線）；按住 Shift 拖曳自動切換為 1/4 微調倍率。</p>
+          <p class="mod-desc">按住左右拖曳即可如轉動精密刻度環般連續調值（Shift 精密微調倍率）。</p>
           <div class="tm-scrubber" data-tm-scrubber data-tm-min="10" data-tm-max="120" data-tm-step="0.5" data-tm-value="42.5" data-tm-unit=" Pa" aria-label="潔淨室正壓設定">
             <div class="tm-scrubber-top">
-              <span class="tm-scrubber-label">潔淨室目標壓差（左右拖曳尺規 · Shift 精密微調）</span>
+              <span class="tm-scrubber-label">潔淨室目標壓差（按住左右拖曳尺規）</span>
               <span class="tm-scrubber-val">42.5 Pa</span>
             </div>
-            <div class="tm-scrubber-ruler">
-              <div class="tm-scrubber-tape"></div>
-              <div class="tm-scrubber-center-tick"></div>
-            </div>
+            <div class="tm-scrubber-ruler"><div class="tm-scrubber-tape"></div><div class="tm-scrubber-center-tick"></div></div>
           </div>
         </div>
-        <footer class="ui-foot">
-          <span>Pointer Capture + Shift Fine-Tune</span>
-          <span class="status-note">亦支援鍵盤方向鍵微調</span>
-        </footer>
+        <footer class="ui-foot"><span>Pointer Capture</span><span class="status-note">亦支援鍵盤方向鍵</span></footer>
       </section>
 
-      <!-- 6. Hold-to-Confirm Safety Actuator -->
-      <section class="module ui-sheet">
-        <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-06</span><h3>防誤觸長按充能簽認鍵</h3></div>
-          <span class="ui-date">.tm-hold-guard</span>
-        </header>
+      <section class="module ui-sheet" data-batch="base">
+        <header class="ui-head"><div class="ui-title-group"><span class="ui-code">TM-06</span><h3>防誤觸長按充能簽認鍵</h3></div><span class="ui-date">.tm-hold-guard</span></header>
         <div class="mod-body">
-          <p class="mod-desc">取代煩人的二次確認彈窗（Confirm Modal）：對高風險操作要求按住 0.95 秒，以線性 clip-path 推進簽認進度，中途鬆手以 180ms 俐落彈回。</p>
+          <p class="mod-desc">取代干擾視線的二次確認彈窗：按住 0.95 秒線性充能簽認，中途鬆手即安全彈回。</p>
           <div class="stage">
-            <button type="button" class="tm-hold-guard" id="demo-hold" data-tm-hold data-tm-hold-ms="950" data-tm-label="按住 1 秒放行送電" data-tm-confirmed-label="已放行送電 (點擊重置)">
-              按住 1 秒放行送電
-            </button>
+            <button type="button" class="tm-hold-guard" id="demo-hold" data-tm-hold data-tm-hold-ms="950" data-tm-label="按住 1 秒放行送電" data-tm-confirmed-label="已放行送電 (點擊重置)">按住 1 秒放行送電</button>
             <span class="status-note" id="hold-status">狀態：安全鎖定中</span>
           </div>
         </div>
-        <footer class="ui-foot">
-          <span>Hold-to-Confirm (Space / Pointer)</span>
-          <span class="status-note">中途放開即安全取消</span>
-        </footer>
+        <footer class="ui-foot"><span>Hold-to-Confirm</span><span class="status-note">中途放開即取消</span></footer>
       </section>
     </div>
   </main>
@@ -277,11 +336,39 @@
       document.body.setAttribute("data-ui-style", e.target.value);
     });
 
+    const filterBtns = Array.from(document.querySelectorAll("[data-batch-filter]"));
+    const modules = Array.from(document.querySelectorAll(".module[data-batch]"));
+    for (const btn of filterBtns) {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.batchFilter;
+        filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        modules.forEach((m) => { m.hidden = mode !== "all" && m.dataset.batch !== mode; });
+      });
+    }
+
+    document.querySelector("#tg-reset").addEventListener("click", () => {
+      document.querySelector("#demo-tg")._tmToggleGuard.reset();
+    });
+
+    const sampleNotices = [
+      "[14:35] K8-3F 冰水支管試壓 12kg/cm² 達標",
+      "[14:38] 主變壓器 #1 繞組溫度 48°C 正常",
+      "[14:42] 採購單 PO-2048 複核簽認已送出",
+      "[14:45] 空壓機 #3 濾芯壓損提醒待排檢"
+    ];
+    let noticeIdx = 0;
+    document.querySelector("#toast-push").addEventListener("click", () => {
+      document.querySelector("#demo-toasts")._tmToastStack.push(sampleNotices[noticeIdx % sampleNotices.length]);
+      noticeIdx += 1;
+    });
+
+    document.querySelector("#demo-punch").addEventListener("tm:punch", (e) => {
+      document.querySelector("#punch-count").textContent = "完成 " + e.detail.done + " / " + e.detail.total + " 項";
+    });
+
     let odoNum = 4825;
     const odoEl = document.querySelector("#demo-odo");
-    function fmtOdo(n) {
-      return String(n).padStart(5, "0").replace(/(\d{2})(\d{3})/, "$1,$2");
-    }
+    const fmtOdo = (n) => String(n).padStart(5, "0").replace(/(\d{2})(\d{3})/, "$1,$2");
     document.querySelector("#odo-step").addEventListener("click", () => {
       odoNum = (odoNum + 17) % 100000;
       odoEl._tmOdometer.set(fmtOdo(odoNum));
@@ -292,28 +379,19 @@
     });
 
     const flapEl = document.querySelector("#demo-flap");
-    for (const btn of document.querySelectorAll("[data-flap]")) {
-      btn.addEventListener("click", () => flapEl._tmSplitFlap.set(btn.dataset.flap));
-    }
+    document.querySelectorAll("[data-flap]").forEach((b) => b.addEventListener("click", () => flapEl._tmSplitFlap.set(b.dataset.flap)));
 
     const gaugeEl = document.querySelector("#demo-gauge");
-    for (const btn of document.querySelectorAll("[data-gauge]")) {
-      btn.addEventListener("click", () => gaugeEl._tmGauge.set(Number(btn.dataset.gauge)));
-    }
+    document.querySelectorAll("[data-gauge]").forEach((b) => b.addEventListener("click", () => gaugeEl._tmGauge.set(Number(b.dataset.gauge))));
 
-    const detentOut = document.querySelector("#detent-out");
     document.querySelector("#demo-detent").addEventListener("tm:change", (e) => {
-      detentOut.textContent = "目前檔位：" + e.detail.value;
+      document.querySelector("#detent-out").textContent = "目前檔位：" + e.detail.value;
     });
 
     const holdStatus = document.querySelector("#hold-status");
     const holdEl = document.querySelector("#demo-hold");
-    holdEl.addEventListener("tm:confirm", () => {
-      holdStatus.textContent = "狀態：主迴路已簽認送電";
-    });
-    holdEl.addEventListener("tm:reset", () => {
-      holdStatus.textContent = "狀態：安全鎖定中";
-    });
+    holdEl.addEventListener("tm:confirm", () => { holdStatus.textContent = "狀態：主迴路已簽認送電"; });
+    holdEl.addEventListener("tm:reset", () => { holdStatus.textContent = "狀態：安全鎖定中"; });
   </script>
 </body>
 </html>

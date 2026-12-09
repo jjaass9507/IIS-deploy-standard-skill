@@ -81,7 +81,7 @@ description: 設計、重構與稽核非 AI Slop、具實體工藝質感與物�
 - **Tufte 資訊紀律與例外回報（Quiet Normal / Loud Exception）**：正常項目保持安靜低調；只有落後、維護、異常或超標才以「文字＋色彩＋機構指示燈」高亮。統計指標優先用內凹讀數窗或單行帳本，不塞無脈絡的 4 格巨型 KPI 卡。
 - **單一工藝系統貫穿全站**：主頁、子頁、彈窗、表格、選人元件與稽核紀錄皆吃同一組 `--ui-*` tokens 與機構互動語法，禁止混入第二套視覺語言。
 - **原創業務圖示**：需要圖示時查[圖示索引](references/icon-library.md)（30 枚 5 類業務 SVG＋16 枚 Platform Hub 四層徽章）。
-- **實體機構微互動素材庫**：需要進位滾輪數字、雙葉機械翻頁字牌、物理彈簧阻尼指針錶、無閃爍多段卡位撥桿、游標拖曳微調數值器或防誤觸長按簽認鍵時，查[實體微互動索引](references/tactile-motion.md)並參考[微互動預覽](assets/motion-gallery.html)，直接引入零依賴的 [tactile-motion.css](assets/motion/tactile-motion.css) 與 [tactile-motion.js](assets/motion/tactile-motion.js)。
+- **實體機構微互動素材庫（12 款零件＋造新元件公式）**：需要進位滾輪數字、雙葉機械翻頁字牌、彈簧阻尼指針錶、無閃爍多段撥桿、游標拖曳數值器、長按充能簽認鍵、兩段式掀蓋撥桿、12 檔棘輪旋鈕、雙推桿區間滑軌、活頁檔案抽屜、堆疊告警紙條或機械打孔檢核清單時，查[實體微互動索引與造新元件公式](references/tactile-motion.md)並參考[微互動預覽](assets/motion-gallery.html)，直接引入零依賴的 [tactile-motion.css](assets/motion/tactile-motion.css) 與 [tactile-motion.js](assets/motion/tactile-motion.js)；遇新場景則複用 `TactileMotion.createSpring` 與 3 層合成公式組裝。
 - **非管理員零管理雜訊**：一般使用者畫面上完全隱藏管理按鈕、設定入口與編輯操作，不留灰化殘影。
 
 ---

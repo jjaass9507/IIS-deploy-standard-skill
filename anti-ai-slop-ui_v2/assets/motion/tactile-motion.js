@@ -1,17 +1,26 @@
 /**
- * Tactile Motion Asset Library (tactile-motion.js)
- * Zero-dependency vanilla JS controllers for physical & mechanical UI widgets.
+ * Tactile Motion Asset Library (tactile-motion.js) — 12 Physical UI Mechanisms
+ * Zero-dependency vanilla JS controllers + reusable Hooke's-law spring engine.
  *
  * Works in plain HTML/Flask/FastAPI templates or React/Vue wrappers:
  *   TactileMotion.init(document);
  *
- * Widgets initialized via data-tm-* attributes:
- *   - [data-tm-odometer]   : Per-digit mechanical carry-drum counter
- *   - [data-tm-splitflap]  : 3D mechanical split-flap character cells
- *   - [data-tm-gauge]      : Hooke's-law spring-damped dial needle & vernier cursor
- *   - [data-tm-detent]     : Multi-position detent switch with clip-path overlay
- *   - [data-tm-scrubber]   : Pointer-captured vernier ruler numeric scrubber
- *   - [data-tm-hold]       : Hold-to-confirm guarded safety actuator
+ * Widgets (TM-01 ~ TM-12):
+ *   - [data-tm-odometer]      : TM-01 Per-digit mechanical carry-drum counter
+ *   - [data-tm-splitflap]     : TM-02 3D mechanical split-flap character cells
+ *   - [data-tm-gauge]         : TM-03 Spring-damped analog needle & vernier gauge
+ *   - [data-tm-detent]        : TM-04 Multi-position detent switch (clip-path overlay)
+ *   - [data-tm-scrubber]      : TM-05 Pointer-captured vernier ruler numeric scrubber
+ *   - [data-tm-hold]          : TM-06 Hold-to-confirm guarded safety actuator
+ *   - [data-tm-toggle-guard]  : TM-07 Two-stage flip-cover guarded toggle switch
+ *   - [data-tm-knob]          : TM-08 12-detent rotary precision encoder knob
+ *   - [data-tm-fader]         : TM-09 Dual-thumb mixing console range fader
+ *   - [data-tm-drawer-stack]  : TM-10 Mechanical index-file accordion drawer
+ *   - [data-tm-toast-stack]   : TM-11 Stacked thermal-slip notifications
+ *   - [data-tm-punch-list]    : TM-12 Mechanical hole-punch inspection checklist
+ *
+ * Reusable Engine Primitives (for synthesizing new custom physical widgets):
+ *   - TactileMotion.createSpring({ initial, stiffness, damping, onUpdate })
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
@@ -31,7 +40,69 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Mechanical Carry-Drum Odometer
+     Reusable Core Primitive: Velocity-Preserving Hooke's Law Spring Engine
+     ------------------------------------------------------------------------ */
+  function createSpring(opts) {
+    const stiffness = Number((opts && opts.stiffness) || 170);
+    const damping = Number((opts && opts.damping) || 19);
+    const precision = Number((opts && opts.precision) || 0.04);
+    const onUpdate = (opts && opts.onUpdate) || function () {};
+
+    let current = Number((opts && opts.initial) || 0);
+    let target = current;
+    let velocity = 0;
+    let rafId = null;
+    let lastTs = 0;
+
+    function step(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.032, (ts - lastTs) / 1000);
+      lastTs = ts;
+      const force = -stiffness * (current - target) - damping * velocity;
+      velocity += force * dt;
+      current += velocity * dt;
+      onUpdate(current);
+
+      if (Math.abs(target - current) > precision || Math.abs(velocity) > precision * 2) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        current = target;
+        velocity = 0;
+        onUpdate(current);
+        rafId = null;
+        lastTs = 0;
+      }
+    }
+
+    return {
+      set(nextTarget) {
+        target = Number(nextTarget);
+        if (prefersReducedMotion()) {
+          current = target;
+          velocity = 0;
+          onUpdate(current);
+          return;
+        }
+        if (!rafId) {
+          lastTs = 0;
+          rafId = requestAnimationFrame(step);
+        }
+      },
+      jump(val) {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+        current = target = Number(val);
+        velocity = 0;
+        onUpdate(current);
+      },
+      get() {
+        return current;
+      },
+    };
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-01: Mechanical Carry-Drum Odometer
      ------------------------------------------------------------------------ */
   function createOdometer(el) {
     function render(valueStr) {
@@ -39,10 +110,9 @@
       const existing = Array.from(el.children);
       const sameShape =
         existing.length === chars.length &&
-        chars.every((ch, idx) => {
-          const isDigit = /\d/.test(ch);
-          return existing[idx].classList.contains(isDigit ? "tm-odo-col" : "tm-odo-sep");
-        });
+        chars.every((ch, idx) =>
+          existing[idx].classList.contains(/\d/.test(ch) ? "tm-odo-col" : "tm-odo-sep")
+        );
 
       if (!sameShape) {
         el.textContent = "";
@@ -72,9 +142,8 @@
       Array.from(el.children).forEach((node, idx) => {
         const ch = chars[idx];
         if (/\d/.test(ch)) {
-          const ribbon = node.querySelector(".tm-odo-ribbon");
-          const digit = Number(ch);
-          ribbon.style.transform = "translateY(-" + digit * 10 + "%)";
+          node.querySelector(".tm-odo-ribbon").style.transform =
+            "translateY(-" + Number(ch) * 10 + "%)";
         } else {
           node.textContent = ch;
         }
@@ -89,12 +158,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. 3D Mechanical Split-Flap Display
+     TM-02: 3D Mechanical Split-Flap Display
      ------------------------------------------------------------------------ */
   const FLAP_ALPHABET = " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-./:%";
 
   function createSplitFlap(el) {
-    const length = Number(el.dataset.tmLength || (el.dataset.tmValue || el.textContent.trim()).length || 6);
+    const length = Number(
+      el.dataset.tmLength || (el.dataset.tmValue || el.textContent.trim()).length || 6
+    );
     el.textContent = "";
     const cells = [];
 
@@ -142,8 +213,7 @@
               item.timer = null;
             } else {
               const cur = FLAP_ALPHABET.indexOf(item.ch.textContent);
-              const next = FLAP_ALPHABET[(cur + 3 + idx) % FLAP_ALPHABET.length];
-              item.ch.textContent = next;
+              item.ch.textContent = FLAP_ALPHABET[(cur + 3 + idx) % FLAP_ALPHABET.length];
               item.cell.classList.remove("is-flipping");
             }
           }, 55);
@@ -159,85 +229,47 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Velocity-Preserving Spring-Damped Analog Needle & Vernier Gauge
+     TM-03: Spring-Damped Analog Needle & Vernier Gauge
      ------------------------------------------------------------------------ */
   function createGauge(el) {
     const min = Number(el.dataset.tmMin || 0);
     const max = Number(el.dataset.tmMax || 100);
     const unit = el.dataset.tmUnit || "%";
-    const stiffness = Number(el.dataset.tmStiffness || 170);
-    const damping = Number(el.dataset.tmDamping || 19);
-
     const needle = el.querySelector(".tm-gauge-needle");
     const cursor = el.querySelector(".tm-vernier-cursor");
     const rail = el.querySelector(".tm-vernier-rail");
     const valNode = el.querySelector(".tm-gauge-value");
 
-    let current = Number(el.dataset.tmValue || 65);
-    let target = current;
-    let velocity = 0;
-    let rafId = null;
-    let lastTs = 0;
-
     function applyVisual(val) {
       const clamped = Math.max(min, Math.min(max, val));
       const ratio = (clamped - min) / (max - min || 1);
-      const deg = -75 + ratio * 150;
-      if (needle) {
-        needle.style.transform = "rotate(" + deg.toFixed(2) + "deg)";
-      }
+      if (needle) needle.style.transform = "rotate(" + (-75 + ratio * 150).toFixed(2) + "deg)";
       if (cursor && rail) {
-        const railWidth = rail.clientWidth || 200;
-        cursor.style.transform = "translateX(" + (ratio * railWidth).toFixed(1) + "px)";
+        cursor.style.transform = "translateX(" + (ratio * (rail.clientWidth || 200)).toFixed(1) + "px)";
       }
-      if (valNode) {
-        valNode.textContent = clamped.toFixed(1) + unit;
-      }
+      if (valNode) valNode.textContent = clamped.toFixed(1) + unit;
     }
 
-    function step(ts) {
-      if (!lastTs) lastTs = ts;
-      const dt = Math.min(0.032, (ts - lastTs) / 1000);
-      lastTs = ts;
+    const spring = createSpring({
+      initial: Number(el.dataset.tmValue || 65),
+      stiffness: Number(el.dataset.tmStiffness || 170),
+      damping: Number(el.dataset.tmDamping || 19),
+      onUpdate: applyVisual,
+    });
+    applyVisual(spring.get());
 
-      const force = -stiffness * (current - target) - damping * velocity;
-      velocity += force * dt;
-      current += velocity * dt;
-      applyVisual(current);
-
-      if (Math.abs(target - current) > 0.04 || Math.abs(velocity) > 0.08) {
-        rafId = requestAnimationFrame(step);
-      } else {
-        current = target;
-        velocity = 0;
-        applyVisual(current);
-        rafId = null;
-        lastTs = 0;
-      }
-    }
-
-    function setTarget(nextVal) {
-      target = Math.max(min, Math.min(max, Number(nextVal)));
-      el.dataset.tmValue = String(target);
-      if (prefersReducedMotion()) {
-        current = target;
-        velocity = 0;
-        applyVisual(current);
-        return;
-      }
-      if (!rafId) {
-        lastTs = 0;
-        rafId = requestAnimationFrame(step);
-      }
-    }
-
-    applyVisual(current);
-    el._tmGauge = { set: setTarget };
+    el._tmGauge = {
+      set(nextVal) {
+        const clamped = Math.max(min, Math.min(max, Number(nextVal)));
+        el.dataset.tmValue = String(clamped);
+        spring.set(clamped);
+      },
+    };
     return el._tmGauge;
   }
 
   /* ------------------------------------------------------------------------
-     4. Multi-Position Detent Selector with Clip-Path Overlay
+     TM-04: Multi-Position Detent Selector with Clip-Path Overlay
      ------------------------------------------------------------------------ */
   function createDetent(el) {
     const buttons = Array.from(el.querySelectorAll(".tm-detent-btn"));
@@ -302,7 +334,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Scrubbable Vernier Ruler Numeric Input (Pointer Capture + Friction)
+     TM-05: Scrubbable Vernier Ruler Numeric Input
      ------------------------------------------------------------------------ */
   function createScrubber(el) {
     const min = Number(el.dataset.tmMin || 0);
@@ -310,7 +342,6 @@
     const stepSize = Number(el.dataset.tmStep || 0.5);
     const unit = el.dataset.tmUnit || " Pa";
     const decimals = (String(stepSize).split(".")[1] || "").length;
-
     const valNode = el.querySelector(".tm-scrubber-val");
     const tape = el.querySelector(".tm-scrubber-tape");
 
@@ -318,7 +349,6 @@
     let activePointer = null;
     let startX = 0;
     let startVal = value;
-    let tapeOffset = 0;
 
     el.tabIndex = 0;
     el.setAttribute("role", "slider");
@@ -326,17 +356,12 @@
     el.setAttribute("aria-valuemax", String(max));
 
     function update(next, deltaPx) {
-      /* Boundary damping friction rather than hard jarring stop */
-      let clamped = next;
-      if (next > max) clamped = max;
-      if (next < min) clamped = min;
-      const snapped = Math.round(clamped / stepSize) * stepSize;
-      value = Number(snapped.toFixed(decimals));
-
+      const clamped = Math.max(min, Math.min(max, next));
+      value = Number((Math.round(clamped / stepSize) * stepSize).toFixed(decimals));
       if (valNode) valNode.textContent = value.toFixed(decimals) + unit;
       if (tape) {
-        tapeOffset = ((deltaPx || (value - min) * 4) % 30);
-        tape.style.transform = "translateX(" + (-tapeOffset).toFixed(1) + "px)";
+        const offset = ((deltaPx !== undefined ? deltaPx : (value - min) * 4) % 30);
+        tape.style.transform = "translateX(" + (-offset).toFixed(1) + "px)";
       }
       el.dataset.tmValue = String(value);
       el.setAttribute("aria-valuenow", String(value));
@@ -344,7 +369,7 @@
     }
 
     el.addEventListener("pointerdown", (e) => {
-      if (activePointer !== null) return; /* Multi-touch protection */
+      if (activePointer !== null) return;
       activePointer = e.pointerId;
       startX = e.clientX;
       startVal = value;
@@ -355,16 +380,14 @@
     el.addEventListener("pointermove", (e) => {
       if (e.pointerId !== activePointer) return;
       const dx = e.clientX - startX;
-      const sensitivity = e.shiftKey ? 0.08 : 0.32;
-      update(startVal + dx * sensitivity * stepSize, dx * 0.65);
+      update(startVal + dx * (e.shiftKey ? 0.08 : 0.32) * stepSize, dx * 0.65);
     });
 
-    function release(e) {
+    const release = (e) => {
       if (e.pointerId !== activePointer) return;
       activePointer = null;
       el.classList.remove("is-scrubbing");
-    }
-
+    };
     el.addEventListener("pointerup", release);
     el.addEventListener("pointercancel", release);
 
@@ -385,7 +408,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Hold-to-Confirm Guarded Safety Actuator (clip-path sweep)
+     TM-06: Hold-to-Confirm Guarded Safety Actuator
      ------------------------------------------------------------------------ */
   function createHoldGuard(el) {
     const holdMs = Number(el.dataset.tmHoldMs || 950);
@@ -404,17 +427,14 @@
     fill.setAttribute("aria-hidden", "true");
     fill.textContent = defaultLabel;
 
-    el.appendChild(baseText);
-    el.appendChild(fill);
-
+    el.append(baseText, fill);
     let timer = null;
     let confirmed = false;
 
     function reset() {
       confirmed = false;
       el.classList.remove("is-confirmed", "is-holding");
-      baseText.textContent = defaultLabel;
-      fill.textContent = defaultLabel;
+      baseText.textContent = fill.textContent = defaultLabel;
     }
 
     function startHold(e) {
@@ -431,8 +451,7 @@
         confirmed = true;
         el.classList.remove("is-holding");
         el.classList.add("is-confirmed");
-        baseText.textContent = confirmLabel;
-        fill.textContent = confirmLabel;
+        baseText.textContent = fill.textContent = confirmLabel;
         el.dispatchEvent(new CustomEvent("tm:confirm", { bubbles: true }));
       }, prefersReducedMotion() ? 180 : holdMs);
     }
@@ -456,6 +475,308 @@
     return el._tmHoldGuard;
   }
 
+  /* ------------------------------------------------------------------------
+     TM-07: Two-Stage Flip-Cover Guarded Toggle Switch
+     ------------------------------------------------------------------------ */
+  function createToggleGuard(el) {
+    const cover = el.querySelector(".tm-tg-cover");
+    const bat = el.querySelector(".tm-tg-bat");
+    const stateText = el.querySelector(".tm-tg-state-text");
+    let isOpen = false;
+    let isArmed = false;
+
+    function sync() {
+      el.classList.toggle("is-open", isOpen);
+      el.classList.toggle("is-armed", isArmed);
+      if (bat) bat.setAttribute("aria-pressed", String(isArmed));
+      if (cover) cover.setAttribute("aria-expanded", String(isOpen));
+      if (stateText) {
+        stateText.textContent = !isOpen ? "SAFE · 護蓋鎖定" : isArmed ? "ARMED · 已切至 ON" : "READY · 撥桿待命";
+      }
+      el.dispatchEvent(
+        new CustomEvent("tm:toggle-guard", { bubbles: true, detail: { open: isOpen, armed: isArmed } })
+      );
+    }
+
+    if (cover) {
+      cover.addEventListener("click", () => {
+        isOpen = true;
+        sync();
+      });
+    }
+    if (bat) {
+      bat.addEventListener("click", () => {
+        if (!isOpen) {
+          isOpen = true;
+        } else if (!isArmed) {
+          isArmed = true;
+        } else {
+          isArmed = false;
+          isOpen = false;
+        }
+        sync();
+      });
+    }
+
+    sync();
+    el._tmToggleGuard = {
+      reset() {
+        isOpen = false;
+        isArmed = false;
+        sync();
+      },
+    };
+    return el._tmToggleGuard;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-08: 12-Detent Rotary Precision Encoder Knob
+     ------------------------------------------------------------------------ */
+  function createKnob(el) {
+    const min = Number(el.dataset.tmMin || 0);
+    const max = Number(el.dataset.tmMax || 120);
+    const steps = Number(el.dataset.tmSteps || 12);
+    const unit = el.dataset.tmUnit || " Hz";
+    const cap = el.querySelector(".tm-knob-cap");
+    const arc = el.querySelector(".tm-knob-arc");
+    const valNode = el.querySelector(".tm-knob-val");
+    const arcLen = 148;
+
+    let stepIdx = Math.round(((Number(el.dataset.tmValue || 60) - min) / (max - min || 1)) * steps);
+    let activePointer = null;
+    let startY = 0;
+    let startStep = stepIdx;
+
+    el.tabIndex = 0;
+    el.setAttribute("role", "slider");
+    el.setAttribute("aria-valuemin", String(min));
+    el.setAttribute("aria-valuemax", String(max));
+
+    function render(nextStep) {
+      stepIdx = Math.max(0, Math.min(steps, Math.round(nextStep)));
+      const ratio = stepIdx / steps;
+      const value = min + ratio * (max - min);
+      const deg = -135 + ratio * 270;
+      if (cap) cap.style.transform = "rotate(" + deg.toFixed(1) + "deg)";
+      if (arc) {
+        arc.style.strokeDasharray = String(arcLen);
+        arc.style.strokeDashoffset = (arcLen * (1 - ratio)).toFixed(1);
+      }
+      if (valNode) valNode.textContent = Math.round(value) + unit;
+      el.dataset.tmValue = String(Math.round(value));
+      el.setAttribute("aria-valuenow", String(Math.round(value)));
+      el.dispatchEvent(new CustomEvent("tm:knob", { bubbles: true, detail: { value: Math.round(value), step: stepIdx } }));
+    }
+
+    el.addEventListener("pointerdown", (e) => {
+      if (activePointer !== null) return;
+      activePointer = e.pointerId;
+      startY = e.clientY;
+      startStep = stepIdx;
+      el.classList.add("is-turning");
+      if (el.setPointerCapture) el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== activePointer) return;
+      const dy = startY - e.clientY;
+      render(startStep + dy / 14);
+    });
+    const endTurn = (e) => {
+      if (e.pointerId !== activePointer) return;
+      activePointer = null;
+      el.classList.remove("is-turning");
+    };
+    el.addEventListener("pointerup", endTurn);
+    el.addEventListener("pointercancel", endTurn);
+    el.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      render(stepIdx + (e.deltaY < 0 ? 1 : -1));
+    }, { passive: false });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp" || e.key === "ArrowRight") {
+        e.preventDefault();
+        render(stepIdx + 1);
+      } else if (e.key === "ArrowDown" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        render(stepIdx - 1);
+      }
+    });
+
+    render(stepIdx);
+    el._tmKnob = { setStep: render };
+    return el._tmKnob;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-09: Dual-Thumb Mixing Console Range Fader
+     ------------------------------------------------------------------------ */
+  function createFader(el) {
+    const min = Number(el.dataset.tmMin || 0);
+    const max = Number(el.dataset.tmMax || 100);
+    const unit = el.dataset.tmUnit || "°C";
+    const groove = el.querySelector(".tm-fader-groove");
+    const band = el.querySelector(".tm-fader-band");
+    const loThumb = el.querySelector('[data-thumb="lo"]');
+    const hiThumb = el.querySelector('[data-thumb="hi"]');
+    const readout = el.querySelector(".tm-fader-readout");
+
+    let lo = Number(el.dataset.tmLo || 20);
+    let hi = Number(el.dataset.tmHi || 72);
+    let grabbing = null;
+
+    function sync() {
+      const loPct = ((lo - min) / (max - min)) * 100;
+      const hiPct = ((hi - min) / (max - min)) * 100;
+      if (loThumb) {
+        loThumb.style.left = loPct.toFixed(1) + "%";
+        loThumb.setAttribute("aria-valuenow", String(Math.round(lo)));
+      }
+      if (hiThumb) {
+        hiThumb.style.left = hiPct.toFixed(1) + "%";
+        hiThumb.setAttribute("aria-valuenow", String(Math.round(hi)));
+      }
+      if (band) {
+        band.style.left = loPct.toFixed(1) + "%";
+        band.style.width = Math.max(0, hiPct - loPct).toFixed(1) + "%";
+      }
+      if (readout) readout.textContent = Math.round(lo) + unit + " – " + Math.round(hi) + unit;
+      el.dispatchEvent(new CustomEvent("tm:fader", { bubbles: true, detail: { lo: Math.round(lo), hi: Math.round(hi) } }));
+    }
+
+    function bindThumb(thumb, which) {
+      if (!thumb) return;
+      thumb.setAttribute("role", "slider");
+      thumb.setAttribute("aria-valuemin", String(min));
+      thumb.setAttribute("aria-valuemax", String(max));
+
+      thumb.addEventListener("pointerdown", (e) => {
+        grabbing = { which, id: e.pointerId, thumb };
+        thumb.classList.add("is-grabbed");
+        if (thumb.setPointerCapture) thumb.setPointerCapture(e.pointerId);
+      });
+      thumb.addEventListener("pointermove", (e) => {
+        if (!grabbing || grabbing.id !== e.pointerId || !groove) return;
+        const rect = groove.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / (rect.width || 1)));
+        const val = min + ratio * (max - min);
+        if (which === "lo") lo = Math.min(val, hi - 5);
+        else hi = Math.max(val, lo + 5);
+        sync();
+      });
+      const done = (e) => {
+        if (!grabbing || grabbing.id !== e.pointerId) return;
+        thumb.classList.remove("is-grabbed");
+        grabbing = null;
+      };
+      thumb.addEventListener("pointerup", done);
+      thumb.addEventListener("pointercancel", done);
+      thumb.addEventListener("keydown", (e) => {
+        const delta = e.key === "ArrowRight" || e.key === "ArrowUp" ? 2 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -2 : 0;
+        if (!delta) return;
+        e.preventDefault();
+        if (which === "lo") lo = Math.max(min, Math.min(hi - 5, lo + delta));
+        else hi = Math.min(max, Math.max(lo + 5, hi + delta));
+        sync();
+      });
+    }
+
+    bindThumb(loThumb, "lo");
+    bindThumb(hiThumb, "hi");
+    sync();
+    el._tmFader = {
+      set(nextLo, nextHi) {
+        lo = Math.max(min, Math.min(max - 5, Number(nextLo)));
+        hi = Math.min(max, Math.max(lo + 5, Number(nextHi)));
+        sync();
+      },
+    };
+    return el._tmFader;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-10: Mechanical Index-File Accordion Drawer
+     ------------------------------------------------------------------------ */
+  function createDrawerStack(el) {
+    const items = Array.from(el.querySelectorAll(".tm-drawer-item"));
+    items.forEach((item) => {
+      const btn = item.querySelector(".tm-drawer-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        const willOpen = !item.classList.contains("is-open");
+        items.forEach((other) => {
+          other.classList.remove("is-open");
+          const ob = other.querySelector(".tm-drawer-trigger");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (willOpen) {
+          item.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-11: Stacked Thermal-Slip Toast Tray
+     ------------------------------------------------------------------------ */
+  function createToastStack(el) {
+    function reindex() {
+      const slips = Array.from(el.querySelectorAll(".tm-toast-slip"));
+      slips.forEach((slip, idx) => {
+        slip.dataset.depth = String(Math.min(idx, 2));
+        slip.hidden = idx > 2;
+      });
+    }
+
+    function push(message) {
+      const slip = document.createElement("div");
+      slip.className = "tm-toast-slip";
+      const text = document.createElement("span");
+      text.textContent = message;
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "tm-toast-close";
+      close.textContent = "收起";
+      close.addEventListener("click", () => {
+        slip.remove();
+        reindex();
+      });
+      slip.append(text, close);
+      el.prepend(slip);
+      reindex();
+    }
+
+    el.addEventListener("click", (e) => {
+      if (e.target.classList.contains("tm-toast-close")) return;
+      el.classList.toggle("is-fanned");
+    });
+
+    reindex();
+    el._tmToastStack = { push, toggleFan: () => el.classList.toggle("is-fanned") };
+    return el._tmToastStack;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-12: Mechanical Hole-Punch Inspection Checklist
+     ------------------------------------------------------------------------ */
+  function createPunchList(el) {
+    const rows = Array.from(el.querySelectorAll(".tm-punch-row"));
+    function emit() {
+      const done = rows.filter((r) => r.getAttribute("aria-checked") === "true").length;
+      el.dispatchEvent(new CustomEvent("tm:punch", { bubbles: true, detail: { done, total: rows.length } }));
+    }
+    rows.forEach((row) => {
+      row.setAttribute("role", "checkbox");
+      if (!row.hasAttribute("aria-checked")) row.setAttribute("aria-checked", "false");
+      row.addEventListener("click", () => {
+        const next = row.getAttribute("aria-checked") !== "true";
+        row.setAttribute("aria-checked", String(next));
+        emit();
+      });
+    });
+    emit();
+  }
+
   function init(root) {
     const scope = root || document;
     scope.querySelectorAll("[data-tm-odometer]").forEach(createOdometer);
@@ -464,15 +785,28 @@
     scope.querySelectorAll("[data-tm-detent]").forEach(createDetent);
     scope.querySelectorAll("[data-tm-scrubber]").forEach(createScrubber);
     scope.querySelectorAll("[data-tm-hold]").forEach(createHoldGuard);
+    scope.querySelectorAll("[data-tm-toggle-guard]").forEach(createToggleGuard);
+    scope.querySelectorAll("[data-tm-knob]").forEach(createKnob);
+    scope.querySelectorAll("[data-tm-fader]").forEach(createFader);
+    scope.querySelectorAll("[data-tm-drawer-stack]").forEach(createDrawerStack);
+    scope.querySelectorAll("[data-tm-toast-stack]").forEach(createToastStack);
+    scope.querySelectorAll("[data-tm-punch-list]").forEach(createPunchList);
   }
 
   return {
     init,
+    createSpring,
     createOdometer,
     createSplitFlap,
     createGauge,
     createDetent,
     createScrubber,
     createHoldGuard,
+    createToggleGuard,
+    createKnob,
+    createFader,
+    createDrawerStack,
+    createToastStack,
+    createPunchList,
   };
 });

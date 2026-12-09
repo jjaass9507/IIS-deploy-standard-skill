@@ -148,14 +148,26 @@ class TestBundledAssets(unittest.TestCase):
         motion_js = (ASSETS / "motion/tactile-motion.js").read_text(encoding="utf-8")
         gallery = (ASSETS / "motion-gallery.html").read_text(encoding="utf-8")
         guide = (SKILL_DIR / "references/tactile-motion.md").read_text(encoding="utf-8")
-        for cls in (".tm-odometer", ".tm-splitflap", ".tm-gauge", ".tm-detent", ".tm-scrubber", ".tm-hold-guard"):
+        classes = (
+            ".tm-odometer", ".tm-splitflap", ".tm-gauge", ".tm-detent",
+            ".tm-scrubber", ".tm-hold-guard", ".tm-toggle-guard", ".tm-knob",
+            ".tm-fader", ".tm-drawer-stack", ".tm-toast-stack", ".tm-punch-list",
+        )
+        attrs = (
+            "data-tm-odometer", "data-tm-splitflap", "data-tm-gauge", "data-tm-detent",
+            "data-tm-scrubber", "data-tm-hold", "data-tm-toggle-guard", "data-tm-knob",
+            "data-tm-fader", "data-tm-drawer-stack", "data-tm-toast-stack", "data-tm-punch-list",
+        )
+        for cls in classes:
             with self.subTest(widget=cls):
                 self.assertIn(cls, motion_css)
                 self.assertIn(cls.lstrip("."), gallery)
                 self.assertIn(cls, guide)
-        for attr in ("data-tm-odometer", "data-tm-splitflap", "data-tm-gauge", "data-tm-detent", "data-tm-scrubber", "data-tm-hold"):
+        for attr in attrs:
             self.assertIn(attr, motion_js)
             self.assertIn(attr, gallery)
+        self.assertIn("createSpring", motion_js)
+        self.assertIn("createSpring", guide)
         self.assertIn("prefers-reduced-motion", motion_css)
         self.assertIn("prefers-reduced-motion", motion_js)
 
