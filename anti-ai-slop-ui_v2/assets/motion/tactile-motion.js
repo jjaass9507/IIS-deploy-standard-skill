@@ -1,11 +1,11 @@
 /**
- * Tactile Motion Asset Library (tactile-motion.js) — 36 Physical UI Mechanisms
+ * Tactile Motion Asset Library (tactile-motion.js) — 48 Physical & Craft UI Mechanisms
  * Zero-dependency vanilla JS controllers + reusable Hooke's-law spring engine.
  *
  * Works in plain HTML/Flask/FastAPI templates or React/Vue wrappers:
  *   TactileMotion.init(document);
  *
- * Widgets (TM-01 ~ TM-36, organized across 6 functional domains x 6):
+ * Widgets (TM-01 ~ TM-48, organized across 8 functional domains x 6):
  *   - [data-tm-odometer]      : TM-01 Per-digit mechanical carry-drum counter
  *   - [data-tm-splitflap]     : TM-02 3D mechanical split-flap character cells
  *   - [data-tm-gauge]         : TM-03 Spring-damped analog needle & vernier gauge
@@ -42,6 +42,18 @@
  *   - [data-tm-file-drop]     : TM-34 Physical paper-feed slot file dropzone
  *   - [data-tm-progress-strip]: TM-35 10-cell segmented batch progress strip
  *   - [data-tm-tag-rack]      : TM-36 Slotted nameplate filter chip rack
+ *   - [data-tm-dock]          : TM-37 Distance-magnified fisheye tool dock
+ *   - [data-tm-magnetic]      : TM-38 Spring-damped pointer-attracted magnetic actuator
+ *   - [data-tm-morph-bar]     : TM-39 Dynamic expanding status island bar
+ *   - [data-tm-reorder-list]  : TM-40 FLIP-animated reorderable priority queue
+ *   - [data-tm-tilt-plate]    : TM-41 3D metallic specular tilt nameplate card
+ *   - [data-tm-radial-dial]   : TM-42 Polar-coordinate radial pie quick-action menu
+ *   - [data-tm-scramble]      : TM-43 Teleprinter monospace decode text scramble
+ *   - [data-tm-icon-morph]    : TM-44 Dual-state SVG line-morph action button
+ *   - [data-tm-scroll-fade]   : TM-45 Smart edge-mask horizontal scroll strip
+ *   - [data-tm-sort-table]    : TM-46 FLIP-animated sortable data ledger table
+ *   - [data-tm-gantt-scrub]   : TM-47 Draggable & edge-resizable interactive schedule bar
+ *   - [data-tm-tree-view]     : TM-48 Guided-line collapsible equipment hierarchy tree
  *
  * Reusable Engine Primitives (for synthesizing new custom physical widgets):
  *   - TactileMotion.createSpring({ initial, stiffness, damping, onUpdate })
@@ -1742,6 +1754,365 @@
     return el._tmTagRack;
   }
 
+  /* ------------------------------------------------------------------------
+     TM-37: Distance-Magnified Fisheye Tool Dock
+     ------------------------------------------------------------------------ */
+  function createDock(el) {
+    const items = Array.from(el.querySelectorAll(".tm-dock-item"));
+    const radius = 110;
+
+    function reset() {
+      items.forEach((btn) => { btn.style.transform = "scale(1) translateY(0px)"; });
+    }
+
+    el.addEventListener("pointermove", (e) => {
+      if (prefersReducedMotion()) return;
+      items.forEach((btn) => {
+        const r = btn.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const dist = Math.abs(e.clientX - cx);
+        const factor = Math.max(0, 1 - dist / radius);
+        const scale = 1 + 0.36 * Math.cos(((1 - factor) * Math.PI) / 2);
+        const lift = -7 * factor;
+        btn.style.transform = "scale(" + scale.toFixed(3) + ") translateY(" + lift.toFixed(1) + "px)";
+      });
+    });
+    el.addEventListener("pointerleave", reset);
+
+    items.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        items.forEach((b) => b.removeAttribute("aria-current"));
+        btn.setAttribute("aria-current", "true");
+        el.dispatchEvent(new CustomEvent("tm:dock", { bubbles: true, detail: { tool: btn.dataset.tool || btn.textContent.trim() } }));
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-38: Spring-Damped Pointer-Attracted Magnetic Actuator
+     ------------------------------------------------------------------------ */
+  function createMagnetic(el) {
+    const maxPull = Number(el.dataset.tmPull || 9);
+    let curX = 0;
+    let curY = 0;
+    const sx = createSpring({ initial: 0, stiffness: 210, damping: 18, precision: 0.05, onUpdate: (v) => { curX = v; paint(); } });
+    const sy = createSpring({ initial: 0, stiffness: 210, damping: 18, precision: 0.05, onUpdate: (v) => { curY = v; paint(); } });
+
+    function paint() {
+      el.style.transform = "translate3d(" + curX.toFixed(2) + "px, " + curY.toFixed(2) + "px, 0)";
+    }
+
+    el.addEventListener("pointermove", (e) => {
+      if (prefersReducedMotion()) return;
+      const r = el.getBoundingClientRect();
+      const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2 || 1)) * maxPull;
+      const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2 || 1)) * maxPull;
+      sx.set(dx);
+      sy.set(dy);
+    });
+    el.addEventListener("pointerleave", () => { sx.set(0); sy.set(0); });
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-39: Dynamic Expanding Status Island
+     ------------------------------------------------------------------------ */
+  function createMorphBar(el) {
+    const head = el.querySelector(".tm-morph-head");
+    function setExpanded(next) {
+      el.classList.toggle("is-expanded", Boolean(next));
+      if (head) head.setAttribute("aria-expanded", String(Boolean(next)));
+      el.dispatchEvent(new CustomEvent("tm:morph", { bubbles: true, detail: { expanded: Boolean(next) } }));
+    }
+    if (head) {
+      head.addEventListener("click", () => setExpanded(!el.classList.contains("is-expanded")));
+    }
+    el._tmMorphBar = { toggle: () => setExpanded(!el.classList.contains("is-expanded")), setExpanded };
+    return el._tmMorphBar;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-40: FLIP-Animated Reorderable Priority Queue
+     ------------------------------------------------------------------------ */
+  function flipChildren(container, mutateFn) {
+    const kids = Array.from(container.children);
+    const first = new Map(kids.map((node) => [node, node.getBoundingClientRect().top]));
+    mutateFn();
+    if (prefersReducedMotion()) return;
+    Array.from(container.children).forEach((node) => {
+      const prevTop = first.get(node);
+      if (prevTop === undefined) return;
+      const dy = prevTop - node.getBoundingClientRect().top;
+      if (Math.abs(dy) < 0.5) return;
+      node.style.transition = "none";
+      node.style.transform = "translateY(" + dy.toFixed(1) + "px)";
+      requestAnimationFrame(() => {
+        node.style.transition = "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)";
+        node.style.transform = "translateY(0px)";
+      });
+    });
+  }
+
+  function createReorderList(el) {
+    function syncRanks() {
+      Array.from(el.querySelectorAll(".tm-reorder-row")).forEach((row, idx) => {
+        const rank = row.querySelector(".tm-reorder-rank");
+        if (rank) rank.textContent = String(idx + 1);
+      });
+    }
+
+    el.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tm-reorder-move");
+      if (!btn) return;
+      const row = btn.closest(".tm-reorder-row");
+      const dir = Number(btn.dataset.dir || 0);
+      if (!row || !dir) return;
+      const sibling = dir < 0 ? row.previousElementSibling : row.nextElementSibling;
+      if (!sibling) return;
+      flipChildren(el, () => {
+        if (dir < 0) el.insertBefore(row, sibling);
+        else el.insertBefore(sibling, row);
+      });
+      syncRanks();
+      const order = Array.from(el.querySelectorAll(".tm-reorder-row")).map((r) => r.dataset.id || r.textContent.trim());
+      el.dispatchEvent(new CustomEvent("tm:reorder", { bubbles: true, detail: { order } }));
+    });
+    syncRanks();
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-41: 3D Metallic Specular Tilt Nameplate
+     ------------------------------------------------------------------------ */
+  function createTiltPlate(el) {
+    const sheen = el.querySelector(".tm-tilt-sheen");
+    const maxDeg = Number(el.dataset.tmMaxDeg || 7);
+
+    el.addEventListener("pointermove", (e) => {
+      if (prefersReducedMotion()) return;
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / (r.width || 1) - 0.5;
+      const py = (e.clientY - r.top) / (r.height || 1) - 0.5;
+      el.classList.add("is-tilting");
+      el.style.transform =
+        "perspective(640px) rotateX(" + (-py * maxDeg * 2).toFixed(2) + "deg) rotateY(" + (px * maxDeg * 2).toFixed(2) + "deg)";
+      if (sheen) sheen.style.transform = "translate3d(" + (px * 45).toFixed(1) + "%, " + (py * 30).toFixed(1) + "%, 0)";
+    });
+
+    el.addEventListener("pointerleave", () => {
+      el.classList.remove("is-tilting");
+      el.style.transform = "perspective(640px) rotateX(0deg) rotateY(0deg)";
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-42: Polar-Coordinate Radial Pie Quick-Action Menu
+     ------------------------------------------------------------------------ */
+  function createRadialDial(el) {
+    const hub = el.querySelector(".tm-radial-hub");
+    const opts = Array.from(el.querySelectorAll(".tm-radial-opt"));
+    const radius = Number(el.dataset.tmRadius || 62);
+
+    opts.forEach((btn, idx) => {
+      const angle = (-90 + (idx * 360) / opts.length) * (Math.PI / 180);
+      btn.style.setProperty("--tm-rx", (Math.cos(angle) * radius).toFixed(1) + "px");
+      btn.style.setProperty("--tm-ry", (Math.sin(angle) * radius).toFixed(1) + "px");
+      btn.addEventListener("click", () => {
+        el.classList.remove("is-open");
+        if (hub) hub.setAttribute("aria-expanded", "false");
+        el.dispatchEvent(new CustomEvent("tm:radial", { bubbles: true, detail: { action: btn.dataset.action || btn.textContent.trim() } }));
+      });
+    });
+
+    if (hub) {
+      hub.setAttribute("aria-expanded", "false");
+      hub.addEventListener("click", () => {
+        const open = el.classList.toggle("is-open");
+        hub.setAttribute("aria-expanded", String(open));
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-43: Teleprinter Monospace Decode Text Scramble
+     ------------------------------------------------------------------------ */
+  const SCRAMBLE_GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-#/";
+
+  function createScramble(el) {
+    let rafTimer = null;
+    function setText(target) {
+      const finalStr = String(target);
+      if (prefersReducedMotion()) {
+        el.textContent = finalStr;
+        return;
+      }
+      if (rafTimer) clearInterval(rafTimer);
+      let frame = 0;
+      const totalFrames = Math.max(8, finalStr.length + 4);
+      rafTimer = setInterval(() => {
+        frame += 1;
+        const locked = Math.floor((frame / totalFrames) * finalStr.length);
+        let out = "";
+        for (let i = 0; i < finalStr.length; i += 1) {
+          if (i < locked || finalStr[i] === " ") out += finalStr[i];
+          else out += SCRAMBLE_GLYPHS[(i * 7 + frame * 3) % SCRAMBLE_GLYPHS.length];
+        }
+        el.textContent = out;
+        if (frame >= totalFrames) {
+          clearInterval(rafTimer);
+          rafTimer = null;
+          el.textContent = finalStr;
+        }
+      }, 28);
+    }
+    el._tmScramble = { set: setText };
+    return el._tmScramble;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-44: Dual-State SVG Line-Morph Action Button
+     ------------------------------------------------------------------------ */
+  function createIconMorph(el) {
+    const label = el.querySelector(".tm-morph-label");
+    const offLabel = el.dataset.tmOffLabel || "展開操作面板";
+    const onLabel = el.dataset.tmOnLabel || "收合操作面板";
+
+    function sync() {
+      const pressed = el.getAttribute("aria-pressed") === "true";
+      if (label) label.textContent = pressed ? onLabel : offLabel;
+    }
+
+    if (!el.hasAttribute("aria-pressed")) el.setAttribute("aria-pressed", "false");
+    el.addEventListener("click", () => {
+      el.setAttribute("aria-pressed", String(el.getAttribute("aria-pressed") !== "true"));
+      sync();
+      el.dispatchEvent(new CustomEvent("tm:icon-morph", { bubbles: true, detail: { active: el.getAttribute("aria-pressed") === "true" } }));
+    });
+    sync();
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-45: Smart Edge-Mask Horizontal Scroll Strip
+     ------------------------------------------------------------------------ */
+  function createScrollFade(el) {
+    const rail = el.querySelector(".tm-scroll-rail");
+    const prevBtn = el.querySelector('[data-scroll="-1"]');
+    const nextBtn = el.querySelector('[data-scroll="1"]');
+    if (!rail) return null;
+
+    function sync() {
+      const hasLeft = rail.scrollLeft > 4;
+      const hasRight = rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 4;
+      el.classList.toggle("has-left", hasLeft);
+      el.classList.toggle("has-right", hasRight);
+      if (prevBtn) prevBtn.disabled = !hasLeft;
+      if (nextBtn) nextBtn.disabled = !hasRight;
+    }
+
+    rail.addEventListener("scroll", sync, { passive: true });
+    if (prevBtn) prevBtn.addEventListener("click", () => rail.scrollBy({ left: -140, behavior: prefersReducedMotion() ? "auto" : "smooth" }));
+    if (nextBtn) nextBtn.addEventListener("click", () => rail.scrollBy({ left: 140, behavior: prefersReducedMotion() ? "auto" : "smooth" }));
+    sync();
+    setTimeout(sync, 60);
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-46: FLIP-Animated Sortable Data Ledger Table
+     ------------------------------------------------------------------------ */
+  function createSortTable(el) {
+    const tbody = el.querySelector("tbody");
+    const buttons = Array.from(el.querySelectorAll(".tm-sort-btn"));
+    if (!tbody) return null;
+
+    buttons.forEach((btn) => {
+      let asc = true;
+      btn.addEventListener("click", () => {
+        const colIdx = Number(btn.dataset.col || 0);
+        const numeric = btn.dataset.type === "num";
+        const rows = Array.from(tbody.querySelectorAll("tr"));
+        flipChildren(tbody, () => {
+          rows.sort((a, b) => {
+            const va = (a.children[colIdx] && a.children[colIdx].textContent.trim()) || "";
+            const vb = (b.children[colIdx] && b.children[colIdx].textContent.trim()) || "";
+            if (numeric) return (parseFloat(va) - parseFloat(vb)) * (asc ? 1 : -1);
+            return va.localeCompare(vb, "zh-Hant") * (asc ? 1 : -1);
+          });
+          rows.forEach((r) => tbody.appendChild(r));
+        });
+        asc = !asc;
+        btn.dataset.dir = asc ? "asc" : "desc";
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-47: Draggable & Edge-Resizable Schedule Bar
+     ------------------------------------------------------------------------ */
+  function createGanttScrub(el) {
+    const track = el.querySelector(".tm-gantt-track");
+    const bar = el.querySelector(".tm-gantt-bar");
+    const label = el.querySelector(".tm-gantt-bar-label");
+    const readout = el.querySelector(".tm-gantt-readout");
+    const totalDays = Number(el.dataset.tmDays || 10);
+    let start = Number(el.dataset.tmStart || 2);
+    let end = Number(el.dataset.tmEnd || 6);
+    let drag = null;
+
+    function sync() {
+      const leftPct = ((start - 1) / totalDays) * 100;
+      const widthPct = ((end - start + 1) / totalDays) * 100;
+      if (bar) {
+        bar.style.left = leftPct.toFixed(2) + "%";
+        bar.style.width = widthPct.toFixed(2) + "%";
+      }
+      const span = end - start + 1;
+      if (label) label.textContent = "D" + start + "–D" + end + " (" + span + "天)";
+      if (readout) readout.textContent = "第 " + start + " 天 ～ 第 " + end + " 天（共 " + span + " 天）";
+      el.dispatchEvent(new CustomEvent("tm:schedule", { bubbles: true, detail: { start, end, days: span } }));
+    }
+
+    if (bar && track) {
+      bar.addEventListener("pointerdown", (e) => {
+        const edge = e.target.dataset && e.target.dataset.edge;
+        drag = { mode: edge || "move", id: e.pointerId, x0: e.clientX, s0: start, e0: end };
+        if (bar.setPointerCapture) bar.setPointerCapture(e.pointerId);
+      });
+      bar.addEventListener("pointermove", (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dayPx = (track.clientWidth || 240) / totalDays;
+        const delta = Math.round((e.clientX - drag.x0) / dayPx);
+        if (drag.mode === "move") {
+          const span = drag.e0 - drag.s0;
+          const ns = Math.max(1, Math.min(totalDays - span, drag.s0 + delta));
+          start = ns;
+          end = ns + span;
+        } else if (drag.mode === "left") {
+          start = Math.max(1, Math.min(drag.e0, drag.s0 + delta));
+        } else if (drag.mode === "right") {
+          end = Math.min(totalDays, Math.max(drag.s0, drag.e0 + delta));
+        }
+        sync();
+      });
+      const finish = (e) => { if (drag && e.pointerId === drag.id) drag = null; };
+      bar.addEventListener("pointerup", finish);
+      bar.addEventListener("pointercancel", finish);
+    }
+    sync();
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-48: Guided-Line Collapsible Equipment Tree
+     ------------------------------------------------------------------------ */
+  function createTreeView(el) {
+    const nodes = Array.from(el.querySelectorAll(".tm-tree-node"));
+    nodes.forEach((node) => {
+      const btn = node.querySelector(":scope > .tm-tree-btn");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        const open = node.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", String(open));
+      });
+    });
+  }
+
   function init(root) {
     const scope = root || document;
     scope.querySelectorAll("[data-tm-odometer]").forEach(createOdometer);
@@ -1780,6 +2151,18 @@
     scope.querySelectorAll("[data-tm-file-drop]").forEach(createFileDrop);
     scope.querySelectorAll("[data-tm-progress-strip]").forEach(createProgressStrip);
     scope.querySelectorAll("[data-tm-tag-rack]").forEach(createTagRack);
+    scope.querySelectorAll("[data-tm-dock]").forEach(createDock);
+    scope.querySelectorAll("[data-tm-magnetic]").forEach(createMagnetic);
+    scope.querySelectorAll("[data-tm-morph-bar]").forEach(createMorphBar);
+    scope.querySelectorAll("[data-tm-reorder-list]").forEach(createReorderList);
+    scope.querySelectorAll("[data-tm-tilt-plate]").forEach(createTiltPlate);
+    scope.querySelectorAll("[data-tm-radial-dial]").forEach(createRadialDial);
+    scope.querySelectorAll("[data-tm-scramble]").forEach(createScramble);
+    scope.querySelectorAll("[data-tm-icon-morph]").forEach(createIconMorph);
+    scope.querySelectorAll("[data-tm-scroll-fade]").forEach(createScrollFade);
+    scope.querySelectorAll("[data-tm-sort-table]").forEach(createSortTable);
+    scope.querySelectorAll("[data-tm-gantt-scrub]").forEach(createGanttScrub);
+    scope.querySelectorAll("[data-tm-tree-view]").forEach(createTreeView);
   }
 
   return {
@@ -1821,5 +2204,17 @@
     createFileDrop,
     createProgressStrip,
     createTagRack,
+    createDock,
+    createMagnetic,
+    createMorphBar,
+    createReorderList,
+    createTiltPlate,
+    createRadialDial,
+    createScramble,
+    createIconMorph,
+    createScrollFade,
+    createSortTable,
+    createGanttScrub,
+    createTreeView,
   };
 });

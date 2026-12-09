@@ -1,6 +1,6 @@
 /*
- * Tactile Motion Asset Library (tactile-motion.css) — 36 Physical UI Mechanisms
- * Zero-dependency physical & mechanical micro-interaction components (6 categories x 6).
+ * Tactile Motion Asset Library (tactile-motion.css) — 48 Physical & Craft UI Mechanisms
+ * Zero-dependency physical & mechanical micro-interaction components (8 categories x 6).
  *
  * Telemetry & Readouts (6):
  *   TM-01 .tm-odometer       — Per-digit mechanical carry-drum rolling counter
@@ -49,6 +49,22 @@
  *   TM-24 .tm-liquid-bar     — Spring-damped graduated glass tank / quota column
  *   TM-35 .tm-progress-strip — 10-cell segmented batch progress strip
  *   TM-36 .tm-tag-rack       — Slotted nameplate filter chip rack with eject-all
+ *
+ * Spatial, Dock & Direct Manipulation (6):
+ *   TM-37 .tm-dock           — Distance-magnified fisheye tool dock with callout tags
+ *   TM-38 .tm-magnetic       — Spring-damped pointer-attracted magnetic actuator
+ *   TM-39 .tm-morph-bar      — Dynamic expanding status island bar
+ *   TM-40 .tm-reorder-list   — FLIP-animated direct-manipulation reorderable queue
+ *   TM-41 .tm-tilt-plate     — 3D metallic specular tilt nameplate card
+ *   TM-42 .tm-radial-dial    — Polar-coordinate radial pie quick-action menu
+ *
+ * Typography, Data & Timeline Craft (6):
+ *   TM-43 .tm-scramble       — Teleprinter monospace decode text scramble
+ *   TM-44 .tm-icon-morph     — Dual-state SVG line-morph action button
+ *   TM-45 .tm-scroll-fade    — Smart edge-mask horizontal scroll strip with jump keys
+ *   TM-46 .tm-sort-table     — FLIP-animated sortable data ledger table
+ *   TM-47 .tm-gantt-scrub    — Draggable & edge-resizable interactive schedule bar
+ *   TM-48 .tm-tree-view      — Guided-line collapsible equipment hierarchy tree
  *
  * Consumes --ui-* tokens from presets.css when present, with standalone fallbacks.
  * Strictly animates GPU-friendly transform, opacity, and clip-path, and honors
@@ -2240,6 +2256,583 @@
 }
 
 /* ==========================================================================
+   37. Distance-Magnified Fisheye Tool Dock (.tm-dock)
+   ========================================================================== */
+.tm-dock {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.48rem;
+  padding: 0.52rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--ui-surface, #ffffff);
+  border: 1.5px solid var(--ui-line-strong, #303942);
+  box-shadow: 0 3px 0 var(--ui-line, #9da8b3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.tm-dock-item {
+  appearance: none;
+  position: relative;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 5px;
+  border: 1.5px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  font: 800 0.72rem/1 var(--ui-mono, monospace);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transform-origin: bottom center;
+  transition: transform 120ms var(--tm-ease-out), border-color 140ms ease, background-color 140ms ease;
+  will-change: transform;
+}
+
+.tm-dock-item:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+.tm-dock-item[aria-current="true"] {
+  background: var(--ui-action, #134b70);
+  border-color: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+}
+
+.tm-dock-tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.16rem 0.42rem;
+  border-radius: 3px;
+  background: #161d22;
+  color: #f0f4f7;
+  font: 700 0.65rem/1.2 var(--ui-mono, monospace);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 130ms ease, transform 130ms var(--tm-ease-out);
+}
+
+.tm-dock-item:hover .tm-dock-tip,
+.tm-dock-item:focus-visible .tm-dock-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0px);
+}
+
+/* ==========================================================================
+   38. Spring-Damped Magnetic Actuator (.tm-magnetic)
+   ========================================================================== */
+.tm-magnetic {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.58rem 1.05rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #232b33);
+  background: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  font: 700 0.82rem/1.2 var(--ui-font, sans-serif);
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+  will-change: transform;
+}
+
+.tm-magnetic:focus-visible { outline: 2px solid var(--ui-ink, #181d23); outline-offset: 3px; }
+.tm-magnetic:active { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3); }
+
+/* ==========================================================================
+   39. Dynamic Expanding Status Island (.tm-morph-bar)
+   ========================================================================== */
+.tm-morph-bar {
+  display: grid;
+  width: 100%;
+  max-width: 24rem;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--ui-lcd-bg, #151c22);
+  color: var(--ui-lcd-ink, #e2f1e8);
+  border: 1.5px solid var(--ui-line-strong, #38434e);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+  transition: max-width 240ms var(--tm-ease-out);
+}
+
+.tm-morph-head {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.52rem 0.78rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 700 0.76rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+
+.tm-morph-head:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: -2px; }
+
+.tm-morph-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #20a862;
+  display: inline-block;
+  margin-right: 0.4rem;
+}
+
+.tm-morph-bar.is-expanded .tm-morph-dot { background: #e5a43a; }
+
+.tm-morph-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--tm-ease-out);
+}
+
+.tm-morph-bar.is-expanded .tm-morph-body { grid-template-rows: 1fr; }
+.tm-morph-inner { overflow: hidden; }
+.tm-morph-content {
+  padding: 0.5rem 0.78rem 0.68rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  font: 600 0.73rem/1.4 var(--ui-mono, monospace);
+  color: var(--ui-lcd-muted, #9fb4aa);
+}
+
+/* ==========================================================================
+   40. FLIP-Animated Reorderable Priority Queue (.tm-reorder-list)
+   ========================================================================== */
+.tm-reorder-list {
+  display: grid;
+  gap: 0.38rem;
+  width: 100%;
+}
+
+.tm-reorder-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 600 0.78rem/1.3 var(--ui-mono, monospace);
+  box-shadow: 0 2px 0 var(--ui-line, #b5c0ca);
+  will-change: transform;
+}
+
+.tm-reorder-grip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tm-reorder-rank {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 3px;
+  background: var(--ui-surface-subtle, #dde3e9);
+  border: 1px solid var(--ui-line, #9da8b3);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.tm-reorder-btns { display: inline-flex; gap: 0.25rem; }
+.tm-reorder-move {
+  appearance: none;
+  border: 1px solid var(--ui-line, #9da8b3);
+  border-radius: 3px;
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  padding: 0.18rem 0.42rem;
+  font: 700 0.7rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+.tm-reorder-move:active { transform: scale(0.92); }
+.tm-reorder-move:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 1px; }
+
+/* ==========================================================================
+   41. 3D Metallic Specular Tilt Nameplate (.tm-tilt-plate)
+   ========================================================================== */
+.tm-tilt-plate {
+  position: relative;
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--ui-radius-sm, 6px);
+  border: 1.5px solid var(--ui-line-strong, #2e3740);
+  background: linear-gradient(135deg, var(--ui-surface, #ffffff) 0%, var(--ui-surface-subtle, #dfe5eb) 100%);
+  color: var(--ui-ink, #181d23);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 200ms var(--tm-ease-out);
+  will-change: transform;
+}
+
+.tm-tilt-plate.is-tilting { transition-duration: 45ms; }
+
+.tm-tilt-sheen {
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.42) 50%, transparent 62%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+  will-change: transform, opacity;
+}
+
+.tm-tilt-plate.is-tilting .tm-tilt-sheen { opacity: 0.85; }
+
+.tm-tilt-meta {
+  position: relative;
+  display: grid;
+  gap: 0.28rem;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.76rem;
+}
+
+/* ==========================================================================
+   42. Polar-Coordinate Radial Pie Quick-Action Menu (.tm-radial-dial)
+   ========================================================================== */
+.tm-radial-dial {
+  position: relative;
+  width: 11.2rem;
+  height: 11.2rem;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.tm-radial-hub {
+  appearance: none;
+  position: relative;
+  z-index: 3;
+  width: 3.3rem;
+  height: 3.3rem;
+  border-radius: 50%;
+  border: 2px solid var(--ui-line-strong, #242c35);
+  background: var(--ui-action, #b83514);
+  color: var(--ui-action-ink, #ffffff);
+  font: 800 0.76rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 180ms var(--tm-ease-out);
+}
+
+.tm-radial-dial.is-open .tm-radial-hub { transform: rotate(45deg); }
+.tm-radial-hub:focus-visible { outline: 2px solid var(--ui-ink, #181d23); outline-offset: 2px; }
+
+.tm-radial-opt {
+  appearance: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.65rem;
+  height: 2.65rem;
+  margin: -1.325rem 0 0 -1.325rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--ui-line-strong, #303942);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.68rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0px, 0px) scale(0.5);
+  transition: transform 220ms var(--tm-ease-out), opacity 170ms ease, background-color 140ms ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+
+.tm-radial-dial.is-open .tm-radial-opt {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(var(--tm-rx, 0px), var(--tm-ry, 0px)) scale(1);
+}
+
+.tm-radial-opt:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+
+/* ==========================================================================
+   43. Teleprinter Monospace Text Scramble (.tm-scramble)
+   ========================================================================== */
+.tm-scramble {
+  display: inline-block;
+  padding: 0.42rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  border: 1px solid var(--ui-line, #52606d);
+  font: 700 0.92rem/1.2 var(--ui-mono, monospace);
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   44. Dual-State SVG Line-Morph Action Button (.tm-icon-morph)
+   ========================================================================== */
+.tm-icon-morph {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #303942);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.78rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ui-line, #9da8b3);
+  transition: transform 110ms var(--tm-ease-out), border-color 150ms ease;
+}
+
+.tm-icon-morph:active { transform: translateY(2px); }
+.tm-icon-morph:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+
+.tm-morph-svg { width: 1.15rem; height: 1.15rem; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.tm-morph-svg line { transform-box: fill-box; transform-origin: center; transition: transform 200ms var(--tm-ease-out), opacity 160ms ease; }
+.tm-icon-morph[aria-pressed="true"] .tm-m-top { transform: translateY(5px) rotate(45deg); }
+.tm-icon-morph[aria-pressed="true"] .tm-m-mid { opacity: 0; transform: scaleX(0.2); }
+.tm-icon-morph[aria-pressed="true"] .tm-m-bot { transform: translateY(-5px) rotate(-45deg); }
+
+/* ==========================================================================
+   45. Smart Edge-Mask Horizontal Scroll Strip (.tm-scroll-fade)
+   ========================================================================== */
+.tm-scroll-fade {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.tm-scroll-rail {
+  display: flex;
+  gap: 0.42rem;
+  overflow-x: auto;
+  padding: 0.35rem 0.2rem;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+.tm-scroll-rail::-webkit-scrollbar { display: none; }
+
+.tm-scroll-fade.has-right .tm-scroll-rail {
+  -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+}
+.tm-scroll-fade.has-left .tm-scroll-rail {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 16%);
+}
+.tm-scroll-fade.has-left.has-right .tm-scroll-rail {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+
+.tm-scroll-pill {
+  flex: 0 0 auto;
+  padding: 0.36rem 0.65rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.74rem/1.2 var(--ui-mono, monospace);
+  white-space: nowrap;
+}
+
+.tm-scroll-nav {
+  appearance: none;
+  width: 1.65rem;
+  height: 1.85rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  font: 800 0.75rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+.tm-scroll-nav:disabled { opacity: 0.35; cursor: default; }
+
+/* ==========================================================================
+   46. FLIP-Animated Sortable Data Ledger Table (.tm-sort-table)
+   ========================================================================== */
+.tm-sort-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.75rem;
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9da8b3);
+}
+
+.tm-sort-table th,
+.tm-sort-table td {
+  padding: 0.42rem 0.55rem;
+  border-bottom: 1px solid var(--ui-line, #cbd3db);
+  text-align: left;
+}
+
+.tm-sort-table th {
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-sort-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 800 0.73rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+  padding: 0;
+}
+
+.tm-sort-table tbody tr { will-change: transform; }
+
+/* ==========================================================================
+   47. Draggable & Edge-Resizable Schedule Bar (.tm-gantt-scrub)
+   ========================================================================== */
+.tm-gantt-scrub {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9da8b3);
+  user-select: none;
+  touch-action: none;
+}
+
+.tm-gantt-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.74rem;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-gantt-track {
+  position: relative;
+  height: 2.15rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line, #9da8b3);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(128, 128, 128, 0.22) calc(10% - 1px) 10%),
+    var(--ui-surface-subtle, #e9eef2);
+}
+
+.tm-gantt-bar {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 20%;
+  width: 40%;
+  border-radius: 3px;
+  background: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: grab;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.24);
+}
+
+.tm-gantt-bar:active { cursor: grabbing; }
+
+.tm-gantt-edge {
+  width: 10px;
+  height: 100%;
+  cursor: ew-resize;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.tm-gantt-bar-label {
+  font: 700 0.7rem/1 var(--ui-mono, monospace);
+  pointer-events: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   48. Guided-Line Collapsible Equipment Tree (.tm-tree-view)
+   ========================================================================== */
+.tm-tree-view {
+  display: grid;
+  gap: 0.22rem;
+  width: 100%;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.76rem;
+}
+
+.tm-tree-node { display: grid; }
+
+.tm-tree-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.34rem 0.5rem;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ui-ink, #181d23);
+  font: 700 0.76rem/1.3 var(--ui-mono, monospace);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tm-tree-btn:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: -1px; }
+
+.tm-tree-caret {
+  display: inline-block;
+  width: 0.75rem;
+  transition: transform 170ms var(--tm-ease-out);
+}
+
+.tm-tree-node.is-open > .tm-tree-btn .tm-tree-caret { transform: rotate(90deg); }
+
+.tm-tree-branch {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 210ms var(--tm-ease-out);
+}
+
+.tm-tree-node.is-open > .tm-tree-branch { grid-template-rows: 1fr; }
+.tm-tree-inner { overflow: hidden; }
+
+.tm-tree-children {
+  margin-left: 0.85rem;
+  padding-left: 0.75rem;
+  border-left: 1.5px solid var(--ui-line, #9da8b3);
+  display: grid;
+  gap: 0.18rem;
+  padding-top: 0.14rem;
+}
+
+.tm-tree-leaf {
+  position: relative;
+  padding: 0.24rem 0.42rem;
+  color: var(--ui-ink-secondary, #343e48);
+}
+
+.tm-tree-leaf::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 50%;
+  width: 0.55rem;
+  height: 1.5px;
+  background: var(--ui-line, #9da8b3);
+}
+
+/* ==========================================================================
    Accessibility & Device Capability Safeguards
    ========================================================================== */
 @media (hover: hover) and (pointer: fine) {
@@ -2256,6 +2849,8 @@
   .tm-pin-key:hover:not(:active) { border-color: var(--ui-action, #b83514); }
   .tm-tag-chip:hover:not([aria-pressed="true"]) { transform: translateY(-1px); box-shadow: 0 3px 0 var(--ui-line, #9da8b3); }
   .tm-crumb-btn:hover:not([aria-current="page"]) { transform: translateY(-1px); }
+  .tm-tree-btn:hover { background: var(--ui-surface-subtle, #e4e9ee); }
+  .tm-radial-opt:hover { background: var(--ui-action, #134b70); color: var(--ui-action-ink, #ffffff); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2298,7 +2893,17 @@
   .tm-file-drop,
   .tm-file-receipt,
   .tm-prog-cell,
-  .tm-tag-chip {
+  .tm-tag-chip,
+  .tm-dock-item,
+  .tm-dock-tip,
+  .tm-morph-body,
+  .tm-tilt-plate,
+  .tm-tilt-sheen,
+  .tm-radial-hub,
+  .tm-radial-opt,
+  .tm-morph-svg line,
+  .tm-tree-caret,
+  .tm-tree-branch {
     transition-duration: 0.01ms !important;
   }
 }
