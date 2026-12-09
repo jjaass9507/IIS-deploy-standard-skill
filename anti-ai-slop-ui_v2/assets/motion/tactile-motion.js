@@ -1,11 +1,11 @@
 /**
- * Tactile Motion Asset Library (tactile-motion.js) — 12 Physical UI Mechanisms
+ * Tactile Motion Asset Library (tactile-motion.js) — 24 Physical UI Mechanisms
  * Zero-dependency vanilla JS controllers + reusable Hooke's-law spring engine.
  *
  * Works in plain HTML/Flask/FastAPI templates or React/Vue wrappers:
  *   TactileMotion.init(document);
  *
- * Widgets (TM-01 ~ TM-12):
+ * Widgets (TM-01 ~ TM-24, organized across 6 functional domains):
  *   - [data-tm-odometer]      : TM-01 Per-digit mechanical carry-drum counter
  *   - [data-tm-splitflap]     : TM-02 3D mechanical split-flap character cells
  *   - [data-tm-gauge]         : TM-03 Spring-damped analog needle & vernier gauge
@@ -18,6 +18,18 @@
  *   - [data-tm-drawer-stack]  : TM-10 Mechanical index-file accordion drawer
  *   - [data-tm-toast-stack]   : TM-11 Stacked thermal-slip notifications
  *   - [data-tm-punch-list]    : TM-12 Mechanical hole-punch inspection checklist
+ *   - [data-tm-vu-bar]        : TM-13 12-segment LED VU meter with decaying peak-hold
+ *   - [data-tm-stamp]         : TM-14 Physical ink approval stamp press
+ *   - [data-tm-slide-lock]    : TM-15 Spring-return sliding bolt unlock track
+ *   - [data-tm-thumbwheel]    : TM-16 Knurled mechanical thumbwheel stepper
+ *   - [data-tm-rocker]        : TM-17 3D mechanical I/O rocker switch
+ *   - [data-tm-rail-stepper]  : TM-18 Spring-driven milestone rail stepper
+ *   - [data-tm-tab-bar]       : TM-19 GPU-composited sliding indicator tab bar
+ *   - [data-tm-curtain]       : TM-20 Zero-reflow before/after comparison curtain
+ *   - [data-tm-slide-panel]   : TM-21 Slide-out side inspector sheet
+ *   - [data-tm-flip-card]     : TM-22 3D equipment nameplate flip card
+ *   - [data-tm-copy-key]      : TM-23 Tactile keycap copy button with LED confirmation
+ *   - [data-tm-liquid-bar]    : TM-24 Spring-damped graduated glass tank column
  *
  * Reusable Engine Primitives (for synthesizing new custom physical widgets):
  *   - TactileMotion.createSpring({ initial, stiffness, damping, onUpdate })
@@ -777,6 +789,489 @@
     emit();
   }
 
+  /* ------------------------------------------------------------------------
+     TM-13: 12-Segment LED VU Meter with Decaying Peak-Hold
+     ------------------------------------------------------------------------ */
+  function createVuBar(el) {
+    const cellsHost = el.querySelector(".tm-vu-cells");
+    const valNode = el.querySelector(".tm-vu-val");
+    const peakNode = el.querySelector(".tm-vu-peak-label");
+    const unit = el.dataset.tmUnit || "%";
+    const segments = 12;
+    const cells = [];
+
+    if (cellsHost) {
+      cellsHost.textContent = "";
+      for (let i = 0; i < segments; i += 1) {
+        const cell = document.createElement("span");
+        cell.className = "tm-vu-cell";
+        cell.dataset.zone = i >= 10 ? "hot" : i >= 7 ? "warn" : "ok";
+        cellsHost.appendChild(cell);
+        cells.push(cell);
+      }
+    }
+
+    let peakIdx = -1;
+    let peakTimer = null;
+
+    function paint(level) {
+      const clamped = Math.max(0, Math.min(100, Number(level)));
+      const litCount = Math.round((clamped / 100) * segments);
+      if (litCount - 1 >= peakIdx) {
+        peakIdx = litCount - 1;
+        if (peakTimer) clearTimeout(peakTimer);
+        peakTimer = setTimeout(() => {
+          peakIdx = Math.max(litCount - 1, peakIdx - 1);
+          paintCells(litCount);
+        }, 1200);
+      }
+      paintCells(litCount);
+      if (valNode) valNode.textContent = clamped.toFixed(0) + unit;
+      if (peakNode) {
+        const peakPct = peakIdx >= 0 ? Math.round(((peakIdx + 1) / segments) * 100) : 0;
+        peakNode.textContent = "PEAK " + peakPct + unit;
+      }
+      el.dataset.tmValue = String(clamped);
+    }
+
+    function paintCells(litCount) {
+      cells.forEach((cell, idx) => {
+        cell.classList.toggle("is-lit", idx < litCount);
+        cell.classList.toggle("is-peak", idx === peakIdx && peakIdx >= litCount);
+      });
+    }
+
+    paint(Number(el.dataset.tmValue || 68));
+    el._tmVuBar = { set: paint };
+    return el._tmVuBar;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-14: Physical Ink Approval Stamp
+     ------------------------------------------------------------------------ */
+  function createStamp(el) {
+    const btn = el.querySelector(".tm-stamp-btn");
+    const mark = el.querySelector(".tm-stamp-mark");
+    const idleLabel = el.dataset.tmIdleLabel || "落印核准章";
+    const stampedLabel = el.dataset.tmStampedLabel || "撤銷重蓋";
+    let stamped = el.classList.contains("is-stamped");
+
+    function sync(withImpact) {
+      el.classList.toggle("is-stamped", stamped);
+      if (btn) {
+        btn.textContent = stamped ? stampedLabel : idleLabel;
+        btn.setAttribute("aria-pressed", String(stamped));
+      }
+      if (withImpact && stamped && !prefersReducedMotion()) {
+        el.classList.add("is-impact");
+        setTimeout(() => el.classList.remove("is-impact"), 130);
+      }
+      if (mark && stamped && el.dataset.tmStampText) {
+        mark.textContent = el.dataset.tmStampText;
+      }
+      el.dispatchEvent(new CustomEvent("tm:stamp", { bubbles: true, detail: { stamped } }));
+    }
+
+    if (btn) {
+      btn.addEventListener("click", () => {
+        stamped = !stamped;
+        sync(true);
+      });
+    }
+    sync(false);
+    el._tmStamp = {
+      set(next) {
+        stamped = Boolean(next);
+        sync(true);
+      },
+    };
+    return el._tmStamp;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-15: Spring-Return Sliding Bolt Unlock Track
+     ------------------------------------------------------------------------ */
+  function createSlideLock(el) {
+    const bolt = el.querySelector(".tm-slide-bolt");
+    const fill = el.querySelector(".tm-slide-fill");
+    const caption = el.querySelector(".tm-slide-caption");
+    const lockedText = el.dataset.tmLockedText || "向右拉動插銷執行發佈 →";
+    const unlockedText = el.dataset.tmUnlockedText || "已解鎖放行 (點擊重置)";
+
+    let unlocked = false;
+    let pointerId = null;
+    let startX = 0;
+    let startRatio = 0;
+
+    function maxTravel() {
+      const boltWidth = bolt ? bolt.offsetWidth : 50;
+      return Math.max(40, el.clientWidth - boltWidth - 6);
+    }
+
+    function applyRatio(r) {
+      const clamped = Math.max(0, Math.min(1, r));
+      if (bolt) bolt.style.transform = "translateX(" + (clamped * maxTravel()).toFixed(1) + "px)";
+      if (fill) fill.style.transform = "scaleX(" + clamped.toFixed(3) + ")";
+    }
+
+    const spring = createSpring({ initial: 0, stiffness: 220, damping: 22, precision: 0.005, onUpdate: applyRatio });
+
+    function setUnlocked(next) {
+      unlocked = Boolean(next);
+      el.classList.toggle("is-unlocked", unlocked);
+      if (caption) caption.textContent = unlocked ? unlockedText : lockedText;
+      if (bolt) bolt.textContent = unlocked ? "✓" : "→";
+      spring.set(unlocked ? 1 : 0);
+      el.dispatchEvent(new CustomEvent("tm:slide-lock", { bubbles: true, detail: { unlocked } }));
+    }
+
+    if (bolt) {
+      bolt.addEventListener("pointerdown", (e) => {
+        if (unlocked) {
+          setUnlocked(false);
+          return;
+        }
+        pointerId = e.pointerId;
+        startX = e.clientX;
+        startRatio = spring.get();
+        if (bolt.setPointerCapture) bolt.setPointerCapture(e.pointerId);
+      });
+      bolt.addEventListener("pointermove", (e) => {
+        if (e.pointerId !== pointerId) return;
+        const r = Math.max(0, Math.min(1, startRatio + (e.clientX - startX) / maxTravel()));
+        spring.jump(r);
+      });
+      const finish = (e) => {
+        if (e.pointerId !== pointerId) return;
+        pointerId = null;
+        if (spring.get() >= 0.86) setUnlocked(true);
+        else spring.set(0);
+      };
+      bolt.addEventListener("pointerup", finish);
+      bolt.addEventListener("pointercancel", finish);
+      bolt.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setUnlocked(!unlocked);
+        }
+      });
+    }
+
+    setUnlocked(false);
+    el._tmSlideLock = { reset: () => setUnlocked(false), unlock: () => setUnlocked(true) };
+    return el._tmSlideLock;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-16: Knurled Mechanical Thumbwheel Stepper
+     ------------------------------------------------------------------------ */
+  function createThumbwheel(el) {
+    const min = Number(el.dataset.tmMin || 0);
+    const max = Number(el.dataset.tmMax || 99);
+    const step = Number(el.dataset.tmStep || 1);
+    const numNode = el.querySelector(".tm-tw-num");
+    const decBtn = el.querySelector('[data-dir="-1"]');
+    const incBtn = el.querySelector('[data-dir="1"]');
+    let val = Number(el.dataset.tmValue || 12);
+
+    function apply(next, dir) {
+      const clamped = Math.max(min, Math.min(max, next));
+      if (clamped === val && dir) return;
+      val = clamped;
+      if (numNode) {
+        if (dir && !prefersReducedMotion()) {
+          numNode.classList.remove("is-up", "is-down");
+          numNode.classList.add(dir > 0 ? "is-up" : "is-down");
+          setTimeout(() => {
+            numNode.textContent = String(val);
+            numNode.classList.remove("is-up", "is-down");
+          }, 60);
+        } else {
+          numNode.textContent = String(val);
+        }
+      }
+      el.dataset.tmValue = String(val);
+      el.dispatchEvent(new CustomEvent("tm:thumbwheel", { bubbles: true, detail: { value: val } }));
+    }
+
+    if (decBtn) decBtn.addEventListener("click", () => apply(val - step, -1));
+    if (incBtn) incBtn.addEventListener("click", () => apply(val + step, 1));
+    el.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      apply(val + (e.deltaY < 0 ? step : -step), e.deltaY < 0 ? 1 : -1);
+    }, { passive: false });
+
+    apply(val, 0);
+    el._tmThumbwheel = { set: (v) => apply(Number(v), 0) };
+    return el._tmThumbwheel;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-17: 3D Mechanical I/O Rocker Switch
+     ------------------------------------------------------------------------ */
+  function createRocker(el) {
+    const btn = el.querySelector(".tm-rocker-btn");
+    const stateNode = el.querySelector(".tm-rocker-state");
+    const onText = el.dataset.tmOnText || "ON · 運轉中";
+    const offText = el.dataset.tmOffText || "OFF · 已待機";
+    let isOn = el.dataset.tmChecked === "true";
+
+    function sync() {
+      el.classList.toggle("is-on", isOn);
+      if (btn) btn.setAttribute("aria-checked", String(isOn));
+      if (stateNode) stateNode.textContent = isOn ? onText : offText;
+      el.dispatchEvent(new CustomEvent("tm:rocker", { bubbles: true, detail: { on: isOn } }));
+    }
+
+    if (btn) {
+      btn.setAttribute("role", "switch");
+      btn.addEventListener("click", () => {
+        isOn = !isOn;
+        sync();
+      });
+    }
+    sync();
+    el._tmRocker = { set: (next) => { isOn = Boolean(next); sync(); } };
+    return el._tmRocker;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-18: Spring-Driven Milestone Rail Stepper
+     ------------------------------------------------------------------------ */
+  function createRailStepper(el) {
+    const stops = Array.from(el.querySelectorAll(".tm-rail-stop"));
+    const track = el.querySelector(".tm-rail-track");
+    const fill = el.querySelector(".tm-rail-fill");
+    const carriage = el.querySelector(".tm-rail-carriage");
+    if (!stops.length) return null;
+
+    let currentIdx = Math.max(0, Math.min(stops.length - 1, Number(el.dataset.tmIndex || 0)));
+
+    function renderRatio(ratio) {
+      const clamped = Math.max(0, Math.min(1, ratio));
+      if (fill) fill.style.transform = "scaleX(" + clamped.toFixed(3) + ")";
+      if (carriage && track) {
+        carriage.style.transform = "translateX(" + (clamped * (track.clientWidth || 240)).toFixed(1) + "px)";
+      }
+    }
+
+    const spring = createSpring({
+      initial: stops.length > 1 ? currentIdx / (stops.length - 1) : 0,
+      stiffness: 190,
+      damping: 20,
+      precision: 0.004,
+      onUpdate: renderRatio,
+    });
+
+    function goTo(idx) {
+      currentIdx = Math.max(0, Math.min(stops.length - 1, idx));
+      stops.forEach((btn, i) => {
+        if (i === currentIdx) btn.setAttribute("aria-current", "step");
+        else btn.removeAttribute("aria-current");
+      });
+      spring.set(stops.length > 1 ? currentIdx / (stops.length - 1) : 0);
+      el.dataset.tmIndex = String(currentIdx);
+      el.dispatchEvent(
+        new CustomEvent("tm:step", { bubbles: true, detail: { index: currentIdx, label: stops[currentIdx].textContent } })
+      );
+    }
+
+    stops.forEach((btn, idx) => btn.addEventListener("click", () => goTo(idx)));
+    renderRatio(spring.get());
+    goTo(currentIdx);
+    el._tmRailStepper = { goTo, next: () => goTo((currentIdx + 1) % stops.length) };
+    return el._tmRailStepper;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-19: GPU-Composited Sliding Indicator Tab Bar
+     ------------------------------------------------------------------------ */
+  function createTabBar(el) {
+    const tabs = Array.from(el.querySelectorAll(".tm-tab-btn"));
+    const panels = Array.from(el.querySelectorAll(".tm-tab-panel"));
+    const indicator = el.querySelector(".tm-tab-indicator");
+    if (!tabs.length) return null;
+
+    function select(idx, moveFocus) {
+      const safe = Math.max(0, Math.min(tabs.length - 1, idx));
+      tabs.forEach((btn, i) => {
+        const active = i === safe;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(active));
+        btn.tabIndex = active ? 0 : -1;
+        if (active && moveFocus) btn.focus();
+      });
+      panels.forEach((panel, i) => { panel.hidden = i !== safe; });
+      if (indicator) {
+        const target = tabs[safe];
+        const x = target.offsetLeft;
+        const scale = (target.offsetWidth || 80) / 100;
+        indicator.style.transform = "translateX(" + x + "px) scaleX(" + scale.toFixed(3) + ")";
+      }
+      el.dataset.tmIndex = String(safe);
+    }
+
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener("click", () => select(idx, false));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); select((idx + 1) % tabs.length, true); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); select((idx - 1 + tabs.length) % tabs.length, true); }
+      });
+    });
+
+    select(Number(el.dataset.tmIndex || 0), false);
+    el._tmTabBar = { select };
+    return el._tmTabBar;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-20: Zero-Reflow Before/After Comparison Curtain
+     ------------------------------------------------------------------------ */
+  function createCurtain(el) {
+    const before = el.querySelector(".tm-curtain-before");
+    const divider = el.querySelector(".tm-curtain-divider");
+    const handle = el.querySelector(".tm-curtain-handle");
+    let pct = Number(el.dataset.tmSplit || 50);
+    let dragging = null;
+
+    function apply(nextPct) {
+      pct = Math.max(8, Math.min(92, nextPct));
+      if (before) before.style.clipPath = "inset(0 " + (100 - pct).toFixed(1) + "% 0 0)";
+      if (divider) divider.style.left = pct.toFixed(1) + "%";
+      if (handle) {
+        handle.style.left = pct.toFixed(1) + "%";
+        handle.setAttribute("aria-valuenow", String(Math.round(pct)));
+      }
+    }
+
+    function updateFromClientX(clientX) {
+      const rect = el.getBoundingClientRect();
+      const ratio = ((clientX - rect.left) / (rect.width || 1)) * 100;
+      apply(ratio);
+    }
+
+    el.addEventListener("pointerdown", (e) => {
+      dragging = e.pointerId;
+      if (el.setPointerCapture) el.setPointerCapture(e.pointerId);
+      updateFromClientX(e.clientX);
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== dragging) return;
+      updateFromClientX(e.clientX);
+    });
+    const end = (e) => { if (e.pointerId === dragging) dragging = null; };
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", end);
+
+    if (handle) {
+      handle.setAttribute("role", "slider");
+      handle.setAttribute("aria-valuemin", "8");
+      handle.setAttribute("aria-valuemax", "92");
+      handle.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); apply(pct - 5); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); apply(pct + 5); }
+      });
+    }
+
+    apply(pct);
+    el._tmCurtain = { set: apply };
+    return el._tmCurtain;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-21: Slide-Out Side Inspector Sheet
+     ------------------------------------------------------------------------ */
+  function createSlidePanel(el) {
+    const backdrop = el.querySelector(".tm-slide-backdrop");
+    const openBtns = el.querySelectorAll("[data-tm-panel-open]");
+    const closeBtns = el.querySelectorAll("[data-tm-panel-close]");
+
+    function setOpen(open) {
+      el.classList.toggle("is-open", Boolean(open));
+      el.dispatchEvent(new CustomEvent("tm:panel", { bubbles: true, detail: { open: Boolean(open) } }));
+    }
+
+    openBtns.forEach((b) => b.addEventListener("click", () => setOpen(true)));
+    closeBtns.forEach((b) => b.addEventListener("click", () => setOpen(false)));
+    if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+    el.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+
+    el._tmSlidePanel = { open: () => setOpen(true), close: () => setOpen(false), toggle: () => setOpen(!el.classList.contains("is-open")) };
+    return el._tmSlidePanel;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-22: 3D Equipment Nameplate Flip Card
+     ------------------------------------------------------------------------ */
+  function createFlipCard(el) {
+    const triggers = el.querySelectorAll("[data-tm-flip-trigger]");
+    function toggle() {
+      const flipped = el.classList.toggle("is-flipped");
+      el.dispatchEvent(new CustomEvent("tm:flip", { bubbles: true, detail: { flipped } }));
+    }
+    triggers.forEach((btn) => btn.addEventListener("click", toggle));
+    el._tmFlipCard = { toggle };
+    return el._tmFlipCard;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-23: Tactile Keycap Copy Button
+     ------------------------------------------------------------------------ */
+  function createCopyKey(el) {
+    const textNode = el.querySelector(".tm-copy-text");
+    const defaultLabel = (textNode && textNode.textContent) || el.textContent.trim();
+    const copyPayload = el.dataset.tmCopyText || defaultLabel;
+    let timer = null;
+
+    el.addEventListener("click", () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(copyPayload).catch(() => {});
+      }
+      el.classList.add("is-copied");
+      if (textNode) textNode.textContent = "✓ 已複製 " + copyPayload;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        el.classList.remove("is-copied");
+        if (textNode) textNode.textContent = defaultLabel;
+      }, 1500);
+      el.dispatchEvent(new CustomEvent("tm:copy", { bubbles: true, detail: { text: copyPayload } }));
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-24: Spring-Damped Graduated Glass Tank / Quota Column
+     ------------------------------------------------------------------------ */
+  function createLiquidBar(el) {
+    const fill = el.querySelector(".tm-liquid-fill");
+    const valNode = el.querySelector(".tm-liquid-val");
+    const warnAt = Number(el.dataset.tmWarn || 85);
+    const unit = el.dataset.tmUnit || "%";
+
+    function apply(pct) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      if (fill) fill.style.transform = "scaleY(" + (clamped / 100).toFixed(3) + ")";
+      if (valNode) valNode.textContent = clamped.toFixed(0) + unit;
+      el.classList.toggle("is-warn", clamped >= warnAt);
+    }
+
+    const spring = createSpring({
+      initial: Number(el.dataset.tmValue || 62),
+      stiffness: 145,
+      damping: 15,
+      onUpdate: apply,
+    });
+    apply(spring.get());
+
+    el._tmLiquidBar = {
+      set(next) {
+        const clamped = Math.max(0, Math.min(100, Number(next)));
+        el.dataset.tmValue = String(clamped);
+        spring.set(clamped);
+      },
+    };
+    return el._tmLiquidBar;
+  }
+
   function init(root) {
     const scope = root || document;
     scope.querySelectorAll("[data-tm-odometer]").forEach(createOdometer);
@@ -791,6 +1286,18 @@
     scope.querySelectorAll("[data-tm-drawer-stack]").forEach(createDrawerStack);
     scope.querySelectorAll("[data-tm-toast-stack]").forEach(createToastStack);
     scope.querySelectorAll("[data-tm-punch-list]").forEach(createPunchList);
+    scope.querySelectorAll("[data-tm-vu-bar]").forEach(createVuBar);
+    scope.querySelectorAll("[data-tm-stamp]").forEach(createStamp);
+    scope.querySelectorAll("[data-tm-slide-lock]").forEach(createSlideLock);
+    scope.querySelectorAll("[data-tm-thumbwheel]").forEach(createThumbwheel);
+    scope.querySelectorAll("[data-tm-rocker]").forEach(createRocker);
+    scope.querySelectorAll("[data-tm-rail-stepper]").forEach(createRailStepper);
+    scope.querySelectorAll("[data-tm-tab-bar]").forEach(createTabBar);
+    scope.querySelectorAll("[data-tm-curtain]").forEach(createCurtain);
+    scope.querySelectorAll("[data-tm-slide-panel]").forEach(createSlidePanel);
+    scope.querySelectorAll("[data-tm-flip-card]").forEach(createFlipCard);
+    scope.querySelectorAll("[data-tm-copy-key]").forEach(createCopyKey);
+    scope.querySelectorAll("[data-tm-liquid-bar]").forEach(createLiquidBar);
   }
 
   return {
@@ -808,5 +1315,17 @@
     createDrawerStack,
     createToastStack,
     createPunchList,
+    createVuBar,
+    createStamp,
+    createSlideLock,
+    createThumbwheel,
+    createRocker,
+    createRailStepper,
+    createTabBar,
+    createCurtain,
+    createSlidePanel,
+    createFlipCard,
+    createCopyKey,
+    createLiquidBar,
   };
 });

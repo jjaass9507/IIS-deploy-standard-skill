@@ -152,12 +152,20 @@ class TestBundledAssets(unittest.TestCase):
             ".tm-odometer", ".tm-splitflap", ".tm-gauge", ".tm-detent",
             ".tm-scrubber", ".tm-hold-guard", ".tm-toggle-guard", ".tm-knob",
             ".tm-fader", ".tm-drawer-stack", ".tm-toast-stack", ".tm-punch-list",
+            ".tm-vu-bar", ".tm-stamp", ".tm-slide-lock", ".tm-thumbwheel",
+            ".tm-rocker", ".tm-rail-stepper", ".tm-tab-bar", ".tm-curtain",
+            ".tm-slide-panel", ".tm-flip-card", ".tm-copy-key", ".tm-liquid-bar",
         )
         attrs = (
             "data-tm-odometer", "data-tm-splitflap", "data-tm-gauge", "data-tm-detent",
             "data-tm-scrubber", "data-tm-hold", "data-tm-toggle-guard", "data-tm-knob",
             "data-tm-fader", "data-tm-drawer-stack", "data-tm-toast-stack", "data-tm-punch-list",
+            "data-tm-vu-bar", "data-tm-stamp", "data-tm-slide-lock", "data-tm-thumbwheel",
+            "data-tm-rocker", "data-tm-rail-stepper", "data-tm-tab-bar", "data-tm-curtain",
+            "data-tm-slide-panel", "data-tm-flip-card", "data-tm-copy-key", "data-tm-liquid-bar",
         )
+        self.assertEqual(len(classes), 24)
+        self.assertEqual(len(attrs), 24)
         for cls in classes:
             with self.subTest(widget=cls):
                 self.assertIn(cls, motion_css)
