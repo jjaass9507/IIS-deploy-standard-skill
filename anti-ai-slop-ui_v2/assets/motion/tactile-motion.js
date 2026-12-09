@@ -1,11 +1,11 @@
 /**
- * Tactile Motion Asset Library (tactile-motion.js) — 24 Physical UI Mechanisms
+ * Tactile Motion Asset Library (tactile-motion.js) — 36 Physical UI Mechanisms
  * Zero-dependency vanilla JS controllers + reusable Hooke's-law spring engine.
  *
  * Works in plain HTML/Flask/FastAPI templates or React/Vue wrappers:
  *   TactileMotion.init(document);
  *
- * Widgets (TM-01 ~ TM-24, organized across 6 functional domains):
+ * Widgets (TM-01 ~ TM-36, organized across 6 functional domains x 6):
  *   - [data-tm-odometer]      : TM-01 Per-digit mechanical carry-drum counter
  *   - [data-tm-splitflap]     : TM-02 3D mechanical split-flap character cells
  *   - [data-tm-gauge]         : TM-03 Spring-damped analog needle & vernier gauge
@@ -30,6 +30,18 @@
  *   - [data-tm-flip-card]     : TM-22 3D equipment nameplate flip card
  *   - [data-tm-copy-key]      : TM-23 Tactile keycap copy button with LED confirmation
  *   - [data-tm-liquid-bar]    : TM-24 Spring-damped graduated glass tank column
+ *   - [data-tm-spark-tape]    : TM-25 Chart-recorder live sparkline tape
+ *   - [data-tm-annunciator]   : TM-26 Control-room annunciator tile matrix
+ *   - [data-tm-pin-keypad]    : TM-27 Mechanical 4-digit PIN pad
+ *   - [data-tm-dual-key]      : TM-28 Dual-custody two-key interlock
+ *   - [data-tm-drum-picker]   : TM-29 Multi-wheel mechanical shift/time drum picker
+ *   - [data-tm-matrix-pad]    : TM-30 2D XY crosshair precision calibration pad
+ *   - [data-tm-command-bar]   : TM-31 Mechanical quick-jump command palette
+ *   - [data-tm-crumb-trail]   : TM-32 Mechanical index-tab breadcrumb trail
+ *   - [data-tm-split-pane]    : TM-33 Draggable knurled-divider workbench split pane
+ *   - [data-tm-file-drop]     : TM-34 Physical paper-feed slot file dropzone
+ *   - [data-tm-progress-strip]: TM-35 10-cell segmented batch progress strip
+ *   - [data-tm-tag-rack]      : TM-36 Slotted nameplate filter chip rack
  *
  * Reusable Engine Primitives (for synthesizing new custom physical widgets):
  *   - TactileMotion.createSpring({ initial, stiffness, damping, onUpdate })
@@ -1272,6 +1284,464 @@
     return el._tmLiquidBar;
   }
 
+  /* ------------------------------------------------------------------------
+     TM-25: Chart-Recorder Live Sparkline Tape
+     ------------------------------------------------------------------------ */
+  function createSparkTape(el) {
+    const pathEl = el.querySelector(".tm-spark-path");
+    const stylus = el.querySelector(".tm-spark-stylus");
+    const valNode = el.querySelector(".tm-spark-val");
+    const deltaNode = el.querySelector(".tm-spark-delta");
+    const unit = el.dataset.tmUnit || "°C";
+    const series = (el.dataset.tmSeries || "42,43,41,44,46,45,48,47,49,46,48,50")
+      .split(",")
+      .map((n) => Number(n.trim()))
+      .filter((n) => !Number.isNaN(n));
+
+    function render() {
+      if (!series.length) return;
+      const min = Math.min.apply(null, series) - 2;
+      const max = Math.max.apply(null, series) + 2;
+      const span = max - min || 1;
+      const w = 240;
+      const h = 52;
+      const pts = series.map((v, i) => {
+        const x = series.length === 1 ? w / 2 : 6 + (i / (series.length - 1)) * (w - 14);
+        const y = h - 6 - ((v - min) / span) * (h - 12);
+        return [x, y];
+      });
+      if (pathEl) {
+        pathEl.setAttribute("d", pts.map((p, i) => (i === 0 ? "M " : "L ") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" "));
+      }
+      const lastPt = pts[pts.length - 1];
+      if (stylus && lastPt) {
+        stylus.setAttribute("cx", lastPt[0].toFixed(1));
+        stylus.setAttribute("cy", lastPt[1].toFixed(1));
+      }
+      const cur = series[series.length - 1];
+      const prev = series.length > 1 ? series[series.length - 2] : cur;
+      const diff = cur - prev;
+      if (valNode) valNode.textContent = cur.toFixed(1) + unit;
+      if (deltaNode) deltaNode.textContent = (diff >= 0 ? "+" : "") + diff.toFixed(1) + unit;
+    }
+
+    function push(val) {
+      series.push(Number(val));
+      if (series.length > 14) series.shift();
+      render();
+    }
+
+    render();
+    el._tmSparkTape = { push };
+    return el._tmSparkTape;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-26: Control-Room Annunciator Tile Matrix
+     ------------------------------------------------------------------------ */
+  function createAnnunciator(el) {
+    const tiles = Array.from(el.querySelectorAll(".tm-ann-tile"));
+    const order = ["normal", "warn", "alarm", "ack"];
+
+    function setTile(tile, state) {
+      tile.dataset.state = state;
+      const tag = tile.querySelector(".tm-ann-tag");
+      const labels = { normal: "NORMAL", warn: "WARN", alarm: "ALARM · 點擊消音", ack: "ACK · 已確認" };
+      if (tag) tag.textContent = labels[state] || state.toUpperCase();
+      el.dispatchEvent(new CustomEvent("tm:annunciator", { bubbles: true, detail: { id: tile.dataset.id, state } }));
+    }
+
+    tiles.forEach((tile) => {
+      setTile(tile, tile.dataset.state || "normal");
+      tile.addEventListener("click", () => {
+        const cur = tile.dataset.state || "normal";
+        const next = cur === "alarm" ? "ack" : cur === "ack" ? "normal" : order[(order.indexOf(cur) + 1) % 3];
+        setTile(tile, next);
+      });
+    });
+
+    el._tmAnnunciator = {
+      triggerAlarm(idx) { if (tiles[idx]) setTile(tiles[idx], "alarm"); },
+      ackAll() { tiles.forEach((t) => { if (t.dataset.state === "alarm") setTile(t, "ack"); }); },
+      resetAll() { tiles.forEach((t) => setTile(t, "normal")); },
+    };
+    return el._tmAnnunciator;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-27: Mechanical 4-Digit PIN Pad
+     ------------------------------------------------------------------------ */
+  function createPinKeypad(el) {
+    const code = el.dataset.tmPin || "2480";
+    const slots = Array.from(el.querySelectorAll(".tm-pin-slot"));
+    const keys = Array.from(el.querySelectorAll(".tm-pin-key"));
+    let buf = "";
+
+    function sync() {
+      slots.forEach((slot, i) => {
+        slot.textContent = buf[i] ? "•" : "–";
+        slot.classList.toggle("is-filled", Boolean(buf[i]));
+      });
+    }
+
+    function flashError() {
+      el.classList.add("is-error");
+      setTimeout(() => { el.classList.remove("is-error"); el.classList.add("is-error-r"); }, 70);
+      setTimeout(() => { el.classList.remove("is-error-r"); buf = ""; sync(); }, 180);
+      el.dispatchEvent(new CustomEvent("tm:pin", { bubbles: true, detail: { ok: false } }));
+    }
+
+    keys.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.key;
+        el.classList.remove("is-ok");
+        if (k === "C") { buf = ""; sync(); return; }
+        if (k === "B") { buf = buf.slice(0, -1); sync(); return; }
+        if (buf.length >= 4) return;
+        buf += k;
+        sync();
+        if (buf.length === 4) {
+          if (buf === code) {
+            el.classList.add("is-ok");
+            el.dispatchEvent(new CustomEvent("tm:pin", { bubbles: true, detail: { ok: true, code: buf } }));
+          } else {
+            flashError();
+          }
+        }
+      });
+    });
+
+    sync();
+    el._tmPinKeypad = { clear() { buf = ""; el.classList.remove("is-ok"); sync(); } };
+    return el._tmPinKeypad;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-28: Dual-Custody Two-Key Interlock
+     ------------------------------------------------------------------------ */
+  function createDualKey(el) {
+    const keyBtns = Array.from(el.querySelectorAll(".tm-key-cyl"));
+    const fireBtn = el.querySelector(".tm-dual-fire");
+
+    function sync() {
+      const bothArmed = keyBtns.length >= 2 && keyBtns.every((b) => b.getAttribute("aria-pressed") === "true");
+      el.classList.toggle("is-ready", bothArmed);
+      if (fireBtn) fireBtn.disabled = !bothArmed;
+    }
+
+    keyBtns.forEach((btn) => {
+      if (!btn.hasAttribute("aria-pressed")) btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", () => {
+        const next = btn.getAttribute("aria-pressed") !== "true";
+        btn.setAttribute("aria-pressed", String(next));
+        sync();
+      });
+    });
+
+    if (fireBtn) {
+      fireBtn.addEventListener("click", () => {
+        if (fireBtn.disabled) return;
+        el.dispatchEvent(new CustomEvent("tm:dual-fire", { bubbles: true }));
+        keyBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+        sync();
+      });
+    }
+
+    sync();
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-29: Mechanical Shift/Time Drum Picker
+     ------------------------------------------------------------------------ */
+  function createDrumPicker(el) {
+    const cols = Array.from(el.querySelectorAll(".tm-drum-col"));
+
+    function emit() {
+      const values = cols.map((col) => col.dataset.current || "");
+      el.dispatchEvent(new CustomEvent("tm:drum", { bubbles: true, detail: { values } }));
+    }
+
+    cols.forEach((col) => {
+      const options = (col.dataset.tmOptions || "早班,中班,夜班").split(",").map((s) => s.trim());
+      let idx = Math.max(0, Number(col.dataset.tmIndex || 0) % options.length);
+      const valNode = col.querySelector(".tm-drum-val");
+      const upBtn = col.querySelector('[data-dir="-1"]');
+      const downBtn = col.querySelector('[data-dir="1"]');
+
+      function setIdx(nextIdx, animate) {
+        idx = (nextIdx + options.length) % options.length;
+        col.dataset.current = options[idx];
+        if (valNode) {
+          if (animate && !prefersReducedMotion()) {
+            valNode.classList.add("is-shift");
+            setTimeout(() => { valNode.textContent = options[idx]; valNode.classList.remove("is-shift"); }, 55);
+          } else {
+            valNode.textContent = options[idx];
+          }
+        }
+        emit();
+      }
+
+      if (upBtn) upBtn.addEventListener("click", () => setIdx(idx - 1, true));
+      if (downBtn) downBtn.addEventListener("click", () => setIdx(idx + 1, true));
+      col.addEventListener("wheel", (e) => { e.preventDefault(); setIdx(idx + (e.deltaY > 0 ? 1 : -1), true); }, { passive: false });
+      setIdx(idx, false);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-30: 2D XY Crosshair Precision Calibration Pad
+     ------------------------------------------------------------------------ */
+  function createMatrixPad(el) {
+    const field = el.querySelector(".tm-matrix-field");
+    const puck = el.querySelector(".tm-matrix-puck");
+    const outX = el.querySelector(".tm-matrix-x");
+    const outY = el.querySelector(".tm-matrix-y");
+    let x = Number(el.dataset.tmX || 50);
+    let y = Number(el.dataset.tmY || 50);
+    let dragging = null;
+
+    function apply(nx, ny) {
+      x = Math.max(0, Math.min(100, nx));
+      y = Math.max(0, Math.min(100, ny));
+      if (puck) {
+        puck.style.left = x.toFixed(1) + "%";
+        puck.style.top = (100 - y).toFixed(1) + "%";
+      }
+      if (outX) outX.textContent = "X: " + (x - 50).toFixed(0);
+      if (outY) outY.textContent = "Y: " + (y - 50).toFixed(0);
+      el.dispatchEvent(new CustomEvent("tm:matrix", { bubbles: true, detail: { x: Math.round(x - 50), y: Math.round(y - 50) } }));
+    }
+
+    function fromPointer(e) {
+      if (!field) return;
+      const rect = field.getBoundingClientRect();
+      apply(((e.clientX - rect.left) / (rect.width || 1)) * 100, (1 - (e.clientY - rect.top) / (rect.height || 1)) * 100);
+    }
+
+    if (field) {
+      field.addEventListener("pointerdown", (e) => {
+        dragging = e.pointerId;
+        if (field.setPointerCapture) field.setPointerCapture(e.pointerId);
+        fromPointer(e);
+      });
+      field.addEventListener("pointermove", (e) => { if (e.pointerId === dragging) fromPointer(e); });
+      const stop = (e) => { if (e.pointerId === dragging) dragging = null; };
+      field.addEventListener("pointerup", stop);
+      field.addEventListener("pointercancel", stop);
+    }
+
+    if (puck) {
+      puck.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); apply(x - 4, y); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); apply(x + 4, y); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); apply(x, y + 4); }
+        else if (e.key === "ArrowDown") { e.preventDefault(); apply(x, y - 4); }
+      });
+    }
+
+    apply(x, y);
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-31: Mechanical Quick-Jump Command Bar
+     ------------------------------------------------------------------------ */
+  function createCommandBar(el) {
+    const input = el.querySelector(".tm-cmd-input");
+    const items = Array.from(el.querySelectorAll(".tm-cmd-item"));
+    let activeIdx = 0;
+
+    function visibleItems() { return items.filter((item) => !item.hidden); }
+
+    function highlight(idx) {
+      const vis = visibleItems();
+      items.forEach((item) => item.classList.remove("is-active"));
+      if (!vis.length) return;
+      activeIdx = (idx + vis.length) % vis.length;
+      vis[activeIdx].classList.add("is-active");
+    }
+
+    function execute(item) {
+      if (!item) return;
+      el.dispatchEvent(new CustomEvent("tm:command", { bubbles: true, detail: { cmd: item.dataset.cmd || item.textContent.trim() } }));
+    }
+
+    if (input) {
+      input.addEventListener("input", () => {
+        const q = input.value.trim().toLowerCase();
+        items.forEach((item) => {
+          item.hidden = Boolean(q) && !item.textContent.toLowerCase().includes(q);
+        });
+        highlight(0);
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") { e.preventDefault(); highlight(activeIdx + 1); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); highlight(activeIdx - 1); }
+        else if (e.key === "Enter") { e.preventDefault(); execute(visibleItems()[activeIdx]); }
+      });
+    }
+
+    items.forEach((item) => item.addEventListener("click", () => {
+      const vis = visibleItems();
+      highlight(vis.indexOf(item));
+      execute(item);
+    }));
+    highlight(0);
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-32: Mechanical Index-Tab Breadcrumb Trail
+     ------------------------------------------------------------------------ */
+  function createCrumbTrail(el) {
+    const crumbs = Array.from(el.querySelectorAll(".tm-crumb-btn"));
+    function select(idx) {
+      crumbs.forEach((btn, i) => {
+        btn.classList.toggle("is-trimmed", i > idx);
+        if (i === idx) btn.setAttribute("aria-current", "page");
+        else btn.removeAttribute("aria-current");
+      });
+      el.dispatchEvent(new CustomEvent("tm:crumb", { bubbles: true, detail: { index: idx, label: crumbs[idx].textContent } }));
+    }
+    crumbs.forEach((btn, idx) => btn.addEventListener("click", () => select(idx)));
+    if (crumbs.length) select(crumbs.length - 1);
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-33: Draggable Knurled-Divider Workbench Split Pane
+     ------------------------------------------------------------------------ */
+  function createSplitPane(el) {
+    const left = el.querySelector(".tm-split-left");
+    const rail = el.querySelector(".tm-split-rail");
+    const out = el.querySelector(".tm-split-ratio");
+    let pct = Number(el.dataset.tmRatio || 46);
+    let dragging = null;
+
+    function apply(nextPct) {
+      pct = Math.max(24, Math.min(76, nextPct));
+      if (left) left.style.flexBasis = pct.toFixed(1) + "%";
+      if (out) out.textContent = Math.round(pct) + "% / " + (100 - Math.round(pct)) + "%";
+      if (rail) rail.setAttribute("aria-valuenow", String(Math.round(pct)));
+    }
+
+    if (rail) {
+      rail.setAttribute("role", "separator");
+      rail.setAttribute("aria-valuemin", "24");
+      rail.setAttribute("aria-valuemax", "76");
+      rail.addEventListener("pointerdown", (e) => {
+        dragging = e.pointerId;
+        if (rail.setPointerCapture) rail.setPointerCapture(e.pointerId);
+      });
+      rail.addEventListener("pointermove", (e) => {
+        if (e.pointerId !== dragging) return;
+        const rect = el.getBoundingClientRect();
+        apply(((e.clientX - rect.left) / (rect.width || 1)) * 100);
+      });
+      const stop = (e) => { if (e.pointerId === dragging) dragging = null; };
+      rail.addEventListener("pointerup", stop);
+      rail.addEventListener("pointercancel", stop);
+      rail.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); apply(pct - 4); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); apply(pct + 4); }
+      });
+    }
+    apply(pct);
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-34: Physical Paper-Feed Slot File Dropzone
+     ------------------------------------------------------------------------ */
+  function createFileDrop(el) {
+    const receipt = el.querySelector(".tm-file-receipt");
+    const input = el.querySelector('input[type="file"]');
+
+    function feed(filename) {
+      if (receipt) {
+        receipt.classList.add("is-feeding");
+        receipt.textContent = "已進紙收件：" + filename;
+        setTimeout(() => receipt.classList.remove("is-feeding"), 90);
+      }
+      el.dispatchEvent(new CustomEvent("tm:file-feed", { bubbles: true, detail: { filename } }));
+    }
+
+    el.addEventListener("dragover", (e) => { e.preventDefault(); el.classList.add("is-dragover"); });
+    el.addEventListener("dragleave", () => el.classList.remove("is-dragover"));
+    el.addEventListener("drop", (e) => {
+      e.preventDefault();
+      el.classList.remove("is-dragover");
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) feed(file.name);
+    });
+    if (input) {
+      input.addEventListener("change", () => {
+        if (input.files && input.files[0]) feed(input.files[0].name);
+      });
+    }
+    el._tmFileDrop = { feed };
+    return el._tmFileDrop;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-35: 10-Cell Segmented Batch Progress Strip
+     ------------------------------------------------------------------------ */
+  function createProgressStrip(el) {
+    const cellsHost = el.querySelector(".tm-prog-cells");
+    const label = el.querySelector(".tm-prog-label");
+    const total = Number(el.dataset.tmTotal || 10);
+    const cells = [];
+
+    if (cellsHost) {
+      cellsHost.textContent = "";
+      for (let i = 0; i < total; i += 1) {
+        const cell = document.createElement("span");
+        cell.className = "tm-prog-cell";
+        cellsHost.appendChild(cell);
+        cells.push(cell);
+      }
+    }
+
+    let step = Number(el.dataset.tmStep || 4);
+
+    function setStep(next) {
+      step = Math.max(0, Math.min(total, Number(next)));
+      cells.forEach((cell, idx) => {
+        cell.classList.toggle("is-done", idx < step - 1 || (step === total && idx < total));
+        cell.classList.toggle("is-current", idx === step - 1 && step < total);
+      });
+      if (label) label.textContent = step + " / " + total + " 步 (" + Math.round((step / total) * 100) + "%)";
+      el.dataset.tmStep = String(step);
+    }
+
+    setStep(step);
+    el._tmProgressStrip = { setStep, advance: () => setStep(step >= total ? 1 : step + 1) };
+    return el._tmProgressStrip;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-36: Slotted Nameplate Filter Chip Rack
+     ------------------------------------------------------------------------ */
+  function createTagRack(el) {
+    const chips = Array.from(el.querySelectorAll(".tm-tag-chip"));
+    function emit() {
+      const selected = chips.filter((c) => c.getAttribute("aria-pressed") === "true").map((c) => c.dataset.tag || c.textContent.trim());
+      el.dispatchEvent(new CustomEvent("tm:tags", { bubbles: true, detail: { selected } }));
+    }
+    chips.forEach((chip) => {
+      if (!chip.hasAttribute("aria-pressed")) chip.setAttribute("aria-pressed", "false");
+      chip.addEventListener("click", () => {
+        chip.setAttribute("aria-pressed", String(chip.getAttribute("aria-pressed") !== "true"));
+        emit();
+      });
+    });
+    emit();
+    el._tmTagRack = {
+      clear() {
+        chips.forEach((c) => c.setAttribute("aria-pressed", "false"));
+        emit();
+      },
+    };
+    return el._tmTagRack;
+  }
+
   function init(root) {
     const scope = root || document;
     scope.querySelectorAll("[data-tm-odometer]").forEach(createOdometer);
@@ -1298,6 +1768,18 @@
     scope.querySelectorAll("[data-tm-flip-card]").forEach(createFlipCard);
     scope.querySelectorAll("[data-tm-copy-key]").forEach(createCopyKey);
     scope.querySelectorAll("[data-tm-liquid-bar]").forEach(createLiquidBar);
+    scope.querySelectorAll("[data-tm-spark-tape]").forEach(createSparkTape);
+    scope.querySelectorAll("[data-tm-annunciator]").forEach(createAnnunciator);
+    scope.querySelectorAll("[data-tm-pin-keypad]").forEach(createPinKeypad);
+    scope.querySelectorAll("[data-tm-dual-key]").forEach(createDualKey);
+    scope.querySelectorAll("[data-tm-drum-picker]").forEach(createDrumPicker);
+    scope.querySelectorAll("[data-tm-matrix-pad]").forEach(createMatrixPad);
+    scope.querySelectorAll("[data-tm-command-bar]").forEach(createCommandBar);
+    scope.querySelectorAll("[data-tm-crumb-trail]").forEach(createCrumbTrail);
+    scope.querySelectorAll("[data-tm-split-pane]").forEach(createSplitPane);
+    scope.querySelectorAll("[data-tm-file-drop]").forEach(createFileDrop);
+    scope.querySelectorAll("[data-tm-progress-strip]").forEach(createProgressStrip);
+    scope.querySelectorAll("[data-tm-tag-rack]").forEach(createTagRack);
   }
 
   return {
@@ -1327,5 +1809,17 @@
     createFlipCard,
     createCopyKey,
     createLiquidBar,
+    createSparkTape,
+    createAnnunciator,
+    createPinKeypad,
+    createDualKey,
+    createDrumPicker,
+    createMatrixPad,
+    createCommandBar,
+    createCrumbTrail,
+    createSplitPane,
+    createFileDrop,
+    createProgressStrip,
+    createTagRack,
   };
 });

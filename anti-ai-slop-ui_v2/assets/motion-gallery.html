@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>二十四款實體機構微互動素材庫 (Tactile Motion Library)</title>
+  <title>三十六款實體機構微互動素材庫 (Tactile Motion Library)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -94,8 +94,8 @@
   <main>
     <div class="top-bar">
       <div>
-        <h1>二十四款實體機構微互動素材庫</h1>
-        <p class="sub">零框架依賴（Vanilla CSS + JS），分為 6 大功能領域共 24 款可獨立抽取的實體零件（並附 <code>TactileMotion.createSpring</code> 彈簧引擎）。製作平台時請依功能需求挑選必要的 0–2 款使用，不堆砌多餘動畫。完整規格見 <a href="../references/tactile-motion.md" style="color: var(--ui-action);">tactile-motion.md</a>。</p>
+        <h1>三十六款實體機構微互動素材庫</h1>
+        <p class="sub">零框架依賴（Vanilla CSS + JS），分為 6 大功能領域共 36 款可獨立抽取的實體零件（並附 <code>TactileMotion.createSpring</code> 彈簧引擎）。製作平台時請依功能需求挑選必要的 0–2 款使用，不堆砌多餘動畫。完整規格見 <a href="../references/tactile-motion.md" style="color: var(--ui-action);">tactile-motion.md</a>。</p>
       </div>
       <div class="controls">
         <select id="preset-select" aria-label="切換機殼風格">
@@ -116,21 +116,274 @@
     </div>
 
     <div class="cat-bar" role="group" aria-label="依功能分類篩選元件">
-      <button type="button" class="filter-btn" data-cat-filter="all" aria-pressed="true">全部 24 款</button>
-      <button type="button" class="filter-btn" data-cat-filter="new" aria-pressed="false">新增 12 款 (TM-13–24)</button>
-      <button type="button" class="filter-btn" data-cat-filter="telemetry" aria-pressed="false">遙測讀數 (4)</button>
-      <button type="button" class="filter-btn" data-cat-filter="safety" aria-pressed="false">安全閘門 (4)</button>
-      <button type="button" class="filter-btn" data-cat-filter="input" aria-pressed="false">參數輸入 (4)</button>
-      <button type="button" class="filter-btn" data-cat-filter="workflow" aria-pressed="false">流程切換 (4)</button>
-      <button type="button" class="filter-btn" data-cat-filter="inspect" aria-pressed="false">比對收納 (4)</button>
-      <button type="button" class="filter-btn" data-cat-filter="feedback" aria-pressed="false">回饋檢核 (4)</button>
+      <button type="button" class="filter-btn" data-cat-filter="all" aria-pressed="true">全部 36 款</button>
+      <button type="button" class="filter-btn" data-cat-filter="latest" aria-pressed="false">最新 12 款 (TM-25–36)</button>
+      <button type="button" class="filter-btn" data-cat-filter="telemetry" aria-pressed="false">遙測讀數 (6)</button>
+      <button type="button" class="filter-btn" data-cat-filter="safety" aria-pressed="false">安全閘門 (6)</button>
+      <button type="button" class="filter-btn" data-cat-filter="input" aria-pressed="false">參數輸入 (6)</button>
+      <button type="button" class="filter-btn" data-cat-filter="workflow" aria-pressed="false">流程切換 (6)</button>
+      <button type="button" class="filter-btn" data-cat-filter="inspect" aria-pressed="false">比對收納 (6)</button>
+      <button type="button" class="filter-btn" data-cat-filter="feedback" aria-pressed="false">回饋檢核 (6)</button>
     </div>
 
     <div class="grid">
-      <!-- ==================== NEW 12 WIDGETS (TM-13 ~ TM-24) ==================== -->
-      <section class="module ui-sheet" data-cat="telemetry" data-is-new="true">
+      <!-- ==================== LATEST 12 WIDGETS (TM-25 ~ TM-36) ==================== -->
+      <section class="module ui-sheet" data-cat="telemetry" data-is-latest="true">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-13</span><h3>12 段 LED 電平錶（峰值保持）</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-25</span><h3>紙帶紀錄儀即時趨勢條</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-spark-tape</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">模擬工廠紙帶紀錄儀：內凹格線視窗＋SVG 曲線＋尾端實心紀錄筆頭，寫入新讀值時自動捲動視窗並顯示漲跌差。</p>
+          <div class="tm-spark-tape" id="demo-spark" data-tm-spark-tape data-tm-unit="°C" data-tm-series="41.2,42.0,41.6,43.1,44.5,43.8,45.2,46.0,44.9,46.4,47.1,46.8">
+            <div class="tm-spark-head">
+              <span>主變壓器繞組溫度</span>
+              <span><strong class="tm-spark-val">46.8°C</strong> · <span class="tm-spark-delta">-0.3°C</span></span>
+            </div>
+            <div class="tm-spark-canvas">
+              <svg viewBox="0 0 240 52" preserveAspectRatio="none" aria-hidden="true">
+                <path class="tm-spark-path" d="" />
+                <circle class="tm-spark-stylus" cx="230" cy="26" r="3.2" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Chart Recorder Sparkline</span><button type="button" class="ui-btn-primary" id="spark-push">+ 寫入新取樣</button></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="telemetry" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-26</span><h3>工業燈箱警報矩陣盤</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-annunciator</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">實踐 Tufte「正常安靜、異常高聲」紀律：正常燈箱保持低調，異常時點亮警報紅，點擊燈箱可執行消音確認（ACK）。</p>
+          <div class="tm-annunciator" id="demo-ann" data-tm-annunciator>
+            <button type="button" class="tm-ann-tile" data-id="CHW" data-state="normal"><span>冰水迴路</span><span class="tm-ann-tag">NORMAL</span></button>
+            <button type="button" class="tm-ann-tile" data-id="UPS" data-state="warn"><span>UPS 備電</span><span class="tm-ann-tag">WARN</span></button>
+            <button type="button" class="tm-ann-tile" data-id="CDA" data-state="alarm"><span>空壓乾燥</span><span class="tm-ann-tag">ALARM</span></button>
+            <button type="button" class="tm-ann-tile" data-id="HEPA" data-state="normal"><span>潔淨室正壓</span><span class="tm-ann-tag">NORMAL</span></button>
+            <button type="button" class="tm-ann-tile" data-id="SMK" data-state="normal"><span>排煙風門</span><span class="tm-ann-tag">NORMAL</span></button>
+            <button type="button" class="tm-ann-tile" data-id="UPW" data-state="normal"><span>純水儲槽</span><span class="tm-ann-tag">NORMAL</span></button>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Annunciator Matrix</span><div class="ui-actions"><button type="button" class="ui-btn-ghost" id="ann-ack">全部消音 ACK</button><button type="button" class="ui-btn-primary" id="ann-alarm">模擬警報</button></div></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="safety" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-27</span><h3>機械四碼覆核 PIN 鍵盤</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-pin-keypad</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">交接班確認與特權解鎖專用：實體下壓鍵帽＋4 格內凹 LED 槽，錯誤時水平回震清空（預設測試密碼：<code>2480</code>）。</p>
+          <div class="stage">
+            <div class="tm-pin-keypad" id="demo-pin" data-tm-pin-keypad data-tm-pin="2480">
+              <div class="tm-pin-display" aria-live="polite">
+                <span class="tm-pin-slot">–</span><span class="tm-pin-slot">–</span><span class="tm-pin-slot">–</span><span class="tm-pin-slot">–</span>
+              </div>
+              <div class="tm-pin-grid">
+                <button type="button" class="tm-pin-key" data-key="1">1</button>
+                <button type="button" class="tm-pin-key" data-key="2">2</button>
+                <button type="button" class="tm-pin-key" data-key="3">3</button>
+                <button type="button" class="tm-pin-key" data-key="4">4</button>
+                <button type="button" class="tm-pin-key" data-key="5">5</button>
+                <button type="button" class="tm-pin-key" data-key="6">6</button>
+                <button type="button" class="tm-pin-key" data-key="7">7</button>
+                <button type="button" class="tm-pin-key" data-key="8">8</button>
+                <button type="button" class="tm-pin-key" data-key="9">9</button>
+                <button type="button" class="tm-pin-key" data-key="0">0</button>
+                <button type="button" class="tm-pin-key" data-key="B">←</button>
+                <button type="button" class="tm-pin-key" data-key="C">CLR</button>
+              </div>
+            </div>
+            <span class="status-note" id="pin-status">請輸入覆核碼 2480</span>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Tactile PIN Interlock</span><span class="status-note">輸錯自動震動復位</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="safety" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-28</span><h3>雙人覆核互鎖鑰匙槽</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-dual-key</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">落實四眼原則：左右兩顆實體圓鎖芯（承辦 Key A ＋ 主管 Key B）都旋轉 90° 後，才解鎖右側執行放行鍵。</p>
+          <div class="tm-dual-key" id="demo-dual-key" data-tm-dual-key>
+            <button type="button" class="tm-key-cyl" aria-pressed="false"><span class="tm-key-core" aria-hidden="true"></span><span>KEY A · 承辦</span></button>
+            <button type="button" class="tm-key-cyl" aria-pressed="false"><span class="tm-key-core" aria-hidden="true"></span><span>KEY B · 主管</span></button>
+            <button type="button" class="tm-dual-fire" disabled>雙人放行執行</button>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Dual-Custody Interlock</span><span class="status-note" id="dual-status">等待雙鑰匙旋轉就位</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="input" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-29</span><h3>機械轉輪班別／時段選擇器</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-drum-picker</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">取代冗長下拉選單：多軸內凹滾筒窗搭配上下步進鍵與滑鼠滾輪，快速轉選廠區棟別、班別與排程時段。</p>
+          <div class="stage">
+            <div class="tm-drum-picker" id="demo-drum" data-tm-drum-picker>
+              <div class="tm-drum-col" data-tm-options="K8-1F,K8-2F,K8-3F,K8-B1" data-tm-index="1">
+                <button type="button" class="tm-drum-step" data-dir="-1" aria-label="上一項">▲</button>
+                <div class="tm-drum-window"><span class="tm-drum-val">K8-2F</span></div>
+                <button type="button" class="tm-drum-step" data-dir="1" aria-label="下一項">▼</button>
+              </div>
+              <div class="tm-drum-col" data-tm-options="早班,中班,夜班" data-tm-index="0">
+                <button type="button" class="tm-drum-step" data-dir="-1" aria-label="上一項">▲</button>
+                <div class="tm-drum-window"><span class="tm-drum-val">早班</span></div>
+                <button type="button" class="tm-drum-step" data-dir="1" aria-label="下一項">▼</button>
+              </div>
+              <div class="tm-drum-col" data-tm-options="08:00,10:00,14:00,16:00,20:00" data-tm-index="2">
+                <button type="button" class="tm-drum-step" data-dir="-1" aria-label="上一項">▲</button>
+                <div class="tm-drum-window"><span class="tm-drum-val">14:00</span></div>
+                <button type="button" class="tm-drum-step" data-dir="1" aria-label="下一項">▼</button>
+              </div>
+            </div>
+            <span class="status-note" id="drum-out">K8-2F / 早班 / 14:00</span>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Multi-Wheel Drum Picker</span><span class="status-note">支援按鈕與滾輪轉選</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="input" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-30</span><h3>2D 座標微調十字靶盤</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-matrix-pad</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">感測器 X/Y 零點校正或風險權重定位：在十字準線格盤拖曳實體紅點游標（或用鍵盤方向鍵微調雙軸偏移）。</p>
+          <div class="tm-matrix-pad" data-tm-matrix-pad data-tm-x="62" data-tm-y="44">
+            <div class="tm-matrix-field">
+              <button type="button" class="tm-matrix-puck" aria-label="XY 座標游標"></button>
+            </div>
+            <div class="tm-matrix-readout">
+              <strong>光學對位偏移校正</strong>
+              <span class="tm-matrix-x">X: 12</span>
+              <span class="tm-matrix-y">Y: -6</span>
+              <span class="status-note">按住方格拖曳或方向鍵</span>
+            </div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>XY Crosshair Pad</span><span class="status-note">Pointer Capture 雙軸定位</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="workflow" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-31</span><h3>機械快捷指令跳轉列</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-command-bar</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">大型內部平台快速找功能或工單：輸入關鍵字即時篩選，鍵盤 ↑ ↓ 驅動側邊滑動游標，按 Enter 直接執行。</p>
+          <div class="tm-command-bar" id="demo-cmd" data-tm-command-bar>
+            <input type="text" class="tm-cmd-input" placeholder="輸入關鍵字篩選（例如：複測、權限、冰水）..." aria-label="快捷指令篩選">
+            <div class="tm-cmd-list">
+              <button type="button" class="tm-cmd-item" data-cmd="OPEN_RETEST"><span>開啟 2F 潔淨室複測清單</span><span>↵</span></button>
+              <button type="button" class="tm-cmd-item" data-cmd="EXPORT_CHW"><span>匯出冰水主機月報 CSV</span><span>↵</span></button>
+              <button type="button" class="tm-cmd-item" data-cmd="AUDIT_ACCESS"><span>檢視人員權限異動稽核</span><span>↵</span></button>
+            </div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Quick-Jump Command Rail</span><span class="status-note" id="cmd-out">尚未觸發指令</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="workflow" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-32</span><h3>活頁索引層級路徑條</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-crumb-trail</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">多層級廠務設備樹導覽：每層如帶按壓手感的索引耳標，點回任一上層時後方子層即時標示收捲，清楚呈現層級脈絡。</p>
+          <div class="stage">
+            <nav class="tm-crumb-trail" id="demo-crumbs" data-tm-crumb-trail aria-label="設備層級路徑">
+              <button type="button" class="tm-crumb-btn">南科廠區</button><span class="tm-crumb-sep">/</span>
+              <button type="button" class="tm-crumb-btn">K8 廠房</button><span class="tm-crumb-sep">/</span>
+              <button type="button" class="tm-crumb-btn">2F 無塵室</button><span class="tm-crumb-sep">/</span>
+              <button type="button" class="tm-crumb-btn">MAU-04 送風箱</button>
+            </nav>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Mechanical Breadcrumb</span><span class="status-note" id="crumb-out">目前節點：MAU-04 送風箱</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="inspect" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-33</span><h3>可拖曳雙欄工作隔板</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-split-pane</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">左清單右詳情、左 SQL 右結果必備：拖曳中央帶防滑紋的金屬隔板條（或按 ← →），無段分配左右欄寬並具安全邊界。</p>
+          <div class="tm-split-pane" data-tm-split-pane data-tm-ratio="46">
+            <div class="tm-split-left"><strong>工單清單</strong><span>#WO-4819 待複測<br>#WO-4821 處理中</span></div>
+            <button type="button" class="tm-split-rail" aria-label="拖曳調整雙欄寬度"></button>
+            <div class="tm-split-right"><strong>右側檢視工作區</strong><span class="tm-split-ratio">46% / 54%</span></div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Resizable Split Pane</span><span class="status-note">拖動中央滾花隔板</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="inspect" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-34</span><h3>實體進紙槽檔案投遞口</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-file-drop</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">模擬掃描儀實體進紙槽：拖曳 Excel／CSV／照片進入或點擊投遞，即觸發收紙夾具亮框並印出收件銘牌。</p>
+          <div class="tm-file-drop" id="demo-drop" data-tm-file-drop>
+            <div class="tm-file-slot" aria-hidden="true"></div>
+            <div class="tm-file-meta">
+              <span>拖曳報表至進紙槽，或點右側模擬進紙</span>
+              <button type="button" class="ui-btn-ghost" id="drop-sim">模擬投入 CSV</button>
+            </div>
+            <div class="tm-file-receipt">待命中：尚未投入檔案</div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Paper-Feed Dropzone</span><span class="status-note">支援原生 Drag & Drop</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="feedback" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-35</span><h3>機械分段批次進度帶</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-progress-strip</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">取代焦慮的無限轉圈圈：10 格獨立刻度艙清楚區分已完成、執行中與待處理階段，適合批次匯入與部署打包進度。</p>
+          <div class="tm-progress-strip" id="demo-prog" data-tm-progress-strip data-tm-total="10" data-tm-step="4">
+            <div class="tm-prog-head">
+              <span>IIS 離線部署打包檢核</span>
+              <span class="tm-prog-label">4 / 10 步 (40%)</span>
+            </div>
+            <div class="tm-prog-cells" aria-hidden="true"></div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Segmented Batch Progress</span><button type="button" class="ui-btn-primary" id="prog-next">推進下一步 +1</button></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="feedback" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-36</span><h3>實體銘牌篩選插槽列</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-tag-rack</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">表格多條件篩選專用：點擊銘牌插進卡槽（下沉＋亮起白點指示），再點彈出退出，可一鍵全部退卡復位。</p>
+          <div class="tm-tag-rack" id="demo-tags" data-tm-tag-rack>
+            <button type="button" class="tm-tag-chip" data-tag="K8-2F" aria-pressed="true"><span class="tm-tag-dot" aria-hidden="true"></span>K8-2F</button>
+            <button type="button" class="tm-tag-chip" data-tag="異常優先" aria-pressed="true"><span class="tm-tag-dot" aria-hidden="true"></span>異常優先</button>
+            <button type="button" class="tm-tag-chip" data-tag="空調系統" aria-pressed="false"><span class="tm-tag-dot" aria-hidden="true"></span>空調系統</button>
+            <button type="button" class="tm-tag-chip" data-tag="待複測" aria-pressed="false"><span class="tm-tag-dot" aria-hidden="true"></span>待複測</button>
+          </div>
+        </div>
+        <footer class="ui-foot"><span class="status-note" id="tag-out">已插槽：K8-2F, 異常優先</span><button type="button" class="ui-btn-ghost" id="tag-clear">全部退卡</button></footer>
+      </section>
+
+      <!-- ==================== BATCH 2 WIDGETS (TM-13 ~ TM-24) ==================== -->
+      <section class="module ui-sheet" data-cat="telemetry">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-13</span><h3>12 段 LED 電平錶（峰值保持）</h3></div>
           <span class="ui-date">.tm-vu-bar</span>
         </header>
         <div class="mod-body">
@@ -146,9 +399,9 @@
         <footer class="ui-foot"><span>Peak-Hold LED Meter</span><div class="ui-actions"><button type="button" class="ui-btn-ghost" data-vu="32">32%</button><button type="button" class="ui-btn-ghost" data-vu="74">74%</button><button type="button" class="ui-btn-primary" data-vu="96">尖峰 96%</button></div></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="safety" data-is-new="true">
+      <section class="module ui-sheet" data-cat="safety">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-14</span><h3>實體核准鋼印／油墨簽核章</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-14</span><h3>實體核准鋼印／油墨簽核章</h3></div>
           <span class="ui-date">.tm-stamp</span>
         </header>
         <div class="mod-body">
@@ -164,9 +417,9 @@
         <footer class="ui-foot"><span>Ink Stamp Press</span><span class="status-note">點擊落印或撤銷重蓋</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="safety" data-is-new="true">
+      <section class="module ui-sheet" data-cat="safety">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-15</span><h3>滑軌插銷解鎖條</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-15</span><h3>滑軌插銷解鎖條</h3></div>
           <span class="ui-date">.tm-slide-lock</span>
         </header>
         <div class="mod-body">
@@ -180,9 +433,9 @@
         <footer class="ui-foot"><span>Spring-Return Slide Bolt</span><span class="status-note">支援拖曳或 Enter 鍵</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="input" data-is-new="true">
+      <section class="module ui-sheet" data-cat="input">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-16</span><h3>機械指撥輪步進計數器</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-16</span><h3>機械指撥輪步進計數器</h3></div>
           <span class="ui-date">.tm-thumbwheel</span>
         </header>
         <div class="mod-body">
@@ -199,9 +452,9 @@
         <footer class="ui-foot"><span>Knurled Thumbwheel</span><span class="status-note">1 ～ 48 步進範圍</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="workflow" data-is-new="true">
+      <section class="module ui-sheet" data-cat="workflow">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-17</span><h3>3D 實體翹板開關</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-17</span><h3>3D 實體翹板開關</h3></div>
           <span class="ui-date">.tm-rocker</span>
         </header>
         <div class="mod-body">
@@ -221,9 +474,9 @@
         <footer class="ui-foot"><span>role="switch"</span><span class="status-note">3D rotateY 翹板切換</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="workflow" data-is-new="true">
+      <section class="module ui-sheet" data-cat="workflow">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-18</span><h3>軌道滑標里程碑步驟條</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-18</span><h3>軌道滑標里程碑步驟條</h3></div>
           <span class="ui-date">.tm-rail-stepper</span>
         </header>
         <div class="mod-body">
@@ -245,9 +498,9 @@
         <footer class="ui-foot"><span>Spring Milestone Rail</span><button type="button" class="ui-btn-primary" id="stepper-next">推進下一站 →</button></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="workflow" data-is-new="true">
+      <section class="module ui-sheet" data-cat="workflow">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-19</span><h3>滑軌指針頁籤列</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-19</span><h3>滑軌指針頁籤列</h3></div>
           <span class="ui-date">.tm-tab-bar</span>
         </header>
         <div class="mod-body">
@@ -267,9 +520,9 @@
         <footer class="ui-foot"><span>GPU ScaleX Tab Rail</span><span class="status-note">點擊或 ← → 切換頁籤</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="inspect" data-is-new="true">
+      <section class="module ui-sheet" data-cat="inspect">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-20</span><h3>雙層圖面／數據對比捲簾</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-20</span><h3>雙層圖面／數據對比捲簾</h3></div>
           <span class="ui-date">.tm-curtain</span>
         </header>
         <div class="mod-body">
@@ -290,9 +543,9 @@
         <footer class="ui-foot"><span>Clip-Path Curtain</span><span class="status-note">拖動捲簾或按 ← →</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="inspect" data-is-new="true">
+      <section class="module ui-sheet" data-cat="inspect">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-21</span><h3>側邊抽屜工作滑板</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-21</span><h3>側邊抽屜工作滑板</h3></div>
           <span class="ui-date">.tm-slide-panel</span>
         </header>
         <div class="mod-body">
@@ -316,9 +569,9 @@
         <footer class="ui-foot"><span>Slide-Out Inspector</span><span class="status-note">保留主清單脈絡不跳頁</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="inspect" data-is-new="true">
+      <section class="module ui-sheet" data-cat="inspect">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-22</span><h3>雙面設備銘牌檢視卡</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-22</span><h3>雙面設備銘牌檢視卡</h3></div>
           <span class="ui-date">.tm-flip-card</span>
         </header>
         <div class="mod-body">
@@ -345,9 +598,9 @@
         <footer class="ui-foot"><span>3D Flip Nameplate</span><span class="status-note">正面低雜訊、背面完整銘牌</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="feedback" data-is-new="true">
+      <section class="module ui-sheet" data-cat="feedback">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-23</span><h3>鍵帽彈壓複製按鈕</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-23</span><h3>鍵帽彈壓複製按鈕</h3></div>
           <span class="ui-date">.tm-copy-key</span>
         </header>
         <div class="mod-body">
@@ -362,9 +615,9 @@
         <footer class="ui-foot"><span>Tactile Copy Keycap</span><span class="status-note">自帶剪貼簿與狀態回彈</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="feedback" data-is-new="true">
+      <section class="module ui-sheet" data-cat="feedback">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-24</span><h3>刻度玻璃液位／配額槽</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-24</span><h3>刻度玻璃液位／配額槽</h3></div>
           <span class="ui-date">.tm-liquid-bar</span>
         </header>
         <div class="mod-body">
@@ -619,11 +872,58 @@
         filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
         modules.forEach((m) => {
           if (mode === "all") m.hidden = false;
-          else if (mode === "new") m.hidden = m.dataset.isNew !== "true";
+          else if (mode === "latest") m.hidden = m.dataset.isLatest !== "true";
           else m.hidden = m.dataset.cat !== mode;
         });
       });
     }
+
+    let sparkLast = 46.8;
+    document.querySelector("#spark-push").addEventListener("click", () => {
+      sparkLast = Math.max(36, Math.min(58, sparkLast + (Math.random() * 5 - 2.3)));
+      document.querySelector("#demo-spark")._tmSparkTape.push(Number(sparkLast.toFixed(1)));
+    });
+
+    const annEl = document.querySelector("#demo-ann");
+    document.querySelector("#ann-ack").addEventListener("click", () => annEl._tmAnnunciator.ackAll());
+    document.querySelector("#ann-alarm").addEventListener("click", () => annEl._tmAnnunciator.triggerAlarm(Math.floor(Math.random() * 6)));
+
+    document.querySelector("#demo-pin").addEventListener("tm:pin", (e) => {
+      document.querySelector("#pin-status").textContent = e.detail.ok ? "✓ 覆核碼驗證通過" : "密碼錯誤，請重試 (2480)";
+    });
+
+    document.querySelector("#demo-dual-key").addEventListener("tm:dual-fire", () => {
+      document.querySelector("#dual-status").textContent = "✓ 雙人互鎖已放行並歸位";
+    });
+
+    document.querySelector("#demo-drum").addEventListener("tm:drum", (e) => {
+      document.querySelector("#drum-out").textContent = e.detail.values.join(" / ");
+    });
+
+    document.querySelector("#demo-cmd").addEventListener("tm:command", (e) => {
+      document.querySelector("#cmd-out").textContent = "已執行：" + e.detail.cmd;
+    });
+
+    document.querySelector("#demo-crumbs").addEventListener("tm:crumb", (e) => {
+      document.querySelector("#crumb-out").textContent = "目前節點：" + e.detail.label;
+    });
+
+    const sampleFiles = ["K8_2F_hepa_retest_1209.csv", "chiller_load_2026Q4.xlsx", "panel_thermal_04.jpg"];
+    let fileIdx = 0;
+    document.querySelector("#drop-sim").addEventListener("click", () => {
+      document.querySelector("#demo-drop")._tmFileDrop.feed(sampleFiles[fileIdx % sampleFiles.length]);
+      fileIdx += 1;
+    });
+
+    document.querySelector("#prog-next").addEventListener("click", () => {
+      document.querySelector("#demo-prog")._tmProgressStrip.advance();
+    });
+
+    const tagRack = document.querySelector("#demo-tags");
+    tagRack.addEventListener("tm:tags", (e) => {
+      document.querySelector("#tag-out").textContent = e.detail.selected.length ? "已插槽：" + e.detail.selected.join(", ") : "已插槽：無篩選條件";
+    });
+    document.querySelector("#tag-clear").addEventListener("click", () => tagRack._tmTagRack.clear());
 
     const vuEl = document.querySelector("#demo-vu");
     document.querySelectorAll("[data-vu]").forEach((b) => b.addEventListener("click", () => vuEl._tmVuBar.set(Number(b.dataset.vu))));
