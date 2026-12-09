@@ -1,0 +1,471 @@
+/*
+ * Tactile Motion Asset Library (tactile-motion.css)
+ * Zero-dependency physical & mechanical micro-interaction components.
+ *
+ * Components:
+ *   1. .tm-odometer   — Per-digit mechanical carry-drum rolling counter
+ *   2. .tm-splitflap  — 3D split-flap station/status character display
+ *   3. .tm-gauge      — Velocity-preserving spring-damped dial & vernier bar
+ *   4. .tm-detent     — Multi-position detent switch with clip-path overlay
+ *   5. .tm-scrubber   — Pointer-captured vernier ruler scrubbable numeric input
+ *   6. .tm-hold-guard — Hold-to-confirm guarded industrial safety actuator
+ *
+ * Consumes --ui-* tokens from presets.css when present, with standalone fallbacks.
+ * Strictly animates GPU-friendly transform, opacity, and clip-path, and honors
+ * prefers-reduced-motion and @media (hover: hover).
+ */
+
+:root {
+  --tm-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --tm-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --tm-ease-drum: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+/* ==========================================================================
+   1. Mechanical Carry-Drum Odometer (.tm-odometer)
+   ========================================================================== */
+.tm-odometer {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.45rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  background: var(--ui-lcd-bg, #151c1a);
+  color: var(--ui-lcd-ink, #dff3e4);
+  border: 1px solid var(--ui-line, #8d99a6);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+  font-family: var(--ui-mono, "IBM Plex Mono", Consolas, monospace);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top & bottom cylindrical drum shadow mask */
+.tm-odometer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.38) 0%,
+    transparent 24%,
+    transparent 76%,
+    rgba(0, 0, 0, 0.38) 100%
+  );
+}
+
+.tm-odo-col {
+  display: inline-block;
+  height: 1.25em;
+  overflow: hidden;
+  position: relative;
+  padding-inline: 0.04em;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tm-odo-col:last-child {
+  border-right: 0;
+}
+
+.tm-odo-sep {
+  display: inline-flex;
+  align-items: center;
+  height: 1.25em;
+  padding-inline: 0.08em;
+  opacity: 0.72;
+}
+
+.tm-odo-ribbon {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0%);
+  transition: transform 420ms var(--tm-ease-drum);
+  will-change: transform;
+}
+
+.tm-odo-digit {
+  height: 1.25em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   2. 3D Mechanical Split-Flap Display (.tm-splitflap)
+   ========================================================================== */
+.tm-splitflap {
+  display: inline-flex;
+  gap: 0.24rem;
+  font-family: var(--ui-mono, "JetBrains Mono", Consolas, monospace);
+  font-weight: 700;
+}
+
+.tm-flap-cell {
+  position: relative;
+  width: 1.75rem;
+  height: 2.25rem;
+  border-radius: 3px;
+  background: linear-gradient(
+    180deg,
+    #2b3036 0%,
+    #21252a 48%,
+    #08090b 48%,
+    #08090b 52%,
+    #1c2025 52%,
+    #16191d 100%
+  );
+  color: #f4f5f0;
+  border: 1px solid #090b0d;
+  box-shadow: 0 2px 0 #090b0d, inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  perspective: 220px;
+  overflow: hidden;
+}
+
+.tm-flap-char {
+  display: inline-block;
+  transform-origin: center center;
+  transition: transform 140ms var(--tm-ease-out), opacity 140ms ease;
+}
+
+.tm-flap-cell.is-flipping .tm-flap-char {
+  transform: rotateX(-78deg) scaleY(0.88);
+  opacity: 0.55;
+}
+
+/* ==========================================================================
+   3. Spring-Damped Analog Dial & Vernier Gauge (.tm-gauge)
+   ========================================================================== */
+.tm-gauge {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #b8c2cc);
+}
+
+.tm-gauge-dial-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tm-gauge-dial {
+  width: 5.5rem;
+  height: 3.2rem;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tm-gauge-dial svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.tm-gauge-arc-bg {
+  stroke: var(--ui-line, #b8c2cc);
+  stroke-width: 5;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.tm-gauge-ticks {
+  stroke: var(--ui-muted, #55606b);
+  stroke-width: 1.4;
+}
+
+.tm-gauge-needle {
+  transform-origin: 48px 48px;
+  transform: rotate(-75deg);
+  will-change: transform;
+}
+
+.tm-gauge-needle line {
+  stroke: var(--ui-action, #b83514);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.tm-gauge-needle circle {
+  fill: var(--ui-ink, #181d23);
+}
+
+.tm-gauge-readout {
+  display: grid;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.tm-gauge-label {
+  font-size: 0.76rem;
+  color: var(--ui-muted, #55606b);
+}
+
+.tm-gauge-value {
+  font-family: var(--ui-mono, "IBM Plex Mono", Consolas, monospace);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-vernier-rail {
+  position: relative;
+  height: 0.82rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line, #9da8b3);
+  background:
+    repeating-linear-gradient(90deg, var(--ui-line, #9da8b3) 0 1px, transparent 1px 6px) bottom / 100% 5px no-repeat,
+    var(--ui-surface-subtle, #e4e9ee);
+}
+
+.tm-vernier-cursor {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 8px;
+  height: calc(100% + 6px);
+  margin-left: -4px;
+  border-radius: 2px;
+  background: var(--ui-action, #b83514);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transform: translateX(0px);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   4. Multi-Position Detent Switch with Clip-Path Overlay (.tm-detent)
+   ========================================================================== */
+.tm-detent {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 3px;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface-subtle, #dde3e8);
+  border: 1px solid var(--ui-line, #9aa5b0);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
+  user-select: none;
+}
+
+.tm-detent-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink-secondary, #343e48);
+  font: 700 0.78rem/1.2 var(--ui-mono, "IBM Plex Mono", Consolas, monospace);
+  padding: 0.45rem 0.78rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: transform 120ms var(--tm-ease-out);
+}
+
+.tm-detent-btn:active {
+  transform: scale(0.96);
+}
+
+.tm-detent-btn:focus-visible {
+  outline: 2px solid var(--ui-action, #134b70);
+  outline-offset: -2px;
+  border-radius: 3px;
+}
+
+/* Duplicate clipped overlay layer for seamless zero-flicker text+bg color wipe */
+.tm-detent-overlay {
+  position: absolute;
+  inset: 3px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: var(--ui-action, #181d23);
+  color: var(--ui-action-ink, #ffffff);
+  border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  z-index: 2;
+  clip-path: inset(0 66.66% 0 0 round 3px);
+  transition: clip-path 210ms var(--tm-ease-out);
+}
+
+.tm-detent-overlay span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 0.78rem/1.2 var(--ui-mono, "IBM Plex Mono", Consolas, monospace);
+  padding: 0.45rem 0.78rem;
+}
+
+/* ==========================================================================
+   5. Scrubbable Vernier Ruler Numeric Input (.tm-scrubber)
+   ========================================================================== */
+.tm-scrubber {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.62rem 0.8rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #a8b4bf);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 0 var(--ui-line, #a8b4bf);
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+  transition: border-color 140ms ease, transform 120ms var(--tm-ease-out);
+}
+
+.tm-scrubber:focus-visible {
+  outline: 2px solid var(--ui-action, #b83514);
+  outline-offset: 2px;
+}
+
+.tm-scrubber.is-scrubbing {
+  border-color: var(--ui-action, #b83514);
+  transform: scale(0.99);
+}
+
+.tm-scrubber-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.tm-scrubber-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ui-muted, #4f5963);
+}
+
+.tm-scrubber-val {
+  font-family: var(--ui-mono, "IBM Plex Mono", Consolas, monospace);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-scrubber-ruler {
+  position: relative;
+  height: 0.7rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--ui-surface-subtle, #e3e8ed);
+  border: 1px solid var(--ui-line, #b3bec8);
+}
+
+.tm-scrubber-tape {
+  position: absolute;
+  inset: 0 -240px;
+  background:
+    repeating-linear-gradient(90deg, var(--ui-ink-secondary, #353e47) 0 1.5px, transparent 1.5px 30px) bottom / 100% 9px no-repeat,
+    repeating-linear-gradient(90deg, var(--ui-muted, #606c78) 0 1px, transparent 1px 6px) bottom / 100% 5px no-repeat;
+  will-change: transform;
+}
+
+.tm-scrubber-center-tick {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ui-action, #b83514);
+}
+
+/* ==========================================================================
+   6. Hold-to-Confirm Guarded Safety Actuator (.tm-hold-guard)
+   ========================================================================== */
+.tm-hold-guard {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.58rem 1.05rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #242c35);
+  border-top: 3px solid var(--ui-action, #b83514);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.83rem/1.2 var(--ui-font, "Plus Jakarta Sans", "Noto Sans TC", sans-serif);
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  overflow: hidden;
+  box-shadow: 0 3px 0 var(--ui-line, #96a2ae);
+  transition: transform 140ms var(--tm-ease-out), box-shadow 140ms var(--tm-ease-out);
+}
+
+.tm-hold-guard:focus-visible {
+  outline: 2px solid var(--ui-action, #b83514);
+  outline-offset: 2px;
+}
+
+.tm-hold-guard.is-holding {
+  transform: translateY(2px) scale(0.975);
+  box-shadow: 0 1px 0 var(--ui-line, #96a2ae);
+}
+
+.tm-hold-fill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.58rem 1.05rem;
+  background: var(--ui-action, #b83514);
+  color: var(--ui-action-ink, #ffffff);
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 180ms var(--tm-ease-out);
+}
+
+.tm-hold-guard.is-holding .tm-hold-fill {
+  clip-path: inset(0 0% 0 0);
+  transition: clip-path var(--tm-hold-ms, 1000ms) linear;
+}
+
+.tm-hold-guard.is-confirmed {
+  border-top-color: var(--ui-ok-dot, #14804a);
+}
+
+.tm-hold-guard.is-confirmed .tm-hold-fill {
+  background: var(--ui-ok-dot, #14804a);
+  color: #ffffff;
+  clip-path: inset(0 0% 0 0);
+  transition: clip-path 140ms var(--tm-ease-out);
+}
+
+/* ==========================================================================
+   Accessibility & Device Capability Safeguards
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .tm-detent-btn:hover {
+    color: var(--ui-ink, #181d23);
+  }
+  .tm-scrubber:hover {
+    border-color: var(--ui-line-strong, #2a323b);
+  }
+  .tm-hold-guard:hover:not(.is-holding) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 var(--ui-line, #96a2ae);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-odo-ribbon,
+  .tm-flap-char,
+  .tm-detent-overlay,
+  .tm-detent-btn,
+  .tm-scrubber,
+  .tm-hold-guard {
+    transition-duration: 0.01ms !important;
+  }
+}

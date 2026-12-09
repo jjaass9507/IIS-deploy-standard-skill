@@ -304,10 +304,11 @@ python3 anti-ai-slop-ui/scripts/slop_checker.py --verbose <HTML 或 CSS 檔案>
   - 淺色：**實體機台**（`cassette-console`）、**鐵道翻牌**（`solari-board`）、**活頁圖審**（`index-binder`）、**實驗卡匣**（`ceramic-lab`）、**銀行登摺**（`passbook-ledger`）、**游標卡尺**（`mitutoyo-caliper`）、**真空螢光**（`vfd-deck`）、**製圖藍晒**（`diazo-drafting`）
   - 深色：**光學測距**（`leica-optical`）、**導播控台**（`studio-fader`）、**航電撥桿**（`avionics-cockpit`）、**深海耐壓艙**（`bathysphere-brass`）
   - 使用者也可提出自己的參考器物與構想與 Agent 共創自訂風格與互動力學，不限於內建十二款。
+- **零依賴實體機構微互動素材庫**（`assets/motion/tactile-motion.{css,js}`）：內建 6 款可直接複製進 Flask／FastAPI／React 的實體動態元件——機械進位滾輪計數器、雙葉機械翻頁字牌、二階彈簧阻尼指針與游標錶、無閃爍雙層裁切多段撥桿、游標拖曳微調數值器、防誤觸長按充能簽認鍵。
 - **必走去 AI Slop 五步驟**：鎖定任務骨架 → 選定／共創器物工藝與互動力學 → 避開三代 AI Slop 紅線 → Tufte 例外回報、原創 SVG（30 枚新領域 SVG＋16 枚 Platform Hub 徽章）與零廢話文案 → 實機互動／灰階檢查並必跑 `devibe_scan.py` 與 `slop_checker.py`。
 
 - [新版 SKILL.md](anti-ai-slop-ui_v2/SKILL.md)
-- [版型小樣](anti-ai-slop-ui_v2/assets/template-preview.html)、[風格互動小樣](anti-ai-slop-ui_v2/assets/style-preview.html)和[圖示預覽](anti-ai-slop-ui_v2/assets/icon-gallery.html)可在下載完整資料夾後用本機瀏覽器開啟。[十二種風格與共創指南](anti-ai-slop-ui_v2/references/visual-presets.md)和[圖示索引](anti-ai-slop-ui_v2/references/icon-library.md)可在 GitHub 查看。
+- [版型小樣](anti-ai-slop-ui_v2/assets/template-preview.html)、[風格互動小樣](anti-ai-slop-ui_v2/assets/style-preview.html)、[實體微互動預覽](anti-ai-slop-ui_v2/assets/motion-gallery.html)和[圖示預覽](anti-ai-slop-ui_v2/assets/icon-gallery.html)可在下載完整資料夾後用本機瀏覽器開啟。[十二種風格與共創指南](anti-ai-slop-ui_v2/references/visual-presets.md)、[實體微互動索引](anti-ai-slop-ui_v2/references/tactile-motion.md)和[圖示索引](anti-ai-slop-ui_v2/references/icon-library.md)可在 GitHub 查看。
 - Release 的安裝檔為 `anti-ai-slop-ui-v2.skill`。手動安裝時，將完整的 `anti-ai-slop-ui_v2` 資料夾複製為 `.claude/skills/anti-ai-slop-ui-v2/`，使安裝後的資料夾與 skill 名稱一致。
 
 > 建廠 1F 與 2F 要分開交付，請使用 anti-ai-slop-ui-v2 設計時程工作台，風格先給我「游標卡尺」與「航電撥桿」比較，或先一起討論機構互動與配色再實作。

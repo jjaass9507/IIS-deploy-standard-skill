@@ -143,8 +143,31 @@ class TestBundledAssets(unittest.TestCase):
                     ratio = _contrast_ratio(tokens[fg_key], tokens[bg_key])
                     self.assertGreaterEqual(ratio, 4.5, f"{name} {fg_key}/{bg_key} contrast {ratio:.2f} < 4.5")
 
+    def test_tactile_motion_library_coverage(self):
+        motion_css = (ASSETS / "motion/tactile-motion.css").read_text(encoding="utf-8")
+        motion_js = (ASSETS / "motion/tactile-motion.js").read_text(encoding="utf-8")
+        gallery = (ASSETS / "motion-gallery.html").read_text(encoding="utf-8")
+        guide = (SKILL_DIR / "references/tactile-motion.md").read_text(encoding="utf-8")
+        for cls in (".tm-odometer", ".tm-splitflap", ".tm-gauge", ".tm-detent", ".tm-scrubber", ".tm-hold-guard"):
+            with self.subTest(widget=cls):
+                self.assertIn(cls, motion_css)
+                self.assertIn(cls.lstrip("."), gallery)
+                self.assertIn(cls, guide)
+        for attr in ("data-tm-odometer", "data-tm-splitflap", "data-tm-gauge", "data-tm-detent", "data-tm-scrubber", "data-tm-hold"):
+            self.assertIn(attr, motion_js)
+            self.assertIn(attr, gallery)
+        self.assertIn("prefers-reduced-motion", motion_css)
+        self.assertIn("prefers-reduced-motion", motion_js)
+
     def test_visual_presets_and_preview_pass_strict_scanners(self):
-        for target in (ASSETS / "styles/presets.css", ASSETS / "style-preview.html"):
+        targets = (
+            ASSETS / "styles/presets.css",
+            ASSETS / "style-preview.html",
+            ASSETS / "motion/tactile-motion.css",
+            ASSETS / "motion/tactile-motion.js",
+            ASSETS / "motion-gallery.html",
+        )
+        for target in targets:
             with self.subTest(scanner="devibe", target=target.name):
                 proc = subprocess.run(
                     [sys.executable, str(DEVIBE), str(target), "--json", "--strict"],
@@ -153,13 +176,14 @@ class TestBundledAssets(unittest.TestCase):
                 self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
                 report = json.loads(proc.stdout)
                 self.assertEqual(report["vibe_score"], 0, report)
-            with self.subTest(scanner="slop_checker", target=target.name):
-                proc = subprocess.run(
-                    [sys.executable, str(SLOP), "--json", "--strict", str(target)],
-                    capture_output=True, text=True, check=False,
-                )
-                self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-                report = json.loads(proc.stdout)
-                self.assertEqual(report["overall"], "PASS", report)
-                self.assertEqual(report["summary"]["fail"], 0)
-                self.assertEqual(report["summary"]["warn"], 0)
+            if target.suffix in {".css", ".html"}:
+                with self.subTest(scanner="slop_checker", target=target.name):
+                    proc = subprocess.run(
+                        [sys.executable, str(SLOP), "--json", "--strict", str(target)],
+                        capture_output=True, text=True, check=False,
+                    )
+                    self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+                    report = json.loads(proc.stdout)
+                    self.assertEqual(report["overall"], "PASS", report)
+                    self.assertEqual(report["summary"]["fail"], 0)
+                    self.assertEqual(report["summary"]["warn"], 0)
