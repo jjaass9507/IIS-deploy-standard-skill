@@ -1,11 +1,11 @@
 /**
- * Tactile Motion Asset Library (tactile-motion.js) — 72 Physical & Craft UI Mechanisms
+ * Tactile Motion Asset Library (tactile-motion.js) — 84 Physical & Craft UI Mechanisms
  * Zero-dependency vanilla JS controllers + reusable Hooke's-law spring engine.
  *
  * Works in plain HTML/Flask/FastAPI templates or React/Vue wrappers:
  *   TactileMotion.init(document);
  *
- * Widgets (TM-01 ~ TM-72, organized across 12 functional domains x 6):
+ * Widgets (TM-01 ~ TM-84, organized across 14 functional domains x 6):
  *   - [data-tm-odometer]      : TM-01 Per-digit mechanical carry-drum counter
  *   - [data-tm-splitflap]     : TM-02 3D mechanical split-flap character cells
  *   - [data-tm-gauge]         : TM-03 Spring-damped analog needle & vernier gauge
@@ -78,6 +78,18 @@
  *   - [data-tm-waveform]      : TM-70 16-band GPU scaleY vibration/audio spectrum monitor
  *   - [data-tm-currency-flow] : TM-71 Dual-bin inventory/quota transfer card
  *   - [data-tm-avatar-pile]   : TM-72 Fan-out overlapping monospace operator nameplate stack
+ *   - [data-tm-folder-peek]   : TM-73 3D tilt-open archive folder fanning 3 sheets
+ *   - [data-tm-pin-list]      : TM-74 FLIP-animated pin-to-top priority list
+ *   - [data-tm-exposure-ruler]: TM-75 Camera EV compensation sliding vernier ruler
+ *   - [data-tm-hover-rail]    : TM-76 Shared GPU fluid hover-highlight navigation rail
+ *   - [data-tm-duration-dial] : TM-77 Mechanical maintenance duration preset selector
+ *   - [data-tm-elastic-slider]: TM-78 Spring-damped over-drag elastic range slider
+ *   - [data-tm-context-meter] : TM-79 4-segment quota/storage allocation capacity meter
+ *   - [data-tm-accordion-strip]: TM-80 Horizontal expandable equipment blade cards
+ *   - [data-tm-status-btn]    : TM-81 Tri-state Idle/Running/Done morphing action key
+ *   - [data-tm-matrix-pulse]  : TM-82 3x3 industrial LED scan-matrix activity indicator
+ *   - [data-tm-count-badge]   : TM-83 Directional vertical-rolling delta counter badge
+ *   - [data-tm-ticket-stub]   : TM-84 Perforated tear-off receipt confirmation stub
  *
  * Reusable Engine Primitives (for synthesizing new custom physical widgets):
  *   - TactileMotion.createSpring({ initial, stiffness, damping, onUpdate })
@@ -3088,6 +3100,464 @@
     return el._tmAvatarPile;
   }
 
+  /* ------------------------------------------------------------------------
+     TM-73: 3D Tilt-Open Archive Folder
+     ------------------------------------------------------------------------ */
+  function createFolderPeek(el) {
+    if (el._tmFolderPeek) return el._tmFolderPeek;
+    let open = el.classList.contains("is-open");
+
+    function setOpen(next) {
+      open = Boolean(next);
+      el.classList.toggle("is-open", open);
+      el.setAttribute("aria-expanded", open ? "true" : "false");
+      el.dispatchEvent(new CustomEvent("tm:folder", { bubbles: true, detail: { open } }));
+    }
+
+    el.setAttribute("aria-expanded", open ? "true" : "false");
+    el.addEventListener("click", () => setOpen(!open));
+    el._tmFolderPeek = { setOpen, toggle: () => setOpen(!open) };
+    return el._tmFolderPeek;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-74: FLIP-Animated Pin-to-Top Priority List
+     ------------------------------------------------------------------------ */
+  function createPinList(el) {
+    if (el._tmPinList) return el._tmPinList;
+
+    function togglePin(item) {
+      const items = Array.from(el.querySelectorAll(".tm-pl-item"));
+      const before = new Map(items.map((node) => [node, node.getBoundingClientRect().top]));
+      const pinned = !item.classList.contains("is-pinned");
+      item.classList.toggle("is-pinned", pinned);
+      const btn = item.querySelector(".tm-pl-btn");
+      if (btn) {
+        btn.setAttribute("aria-pressed", pinned ? "true" : "false");
+        btn.textContent = pinned ? "已釘選" : "釘選";
+      }
+      const pinnedNodes = items.filter((n) => n.classList.contains("is-pinned"));
+      const unpinnedNodes = items.filter((n) => !n.classList.contains("is-pinned"));
+      pinnedNodes.concat(unpinnedNodes).forEach((node) => el.appendChild(node));
+
+      if (!prefersReducedMotion()) {
+        items.forEach((node) => {
+          const dy = before.get(node) - node.getBoundingClientRect().top;
+          if (!dy) return;
+          node.style.transition = "none";
+          node.style.transform = `translateY(${dy}px)`;
+          node.getBoundingClientRect();
+          node.style.transition = "transform 240ms cubic-bezier(0.23, 1, 0.32, 1)";
+          node.style.transform = "translateY(0)";
+          setTimeout(() => { node.style.transition = ""; node.style.transform = ""; }, 260);
+        });
+      }
+      el.dispatchEvent(new CustomEvent("tm:pin-list", {
+        bubbles: true,
+        detail: { label: item.dataset.label || item.textContent.trim(), pinned },
+      }));
+    }
+
+    el.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tm-pl-btn");
+      if (!btn) return;
+      const item = btn.closest(".tm-pl-item");
+      if (item) togglePin(item);
+    });
+
+    el._tmPinList = { togglePin };
+    return el._tmPinList;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-75: Camera EV Compensation Sliding Vernier Ruler
+     ------------------------------------------------------------------------ */
+  function createExposureRuler(el) {
+    if (el._tmExposureRuler) return el._tmExposureRuler;
+    const win = el.querySelector(".tm-ev-window");
+    const scale = el.querySelector(".tm-ev-scale");
+    const valEl = el.querySelector(".tm-ev-val");
+    if (!win || !scale) return null;
+
+    const min = Number(el.dataset.tmMin || -2);
+    const max = Number(el.dataset.tmMax || 2);
+    const step = Number(el.dataset.tmStep || 0.2);
+    const unit = el.dataset.tmUnit || " EV";
+    let val = Number(el.dataset.tmValue || 0);
+
+    if (!scale.children.length) {
+      for (let i = 0; i <= 20; i += 1) {
+        const tick = document.createElement("span");
+        tick.className = i % 5 === 0 ? "tm-ev-tick is-major" : "tm-ev-tick";
+        scale.appendChild(tick);
+      }
+    }
+
+    function render() {
+      const clamped = Math.max(min, Math.min(max, Math.round(val / step) * step));
+      val = Number(clamped.toFixed(2));
+      const ratio = (val - (min + max) / 2) / ((max - min) / 2 || 1);
+      const offsetPx = -ratio * 96;
+      scale.style.transform = `translateX(calc(-50% + ${offsetPx.toFixed(1)}px))`;
+      if (valEl) {
+        valEl.textContent = `${val > 0 ? "+" : ""}${val.toFixed(1)}${unit}`;
+      }
+      el.dispatchEvent(new CustomEvent("tm:ev", { bubbles: true, detail: { value: val } }));
+    }
+
+    let dragging = false;
+    let startX = 0;
+    let startVal = 0;
+
+    win.setAttribute("tabindex", "0");
+    win.setAttribute("role", "slider");
+    win.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      startX = e.clientX;
+      startVal = val;
+      win.setPointerCapture(e.pointerId);
+    });
+    win.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      val = startVal - (dx / 48);
+      render();
+    });
+    win.addEventListener("pointerup", () => { dragging = false; });
+    win.addEventListener("pointercancel", () => { dragging = false; });
+    win.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); val += step; render(); }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); val -= step; render(); }
+      else if (e.key === "0") { val = 0; render(); }
+    });
+
+    render();
+    el._tmExposureRuler = { set(v) { val = Number(v); render(); } };
+    return el._tmExposureRuler;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-76: Shared GPU Fluid Hover-Highlight Navigation Rail
+     ------------------------------------------------------------------------ */
+  function createHoverRail(el) {
+    if (el._tmHoverRail) return el._tmHoverRail;
+    const items = Array.from(el.querySelectorAll(".tm-hr-item"));
+    let pill = el.querySelector(".tm-hr-pill");
+    if (!pill) {
+      pill = document.createElement("span");
+      pill.className = "tm-hr-pill";
+      pill.setAttribute("aria-hidden", "true");
+      el.insertBefore(pill, el.firstChild);
+    }
+
+    let active = items.find((i) => i.getAttribute("aria-current") === "true") || items[0];
+
+    function moveTo(target) {
+      if (!target) return;
+      const left = target.offsetLeft;
+      const width = target.offsetWidth;
+      pill.style.width = `${width}px`;
+      pill.style.transform = `translateX(${left}px)`;
+    }
+
+    items.forEach((item) => {
+      item.addEventListener("pointerenter", () => moveTo(item));
+      item.addEventListener("focus", () => moveTo(item));
+      item.addEventListener("click", () => {
+        active = item;
+        items.forEach((n) => n.setAttribute("aria-current", n === item ? "true" : "false"));
+        moveTo(active);
+        el.dispatchEvent(new CustomEvent("tm:hover-rail", {
+          bubbles: true,
+          detail: { label: item.textContent.trim() },
+        }));
+      });
+    });
+
+    el.addEventListener("pointerleave", () => moveTo(active));
+    requestAnimationFrame(() => moveTo(active));
+    el._tmHoverRail = { select(idx) { if (items[idx]) items[idx].click(); } };
+    return el._tmHoverRail;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-77: Mechanical Maintenance Duration Preset Selector
+     ------------------------------------------------------------------------ */
+  function createDurationDial(el) {
+    if (el._tmDurationDial) return el._tmDurationDial;
+    const btns = Array.from(el.querySelectorAll(".tm-dur-btn"));
+    const readout = el.querySelector(".tm-dur-val");
+    const endEl = el.querySelector(".tm-dur-end");
+
+    function select(mins) {
+      const target = btns.find((b) => Number(b.dataset.min) === Number(mins)) || btns[0];
+      if (!target) return;
+      const m = Number(target.dataset.min || 15);
+      btns.forEach((b) => b.setAttribute("aria-pressed", b === target ? "true" : "false"));
+      if (readout) readout.textContent = `時長：${target.textContent.trim()}`;
+      if (endEl) {
+        const base = new Date();
+        base.setMinutes(base.getMinutes() + m);
+        const hh = String(base.getHours()).padStart(2, "0");
+        const mm = String(base.getMinutes()).padStart(2, "0");
+        endEl.textContent = `預計復歸 ${hh}:${mm}`;
+      }
+      el.dispatchEvent(new CustomEvent("tm:duration", { bubbles: true, detail: { minutes: m } }));
+    }
+
+    btns.forEach((btn) => btn.addEventListener("click", () => select(btn.dataset.min)));
+    const initBtn = btns.find((b) => b.getAttribute("aria-pressed") === "true") || btns[1] || btns[0];
+    if (initBtn) select(initBtn.dataset.min);
+
+    el._tmDurationDial = { select };
+    return el._tmDurationDial;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-78: Spring-Damped Over-Drag Elastic Range Slider
+     ------------------------------------------------------------------------ */
+  function createElasticSlider(el) {
+    if (el._tmElasticSlider) return el._tmElasticSlider;
+    const track = el.querySelector(".tm-es-track");
+    const fill = el.querySelector(".tm-es-fill");
+    const thumb = el.querySelector(".tm-es-thumb");
+    const valNode = el.querySelector(".tm-es-val");
+    if (!track) return null;
+
+    const unit = el.dataset.tmUnit || "%";
+    let pct = Number(el.dataset.tmValue || 62);
+    let dragging = false;
+
+    const stretchSpring = createSpring({
+      initial: 0,
+      stiffness: 240,
+      damping: 16,
+      onUpdate: (ox) => {
+        const sx = 1 + Math.min(0.08, Math.abs(ox) * 0.0025);
+        track.style.transform = `translateX(${(ox * 0.16).toFixed(1)}px) scaleX(${sx.toFixed(4)})`;
+      },
+    });
+
+    function paint() {
+      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+      pct = clamped;
+      if (fill) fill.style.transform = `scaleX(${(pct / 100).toFixed(3)})`;
+      if (thumb) thumb.style.left = `${pct}%`;
+      if (valNode) valNode.textContent = `${pct}${unit}`;
+      el.dispatchEvent(new CustomEvent("tm:elastic", { bubbles: true, detail: { value: pct } }));
+    }
+
+    function updateFromClientX(clientX) {
+      const rect = track.getBoundingClientRect();
+      if (!rect.width) return;
+      const raw = (clientX - rect.left) / rect.width;
+      if (raw < 0) {
+        pct = 0;
+        stretchSpring.set(Math.max(-32, raw * rect.width * 0.35));
+      } else if (raw > 1) {
+        pct = 100;
+        stretchSpring.set(Math.min(32, (raw - 1) * rect.width * 0.35));
+      } else {
+        pct = raw * 100;
+        stretchSpring.set(0);
+      }
+      paint();
+    }
+
+    track.setAttribute("tabindex", "0");
+    track.setAttribute("role", "slider");
+    track.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      track.setPointerCapture(e.pointerId);
+      updateFromClientX(e.clientX);
+    });
+    track.addEventListener("pointermove", (e) => {
+      if (dragging) updateFromClientX(e.clientX);
+    });
+    track.addEventListener("pointerup", () => { dragging = false; stretchSpring.set(0); });
+    track.addEventListener("pointercancel", () => { dragging = false; stretchSpring.set(0); });
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); pct += 5; paint(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); pct -= 5; paint(); }
+    });
+
+    paint();
+    el._tmElasticSlider = { set(v) { pct = Number(v); paint(); } };
+    return el._tmElasticSlider;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-79: 4-Segment Quota / Storage Allocation Capacity Meter
+     ------------------------------------------------------------------------ */
+  function createContextMeter(el) {
+    if (el._tmContextMeter) return el._tmContextMeter;
+    const segs = Array.from(el.querySelectorAll(".tm-cm-seg"));
+    const labelEl = el.querySelector(".tm-cm-label");
+    const totalEl = el.querySelector(".tm-cm-total");
+    const sum = segs.reduce((acc, s) => acc + Number(s.dataset.pct || 0), 0);
+
+    segs.forEach((seg) => {
+      seg.style.width = `${Number(seg.dataset.pct || 0)}%`;
+      if (seg.dataset.color) seg.style.backgroundColor = seg.dataset.color;
+      const show = () => {
+        if (labelEl) labelEl.textContent = `${seg.dataset.name || "區段"}：${seg.dataset.pct || 0}%`;
+      };
+      seg.addEventListener("pointerenter", show);
+      seg.addEventListener("focus", show);
+      seg.addEventListener("click", show);
+    });
+
+    if (totalEl) totalEl.textContent = `已用 ${sum}% / 100%`;
+    el._tmContextMeter = { total: sum };
+    return el._tmContextMeter;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-80: Horizontal Expandable Equipment Blade Cards
+     ------------------------------------------------------------------------ */
+  function createAccordionStrip(el) {
+    if (el._tmAccordionStrip) return el._tmAccordionStrip;
+    const blades = Array.from(el.querySelectorAll(".tm-as-blade"));
+
+    function select(idx) {
+      blades.forEach((b, i) => b.setAttribute("aria-expanded", i === idx ? "true" : "false"));
+      if (blades[idx]) {
+        el.dispatchEvent(new CustomEvent("tm:blade", {
+          bubbles: true,
+          detail: { index: idx, code: (blades[idx].querySelector(".tm-as-code") || blades[idx]).textContent.trim() },
+        }));
+      }
+    }
+
+    blades.forEach((b, i) => b.addEventListener("click", () => select(i)));
+    const initIdx = Math.max(0, blades.findIndex((b) => b.getAttribute("aria-expanded") === "true"));
+    if (blades.length) select(initIdx);
+
+    el._tmAccordionStrip = { select };
+    return el._tmAccordionStrip;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-81: Tri-State Idle / Running / Done Morphing Action Key
+     ------------------------------------------------------------------------ */
+  function createStatusBtn(el) {
+    if (el._tmStatusBtn) return el._tmStatusBtn;
+    const textEl = el.querySelector(".tm-sb-text");
+    const idleTxt = el.dataset.tmIdle || (textEl ? textEl.textContent.trim() : "執行同步");
+    const runTxt = el.dataset.tmRunning || "同步寫入中...";
+    const doneTxt = el.dataset.tmDone || "✓ 同步完成";
+    let timer1 = null;
+    let timer2 = null;
+
+    function run() {
+      if (el.dataset.state === "running") return;
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      el.dataset.state = "running";
+      if (textEl) textEl.textContent = runTxt;
+      timer1 = setTimeout(() => {
+        el.dataset.state = "done";
+        if (textEl) textEl.textContent = doneTxt;
+        el.dispatchEvent(new CustomEvent("tm:status-done", { bubbles: true }));
+        timer2 = setTimeout(() => {
+          el.dataset.state = "idle";
+          if (textEl) textEl.textContent = idleTxt;
+        }, 1800);
+      }, 900);
+    }
+
+    el.dataset.state = el.dataset.state || "idle";
+    el.addEventListener("click", run);
+    el._tmStatusBtn = { run };
+    return el._tmStatusBtn;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-82: 3x3 Industrial LED Scan-Matrix Activity Indicator
+     ------------------------------------------------------------------------ */
+  function createMatrixPulse(el) {
+    if (el._tmMatrixPulse) return el._tmMatrixPulse;
+    const grid = el.querySelector(".tm-mp-grid");
+    const label = el.querySelector(".tm-mp-label");
+    if (grid && !grid.children.length) {
+      const delays = [0, 110, 220, 110, 220, 330, 220, 330, 440];
+      delays.forEach((d) => {
+        const cell = document.createElement("span");
+        cell.className = "tm-mp-cell";
+        cell.style.setProperty("--tm-mp-d", `${d}ms`);
+        grid.appendChild(cell);
+      });
+    }
+
+    function setMode(mode) {
+      el.dataset.mode = mode;
+      if (label) {
+        if (mode === "paused") label.textContent = "PAUSED · 掃描待命";
+        else if (mode === "done") label.textContent = "LOCKED · 全部在線";
+        else label.textContent = "SCANNING · 輪詢 PLC 節點";
+      }
+    }
+
+    setMode(el.dataset.mode || "running");
+    el._tmMatrixPulse = { setMode };
+    return el._tmMatrixPulse;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-83: Directional Vertical-Rolling Delta Counter Badge
+     ------------------------------------------------------------------------ */
+  function createCountBadge(el) {
+    if (el._tmCountBadge) return el._tmCountBadge;
+    const numEl = el.querySelector(".tm-cb-num");
+    const highAt = Number(el.dataset.tmHigh || 5);
+    let value = Number(el.dataset.tmValue || 3);
+
+    function set(next) {
+      const target = Math.max(0, Number(next));
+      const dir = target >= value ? "is-up" : "is-down";
+      value = target;
+      el.classList.toggle("is-high", value >= highAt);
+      if (!numEl) return;
+      if (prefersReducedMotion()) {
+        numEl.textContent = String(value);
+      } else {
+        numEl.classList.add(dir);
+        setTimeout(() => {
+          numEl.textContent = String(value);
+          numEl.classList.remove("is-up", "is-down");
+        }, 120);
+      }
+      el.dispatchEvent(new CustomEvent("tm:count", { bubbles: true, detail: { value } }));
+    }
+
+    el.classList.toggle("is-high", value >= highAt);
+    if (numEl) numEl.textContent = String(value);
+    el._tmCountBadge = { set, step: (d) => set(value + d) };
+    return el._tmCountBadge;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-84: Perforated Tear-Off Receipt Confirmation Stub
+     ------------------------------------------------------------------------ */
+  function createTicketStub(el) {
+    if (el._tmTicketStub) return el._tmTicketStub;
+    const tearBtn = el.querySelector(".tm-ts-tear");
+    const labelEl = el.querySelector(".tm-ts-btn-lbl");
+    let torn = el.classList.contains("is-torn");
+
+    function toggle() {
+      torn = !torn;
+      el.classList.toggle("is-torn", torn);
+      if (tearBtn) tearBtn.setAttribute("aria-pressed", torn ? "true" : "false");
+      if (labelEl) labelEl.textContent = torn ? "✓ 已撕聯" : "簽收撕聯";
+      el.dispatchEvent(new CustomEvent("tm:ticket-tear", { bubbles: true, detail: { torn } }));
+    }
+
+    if (tearBtn) tearBtn.addEventListener("click", toggle);
+    el._tmTicketStub = { toggle };
+    return el._tmTicketStub;
+  }
+
   function init(root) {
     const scope = root || document;
     scope.querySelectorAll("[data-tm-odometer]").forEach(createOdometer);
@@ -3162,6 +3632,18 @@
     scope.querySelectorAll("[data-tm-waveform]").forEach(createWaveform);
     scope.querySelectorAll("[data-tm-currency-flow]").forEach(createCurrencyFlow);
     scope.querySelectorAll("[data-tm-avatar-pile]").forEach(createAvatarPile);
+    scope.querySelectorAll("[data-tm-folder-peek]").forEach(createFolderPeek);
+    scope.querySelectorAll("[data-tm-pin-list]").forEach(createPinList);
+    scope.querySelectorAll("[data-tm-exposure-ruler]").forEach(createExposureRuler);
+    scope.querySelectorAll("[data-tm-hover-rail]").forEach(createHoverRail);
+    scope.querySelectorAll("[data-tm-duration-dial]").forEach(createDurationDial);
+    scope.querySelectorAll("[data-tm-elastic-slider]").forEach(createElasticSlider);
+    scope.querySelectorAll("[data-tm-context-meter]").forEach(createContextMeter);
+    scope.querySelectorAll("[data-tm-accordion-strip]").forEach(createAccordionStrip);
+    scope.querySelectorAll("[data-tm-status-btn]").forEach(createStatusBtn);
+    scope.querySelectorAll("[data-tm-matrix-pulse]").forEach(createMatrixPulse);
+    scope.querySelectorAll("[data-tm-count-badge]").forEach(createCountBadge);
+    scope.querySelectorAll("[data-tm-ticket-stub]").forEach(createTicketStub);
   }
 
   return {
@@ -3239,5 +3721,17 @@
     createWaveform,
     createCurrencyFlow,
     createAvatarPile,
+    createFolderPeek,
+    createPinList,
+    createExposureRuler,
+    createHoverRail,
+    createDurationDial,
+    createElasticSlider,
+    createContextMeter,
+    createAccordionStrip,
+    createStatusBtn,
+    createMatrixPulse,
+    createCountBadge,
+    createTicketStub,
   };
 });

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>十二種實體工業與器物工藝互動 UI 風格</title>
+  <title>十八種實體工業與器物工藝互動 UI 風格</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -130,28 +130,96 @@
   <main>
     <div class="page-head">
       <div>
-        <h1>十二種實體工業與器物工藝互動 UI 風格</h1>
+        <h1>十八種實體工業與器物工藝互動 UI 風格</h1>
         <p class="lead">每一款皆具備專屬的物理回饋機構（Hover 讀數窗、進度尺與按鍵行程各不相同），且可直接點擊操作卡片內的按鈕與讀數槽。</p>
       </div>
       <div class="toolbar" role="toolbar" aria-label="預覽檢視切換">
         <button type="button" id="toggle-gray" aria-pressed="false">灰階結構檢視</button>
         <button type="button" id="toggle-single" aria-pressed="false">單欄放大</button>
-        <button type="button" data-filter="all" aria-pressed="true">全部 12 款</button>
-        <button type="button" data-filter="batch2" aria-pressed="false">新增 6 款 (07–12)</button>
-        <button type="button" data-filter="batch1" aria-pressed="false">前批 6 款 (01–06)</button>
-        <button type="button" data-filter="light" aria-pressed="false">淺色 8 款</button>
-        <button type="button" data-filter="dark" aria-pressed="false">深色 4 款</button>
+        <button type="button" data-filter="all" aria-pressed="true">全部 18 款</button>
+        <button type="button" data-filter="batch3" aria-pressed="false">最新 6 款 (13–18)</button>
+        <button type="button" data-filter="batch2" aria-pressed="false">中批 6 款 (07–12)</button>
+        <button type="button" data-filter="batch1" aria-pressed="false">首批 6 款 (01–06)</button>
+        <button type="button" data-filter="light" aria-pressed="false">淺色 11 款</button>
+        <button type="button" data-filter="dark" aria-pressed="false">深色 7 款</button>
       </div>
     </div>
 
     <p class="hint-bar">
-      <b>即時互動實測：</b>將滑鼠移過每款的<b>讀數格、主工項卡、進度刻度與兩顆按鍵</b>觀察各別物理行程；點擊<b>「填寫複測結果」</b>可動態推進燈條／翻頁牌／卡尺／電平錶至 100%，點擊<b>「檢視歷程」</b>可展開檢驗紀錄抽屜。
+      <b>即時互動實測：</b>將滑鼠移過每款的<b>讀數格、主工項卡、進度刻度與兩顆按鍵</b>觀察各別物理行程；點擊<b>「填寫複測結果」</b>可動態推進燈條／翻頁牌／卡尺／示波軌跡至 100%，點擊<b>「檢視歷程」</b>可展開檢驗紀錄抽屜。
     </p>
 
     <div class="gallery" id="gallery">
-      <!-- Batch 2: Newly generated 6 interactive craft styles (07-12) shown first -->
+      <!-- Batch 3: Newly added 6 tactile craft styles (13-18) shown first -->
+      <section class="style-card" data-tone="light" data-batch="batch3">
+        <div class="style-meta"><h2>13 博朗計算器 <span class="batch-tag">NEW</span></h2><code>braun-et66</code></div>
+        <ul class="grammar-tags">
+          <li>Dieter Rams 霧黑微點面板</li>
+          <li>內凹草綠計算機 LCD 讀數窗</li>
+          <li>芥末黃圓章＋色碼圓頂鍵帽</li>
+          <li>垂直下壓微動行程回饋</li>
+        </ul>
+        <div class="example" data-ui-style="braun-et66"></div>
+      </section>
+
+      <section class="style-card" data-tone="light" data-batch="batch3">
+        <div class="style-meta"><h2>14 孔版油印 <span class="batch-tag">NEW</span></h2><code>risograph-press</code></div>
+        <ul class="grammar-tags">
+          <li>群青鈷藍 × 朱砂紅雙色套印</li>
+          <li>網點礦物紙底＋斜紋刊頭</li>
+          <li>Hover 印版對位偏移實影</li>
+          <li>油墨壓印貼平按鍵回饋</li>
+        </ul>
+        <div class="example" data-ui-style="risograph-press"></div>
+      </section>
+
+      <section class="style-card" data-tone="light" data-batch="batch3">
+        <div class="style-meta"><h2>15 電子紙書 <span class="batch-tag">NEW</span></h2><code>eink-folio</code></div>
+        <ul class="grammar-tags">
+          <li>零眩光微膠囊電子墨水紙面</li>
+          <li>左側磁吸觸控筆實線書脊</li>
+          <li>Hover 雙階極速反白刷新</li>
+          <li>零陰影純高對比線稿秩序</li>
+        </ul>
+        <div class="example" data-ui-style="eink-folio"></div>
+      </section>
+
+      <section class="style-card" data-tone="dark" data-batch="batch3">
+        <div class="style-meta"><h2>16 輝光管台 <span class="batch-tag">NEW</span></h2><code>nixie-bench</code></div>
+        <ul class="grammar-tags">
+          <li>酚醛電木深棕機箱＋銅色邊框</li>
+          <li>IN-14 蜂巢金屬網陰極輝光管</li>
+          <li>鎢絲琥珀暖橘數字讀數窗</li>
+          <li>電木裙邊壓鍵沉穩下壓</li>
+        </ul>
+        <div class="example" data-ui-style="nixie-bench"></div>
+      </section>
+
+      <section class="style-card" data-tone="dark" data-batch="batch3">
+        <div class="style-meta"><h2>17 示波器座 <span class="batch-tag">NEW</span></h2><code>tek-oscilloscope</code></div>
+        <ul class="grammar-tags">
+          <li>Tektronix 藍灰烤漆鋼板外殼</li>
+          <li>10×8 刻度線螢光綠 CRT 螢幕</li>
+          <li>等距刻度分格掃描進度條</li>
+          <li>推拉式衰減量程開關按鍵</li>
+        </ul>
+        <div class="example" data-ui-style="tek-oscilloscope"></div>
+      </section>
+
+      <section class="style-card" data-tone="dark" data-batch="batch3">
+        <div class="style-meta"><h2>18 模組合成 <span class="batch-tag">NEW</span></h2><code>eurorack-patch</code></div>
+        <ul class="grammar-tags">
+          <li>3U 霧黑拉絲鋁機櫃導軌框</li>
+          <li>3.5mm 接線插孔環＋紅銅銘標</li>
+          <li>Hover 接孔外環放大亮銅圈</li>
+          <li>清脆短行程模組觸發按鍵</li>
+        </ul>
+        <div class="example" data-ui-style="eurorack-patch"></div>
+      </section>
+
+      <!-- Batch 2: Second 6 interactive craft styles (07-12) -->
       <section class="style-card" data-tone="dark" data-batch="batch2">
-        <div class="style-meta"><h2>07 航電撥桿 <span class="batch-tag">NEW</span></h2><code>avionics-cockpit</code></div>
+        <div class="style-meta"><h2>07 航電撥桿</h2><code>avionics-cockpit</code></div>
         <ul class="grammar-tags">
           <li>空巴灰藍座艙板＋DZUS 扣件</li>
           <li>Korry 上下雙層燈號窗</li>
@@ -162,7 +230,7 @@
       </section>
 
       <section class="style-card" data-tone="light" data-batch="batch2">
-        <div class="style-meta"><h2>08 銀行登摺 <span class="batch-tag">NEW</span></h2><code>passbook-ledger</code></div>
+        <div class="style-meta"><h2>08 銀行登摺</h2><code>passbook-ledger</code></div>
         <ul class="grammar-tags">
           <li>凹版防偽鈔券綠刊頭</li>
           <li>Hover 滾輪數字上翻里程窗</li>
@@ -173,7 +241,7 @@
       </section>
 
       <section class="style-card" data-tone="light" data-batch="batch2">
-        <div class="style-meta"><h2>09 游標卡尺 <span class="batch-tag">NEW</span></h2><code>mitutoyo-caliper</code></div>
+        <div class="style-meta"><h2>09 游標卡尺</h2><code>mitutoyo-caliper</code></div>
         <ul class="grammar-tags">
           <li>三豐拉絲不鏽鋼毫米主尺樑</li>
           <li>灰綠反射式正顯液晶滑塊</li>
@@ -184,7 +252,7 @@
       </section>
 
       <section class="style-card" data-tone="light" data-batch="batch2">
-        <div class="style-meta"><h2>10 真空螢光 <span class="batch-tag">NEW</span></h2><code>vfd-deck</code></div>
+        <div class="style-meta"><h2>10 真空螢光</h2><code>vfd-deck</code></div>
         <ul class="grammar-tags">
           <li>香檳鈦拉絲鋁面板</li>
           <li>燻黑壓克力青綠 VFD 螢光窗</li>
@@ -195,7 +263,7 @@
       </section>
 
       <section class="style-card" data-tone="light" data-batch="batch2">
-        <div class="style-meta"><h2>11 製圖藍晒 <span class="batch-tag">NEW</span></h2><code>diazo-drafting</code></div>
+        <div class="style-meta"><h2>11 製圖藍晒</h2><code>diazo-drafting</code></div>
         <ul class="grammar-tags">
           <li>ISO 建築圖框標題欄格線</li>
           <li>Hover 平行尺紅線導規滑動</li>
@@ -206,7 +274,7 @@
       </section>
 
       <section class="style-card" data-tone="dark" data-batch="batch2">
-        <div class="style-meta"><h2>12 深海耐壓艙 <span class="batch-tag">NEW</span></h2><code>bathysphere-brass</code></div>
+        <div class="style-meta"><h2>12 深海耐壓艙</h2><code>bathysphere-brass</code></div>
         <ul class="grammar-tags">
           <li>雙層耐壓鑄鐵框＋黃銅銘牌</li>
           <li>內凹琺瑯圓艙讀數錶井</li>
@@ -406,7 +474,7 @@
         }
         for (const card of cards) {
           if (mode === "all") card.hidden = false;
-          else if (mode === "batch1" || mode === "batch2") card.hidden = card.dataset.batch !== mode;
+          else if (mode === "batch1" || mode === "batch2" || mode === "batch3") card.hidden = card.dataset.batch !== mode;
           else card.hidden = card.dataset.tone !== mode;
         }
       });

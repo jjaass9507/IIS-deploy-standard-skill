@@ -1,5 +1,5 @@
 /*
- * Anti-AI-Slop UI v2 — Twelve Tactile Industrial & Physical Craft Design Systems
+ * Anti-AI-Slop UI v2 — Eighteen Tactile Industrial & Physical Craft Design Systems
  *
  * Every preset defines:
  *   1. WCAG AA (>= 4.5:1) verified color & typography tokens
@@ -447,6 +447,228 @@
   --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
   --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   13. 博朗計算器 braun-et66 (Light · Dieter Rams Matte Polymer & Dome Keycaps)
+   ========================================================================== */
+[data-ui-style="braun-et66"] {
+  --ui-canvas: #cfd3d6;
+  --ui-surface: #e9ecef;
+  --ui-surface-subtle: #dce0e4;
+  --ui-header: #222528;
+  --ui-header-ink: #eef1f2;
+  --ui-header-border: #111315;
+  --ui-ink: #1a1d20;
+  --ui-ink-secondary: #33383d;
+  --ui-muted: #4c535a;
+  --ui-line: #adb4bc;
+  --ui-line-strong: #222528;
+  --ui-action: #b5400e;
+  --ui-action-hover: #913209;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #1f7a44;
+  --ui-warn-bg: #faecc3;
+  --ui-warn-ink: #6a3d00;
+  --ui-warn-border: #cfa442;
+  --ui-alert-bg: #fce1e0;
+  --ui-alert-ink: #8f1a16;
+  --ui-alert-border: #d9918e;
+  --ui-lcd-bg: #243025;
+  --ui-lcd-ink: #d6ead3;
+  --ui-lcd-muted: #97b59a;
+  --ui-radius: 10px;
+  --ui-radius-sm: 4px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.015em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   14. 孔版油印 risograph-press (Light · 2-Color Cobalt & Vermilion Overprint)
+   ========================================================================== */
+[data-ui-style="risograph-press"] {
+  --ui-canvas: #e2e5e0;
+  --ui-surface: #f3f4ef;
+  --ui-surface-subtle: #e7eae4;
+  --ui-header: #15468c;
+  --ui-header-ink: #f5f7fa;
+  --ui-header-border: #0d2f61;
+  --ui-ink: #12233b;
+  --ui-ink-secondary: #273e5c;
+  --ui-muted: #435770;
+  --ui-line: #a7b8cc;
+  --ui-line-strong: #15468c;
+  --ui-action: #bf2618;
+  --ui-action-hover: #991c11;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #156e4b;
+  --ui-warn-bg: #fbecc2;
+  --ui-warn-ink: #693c00;
+  --ui-warn-border: #d4a84c;
+  --ui-alert-bg: #fcdedf;
+  --ui-alert-ink: #8f1717;
+  --ui-alert-border: #dc8f93;
+  --ui-radius: 2px;
+  --ui-radius-sm: 2px;
+  --ui-stroke: 1.5px;
+  --ui-space: 16px;
+  --ui-title-track: -0.02em;
+  --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   15. 電子紙書 eink-folio (Light · Glare-Free Electrophoretic Monograph)
+   ========================================================================== */
+[data-ui-style="eink-folio"] {
+  --ui-canvas: #dfe2e4;
+  --ui-surface: #f2f3f1;
+  --ui-surface-subtle: #e6e8e8;
+  --ui-header: #f2f3f1;
+  --ui-header-ink: #141618;
+  --ui-header-border: #141618;
+  --ui-ink: #141618;
+  --ui-ink-secondary: #2f3438;
+  --ui-muted: #4c5258;
+  --ui-line: #b4b9be;
+  --ui-line-strong: #141618;
+  --ui-action: #141618;
+  --ui-action-hover: #2d3238;
+  --ui-action-ink: #f5f6f4;
+  --ui-ok-dot: #1c6b42;
+  --ui-warn-bg: #f5ebd1;
+  --ui-warn-ink: #5e3800;
+  --ui-warn-border: #b89855;
+  --ui-alert-bg: #f6dfdf;
+  --ui-alert-ink: #861818;
+  --ui-alert-border: #c28080;
+  --ui-radius: 2px;
+  --ui-radius-sm: 2px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.02em;
+  --ui-font: "Atkinson Hyperlegible Next", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Atkinson Hyperlegible Next", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   16. 輝光管台 nixie-bench (Dark · Phenolic Bakelite & IN-14 Nixie Cathodes)
+   ========================================================================== */
+[data-ui-style="nixie-bench"] {
+  --ui-canvas: #120f0d;
+  --ui-surface: #1d1815;
+  --ui-surface-subtle: #16120f;
+  --ui-header: #14100d;
+  --ui-header-ink: #f5e6d3;
+  --ui-header-border: #4a3726;
+  --ui-ink: #f5e6d3;
+  --ui-ink-secondary: #d4bea6;
+  --ui-muted: #aa9580;
+  --ui-line: #3c2f25;
+  --ui-line-strong: #e08222;
+  --ui-action: #e08222;
+  --ui-action-hover: #ee9436;
+  --ui-action-ink: #170e04;
+  --ui-ok-dot: #56c278;
+  --ui-warn-bg: #38260e;
+  --ui-warn-ink: #f7ca74;
+  --ui-warn-border: #825d22;
+  --ui-alert-bg: #401815;
+  --ui-alert-ink: #ffa49c;
+  --ui-alert-border: #8c3730;
+  --ui-lcd-bg: #110b06;
+  --ui-lcd-ink: #ffad42;
+  --ui-lcd-muted: #c98846;
+  --ui-radius: 8px;
+  --ui-radius-sm: 4px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.015em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   17. 示波器座 tek-oscilloscope (Dark · Tektronix Enamel & Phosphor Graticule)
+   ========================================================================== */
+[data-ui-style="tek-oscilloscope"] {
+  --ui-canvas: #17212b;
+  --ui-surface: #202e3b;
+  --ui-surface-subtle: #192530;
+  --ui-header: #16202a;
+  --ui-header-ink: #e6f0f7;
+  --ui-header-border: #3a5063;
+  --ui-ink: #e6f0f7;
+  --ui-ink-secondary: #b8cddc;
+  --ui-muted: #90a8ba;
+  --ui-line: #34495c;
+  --ui-line-strong: #7cf2b8;
+  --ui-action: #299e6b;
+  --ui-action-hover: #35b57d;
+  --ui-action-ink: #071c12;
+  --ui-ok-dot: #4de09c;
+  --ui-warn-bg: #362912;
+  --ui-warn-ink: #f5cb75;
+  --ui-warn-border: #7d5f26;
+  --ui-alert-bg: #3f1b1d;
+  --ui-alert-ink: #ffa3a6;
+  --ui-alert-border: #8c393e;
+  --ui-lcd-bg: #0c1e18;
+  --ui-lcd-ink: #7cf2b8;
+  --ui-lcd-muted: #69b892;
+  --ui-radius: 7px;
+  --ui-radius-sm: 3px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.01em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   18. 模組合成 eurorack-patch (Dark · 3U Brushed Aluminum & Copper Patch Jacks)
+   ========================================================================== */
+[data-ui-style="eurorack-patch"] {
+  --ui-canvas: #121417;
+  --ui-surface: #1c2024;
+  --ui-surface-subtle: #15181c;
+  --ui-header: #13161a;
+  --ui-header-ink: #eef1f4;
+  --ui-header-border: #343b42;
+  --ui-ink: #eef1f4;
+  --ui-ink-secondary: #c1c8cf;
+  --ui-muted: #959ea8;
+  --ui-line: #323840;
+  --ui-line-strong: #d97724;
+  --ui-action: #d97724;
+  --ui-action-hover: #ea8834;
+  --ui-action-ink: #160d04;
+  --ui-ok-dot: #3ec481;
+  --ui-warn-bg: #362810;
+  --ui-warn-ink: #f5c870;
+  --ui-warn-border: #7d5b20;
+  --ui-alert-bg: #3f1a1a;
+  --ui-alert-ink: #ffa3a3;
+  --ui-alert-border: #8c3737;
+  --ui-lcd-bg: #0d1013;
+  --ui-lcd-ink: #e4edf5;
+  --ui-lcd-muted: #8e9ca8;
+  --ui-radius: 4px;
+  --ui-radius-sm: 3px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.02em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
 }
 
 /* ==========================================================================
@@ -1900,6 +2122,497 @@
 [data-ui-style="bathysphere-brass"] .ui-btn-ghost:active,
 [data-ui-style="bathysphere-brass"] .ui-btn-primary:active {
   transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   13. braun-et66 — Dieter Rams Matte Bezel, Green LCD & Color-Dot Dome Keys
+   ========================================================================== */
+[data-ui-style="braun-et66"] .ui-sheet {
+  border: 2px solid #222528;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 18px -10px rgba(20, 24, 28, 0.35);
+  overflow: hidden;
+}
+[data-ui-style="braun-et66"] .ui-head {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 6px 6px, #222528;
+  border-bottom: 3px solid #141618;
+}
+[data-ui-style="braun-et66"] .ui-code {
+  background: #d9a01c;
+  color: #1a1d20;
+  border-color: #d9a01c;
+  border-radius: 50%;
+  padding: 0.16rem 0.44rem;
+}
+/* Recessed ET66 sage-green calculator LCD readout window */
+[data-ui-style="braun-et66"] .ui-telemetry {
+  gap: 0.45rem;
+  padding: 0.6rem var(--ui-space);
+  background: #2c3136;
+  border-bottom: 2px solid #1c2024;
+}
+[data-ui-style="braun-et66"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  border: 1px solid #141c15;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+[data-ui-style="braun-et66"] .ui-telemetry-label { color: var(--ui-lcd-muted); }
+[data-ui-style="braun-et66"] .ui-telemetry-val { color: var(--ui-lcd-ink); }
+[data-ui-style="braun-et66"] .ui-telemetry-cell:hover {
+  background: #2f3f30;
+  border-color: #d9a01c;
+}
+[data-ui-style="braun-et66"] .ui-record-primary {
+  background: #f5f7f8;
+  border: 1px solid #adb4bc;
+  border-left: 4px solid #1f7a44;
+}
+[data-ui-style="braun-et66"] .ui-progress {
+  height: 0.52rem;
+  background: #cdd3d9;
+  border: 1px solid #7e8790;
+  border-radius: 3px;
+}
+[data-ui-style="braun-et66"] .ui-progress-bar {
+  background: #1f7a44;
+}
+/* Tactile dome keycaps with Braun color-coded dot indicators */
+[data-ui-style="braun-et66"] .ui-btn-ghost {
+  background: #3a4046;
+  color: #f2f4f6;
+  border: 1px solid #1c2024;
+  border-radius: 8px;
+  box-shadow: 0 3px 0 #181b1e, inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+[data-ui-style="braun-et66"] .ui-btn-primary {
+  border: 1px solid #6e2405;
+  border-radius: 8px;
+  box-shadow: 0 3px 0 #5e1f04, inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+[data-ui-style="braun-et66"] .ui-btn-ghost:hover {
+  background: #474e55;
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #181b1e;
+}
+[data-ui-style="braun-et66"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #5e1f04;
+}
+[data-ui-style="braun-et66"] .ui-btn-ghost:active,
+[data-ui-style="braun-et66"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #181b1e;
+}
+
+/* ==========================================================================
+   14. risograph-press — Cobalt & Vermilion 2-Color Plate Registration Sheet
+   ========================================================================== */
+[data-ui-style="risograph-press"] .ui-sheet {
+  border: 2px solid #15468c;
+  box-shadow: 3px 3px 0 rgba(191, 38, 24, 0.24);
+  background: radial-gradient(circle, rgba(21, 70, 140, 0.05) 1px, transparent 1px) 0 0 / 8px 8px, var(--ui-surface);
+}
+[data-ui-style="risograph-press"] .ui-head {
+  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 0 4px, transparent 4px 8px), #15468c;
+  border-bottom: 2px solid #bf2618;
+}
+[data-ui-style="risograph-press"] .ui-code {
+  background: #f3f4ef;
+  color: #15468c;
+  border: 1.5px solid #f3f4ef;
+}
+/* 2-color overprint registration cells */
+[data-ui-style="risograph-press"] .ui-telemetry {
+  background: #15468c;
+  gap: 1.5px;
+  border-bottom: 2px solid #15468c;
+}
+[data-ui-style="risograph-press"] .ui-telemetry-cell {
+  background: #f3f4ef;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+[data-ui-style="risograph-press"] .ui-telemetry-cell:hover {
+  background: #ffffff;
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 2px 2px 0 rgba(191, 38, 24, 0.35);
+}
+[data-ui-style="risograph-press"] .ui-record-primary {
+  background: #ffffff;
+  border: 1.5px solid #15468c;
+  border-left: 5px solid #bf2618;
+}
+[data-ui-style="risograph-press"] .ui-record-primary:hover {
+  transform: translate(-2px, -1px);
+  box-shadow: 2px 2px 0 rgba(21, 70, 140, 0.28);
+}
+[data-ui-style="risograph-press"] .ui-progress {
+  height: 0.56rem;
+  background: #e4e8e2;
+  border: 1.5px solid #15468c;
+}
+[data-ui-style="risograph-press"] .ui-progress-bar {
+  background: repeating-linear-gradient(90deg, #bf2618 0 10px, #d93c2e 10px 12px);
+}
+[data-ui-style="risograph-press"] .ui-btn-ghost {
+  background: #f3f4ef;
+  color: #15468c;
+  border: 1.5px solid #15468c;
+  box-shadow: 2px 2px 0 rgba(21, 70, 140, 0.26);
+}
+[data-ui-style="risograph-press"] .ui-btn-primary {
+  border: 1.5px solid #8a160c;
+  box-shadow: 2px 2px 0 rgba(21, 70, 140, 0.42);
+}
+[data-ui-style="risograph-press"] .ui-btn-ghost:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 rgba(191, 38, 24, 0.32);
+}
+[data-ui-style="risograph-press"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 rgba(21, 70, 140, 0.5);
+}
+[data-ui-style="risograph-press"] .ui-btn-ghost:active,
+[data-ui-style="risograph-press"] .ui-btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   15. eink-folio — Electrophoretic Paper Flash Inversion & Stylus Rail
+   ========================================================================== */
+[data-ui-style="eink-folio"] .ui-sheet {
+  border: 1.5px solid #141618;
+  border-left: 7px solid #141618;
+  box-shadow: none;
+}
+[data-ui-style="eink-folio"] .ui-head {
+  border-bottom: 2px solid #141618;
+}
+[data-ui-style="eink-folio"] .ui-code {
+  background: #141618;
+  color: #f2f3f1;
+  border-color: #141618;
+}
+/* Instant high-contrast E-Ink polarity inversion on hover */
+[data-ui-style="eink-folio"] .ui-telemetry {
+  background: #141618;
+  gap: 1px;
+  border-bottom: 1.5px solid #141618;
+}
+[data-ui-style="eink-folio"] .ui-telemetry-cell {
+  background: #f2f3f1;
+  transition: background-color 0.08s steps(2), color 0.08s steps(2);
+}
+[data-ui-style="eink-folio"] .ui-telemetry-cell:hover {
+  background: #141618;
+  color: #f2f3f1;
+}
+[data-ui-style="eink-folio"] .ui-telemetry-cell:hover .ui-telemetry-label,
+[data-ui-style="eink-folio"] .ui-telemetry-cell:hover .ui-telemetry-val {
+  color: #f2f3f1;
+}
+[data-ui-style="eink-folio"] .ui-record-primary {
+  background: #f2f3f1;
+  border: 1px solid #141618;
+  border-left: 4px solid #141618;
+}
+[data-ui-style="eink-folio"] .ui-record-primary:hover {
+  background: #e6e8e8;
+}
+[data-ui-style="eink-folio"] .ui-progress {
+  height: 0.48rem;
+  background: #f2f3f1;
+  border: 1.5px solid #141618;
+}
+[data-ui-style="eink-folio"] .ui-progress-bar {
+  background: #141618;
+}
+[data-ui-style="eink-folio"] .ui-btn-ghost {
+  background: #f2f3f1;
+  color: #141618;
+  border: 1.5px solid #141618;
+  transition: background-color 0.08s steps(2), color 0.08s steps(2);
+}
+[data-ui-style="eink-folio"] .ui-btn-primary {
+  border: 1.5px solid #141618;
+  transition: background-color 0.08s steps(2), color 0.08s steps(2);
+}
+[data-ui-style="eink-folio"] .ui-btn-ghost:hover {
+  background: #141618;
+  color: #f2f3f1;
+}
+[data-ui-style="eink-folio"] .ui-btn-primary:hover {
+  background: #f2f3f1;
+  color: #141618;
+}
+[data-ui-style="eink-folio"] .ui-btn-ghost:active,
+[data-ui-style="eink-folio"] .ui-btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   16. nixie-bench — Phenolic Bakelite Chassis & IN-14 Mesh Cathode Tubes
+   ========================================================================== */
+[data-ui-style="nixie-bench"] .ui-sheet {
+  border: 2px solid #4a3726;
+  box-shadow: inset 0 1px 0 rgba(255, 210, 150, 0.1), 0 10px 22px -8px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+[data-ui-style="nixie-bench"] .ui-head {
+  background: linear-gradient(180deg, #241c17 0%, #14100d 100%);
+  border-bottom: 2px solid #63482e;
+}
+[data-ui-style="nixie-bench"] .ui-code {
+  background: #24170a;
+  color: #ffad42;
+  border: 1px solid #9e6528;
+}
+/* Glass Nixie tube readout windows with fine anode mesh overlay */
+[data-ui-style="nixie-bench"] .ui-telemetry {
+  gap: 0.55rem;
+  padding: 0.62rem var(--ui-space);
+  background: #15110e;
+  border-bottom: 1px solid #3c2f25;
+}
+[data-ui-style="nixie-bench"] .ui-telemetry-cell {
+  background:
+    repeating-linear-gradient(60deg, rgba(255, 173, 66, 0.06) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-60deg, rgba(255, 173, 66, 0.06) 0 1px, transparent 1px 5px),
+    var(--ui-lcd-bg);
+  border: 1.5px solid #593e24;
+  border-radius: 10px 10px 4px 4px;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85);
+}
+[data-ui-style="nixie-bench"] .ui-telemetry-label { color: var(--ui-lcd-muted); }
+[data-ui-style="nixie-bench"] .ui-telemetry-val { color: var(--ui-lcd-ink); }
+[data-ui-style="nixie-bench"] .ui-telemetry-cell:hover {
+  border-color: #e08222;
+  background-color: #1c1108;
+  transform: translateY(-1px);
+}
+[data-ui-style="nixie-bench"] .ui-record-primary {
+  background: #16110e;
+  border: 1px solid #3c2f25;
+  border-left: 4px solid #e08222;
+}
+[data-ui-style="nixie-bench"] .ui-progress {
+  height: 0.62rem;
+  background: #100b07;
+  border: 1px solid #5c432b;
+  border-radius: 3px;
+}
+[data-ui-style="nixie-bench"] .ui-progress-bar {
+  background: repeating-linear-gradient(90deg, #e08222 0 9px, #1a1008 9px 11px);
+}
+/* Bakelite skirted push buttons */
+[data-ui-style="nixie-bench"] .ui-btn-ghost {
+  background: #28201a;
+  border: 1.5px solid #5c4530;
+  box-shadow: 0 3px 0 #0d0907;
+  transform: translateY(-1px);
+}
+[data-ui-style="nixie-bench"] .ui-btn-primary {
+  border: 1.5px solid #ffca7a;
+  box-shadow: 0 3px 0 #593008;
+  transform: translateY(-1px);
+}
+[data-ui-style="nixie-bench"] .ui-btn-ghost:hover {
+  border-color: #e08222;
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #0d0907;
+}
+[data-ui-style="nixie-bench"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #593008;
+}
+[data-ui-style="nixie-bench"] .ui-btn-ghost:active,
+[data-ui-style="nixie-bench"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   17. tek-oscilloscope — Tektronix Enamel Steel & 10x8 Phosphor Graticule
+   ========================================================================== */
+[data-ui-style="tek-oscilloscope"] .ui-sheet {
+  border: 2px solid #445e75;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 22px -10px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+[data-ui-style="tek-oscilloscope"] .ui-head {
+  background: linear-gradient(180deg, #253647 0%, #192531 100%);
+  border-bottom: 2px solid #445e75;
+}
+[data-ui-style="tek-oscilloscope"] .ui-code {
+  background: #0c1e18;
+  color: #7cf2b8;
+  border: 1px solid #358a64;
+}
+/* CRT Graticule division-grid scope readouts */
+[data-ui-style="tek-oscilloscope"] .ui-telemetry {
+  gap: 0.5rem;
+  padding: 0.6rem var(--ui-space);
+  background: #18232e;
+  border-bottom: 1px solid #34495c;
+}
+[data-ui-style="tek-oscilloscope"] .ui-telemetry-cell {
+  background:
+    linear-gradient(90deg, rgba(124, 242, 184, 0.08) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(0deg, rgba(124, 242, 184, 0.08) 1px, transparent 1px) 0 0 / 16px 16px,
+    var(--ui-lcd-bg);
+  border: 1.5px solid #2b5446;
+  border-radius: 5px;
+  box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.78);
+}
+[data-ui-style="tek-oscilloscope"] .ui-telemetry-label { color: var(--ui-lcd-muted); }
+[data-ui-style="tek-oscilloscope"] .ui-telemetry-val { color: var(--ui-lcd-ink); }
+[data-ui-style="tek-oscilloscope"] .ui-telemetry-cell:hover {
+  border-color: #7cf2b8;
+  background-color: #102b22;
+}
+[data-ui-style="tek-oscilloscope"] .ui-record-primary {
+  background: #17232e;
+  border: 1px solid #3a5268;
+  border-left: 4px solid #299e6b;
+}
+[data-ui-style="tek-oscilloscope"] .ui-progress {
+  height: 0.62rem;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 19%, rgba(124, 242, 184, 0.22) 19% 20%),
+    #0c1e18;
+  border: 1px solid #2f6b53;
+}
+[data-ui-style="tek-oscilloscope"] .ui-progress-bar {
+  background: #4de09c;
+}
+/* Tektronix push-pull attenuation switch keys */
+[data-ui-style="tek-oscilloscope"] .ui-btn-ghost {
+  background: #273847;
+  border: 1.5px solid #53708a;
+  box-shadow: 0 3px 0 #101820;
+  transform: translateY(-1px);
+}
+[data-ui-style="tek-oscilloscope"] .ui-btn-primary {
+  border: 1.5px solid #7cf2b8;
+  box-shadow: 0 3px 0 #0a3623;
+  transform: translateY(-1px);
+}
+[data-ui-style="tek-oscilloscope"] .ui-btn-ghost:hover {
+  border-color: #7cf2b8;
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #101820;
+}
+[data-ui-style="tek-oscilloscope"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #0a3623;
+}
+[data-ui-style="tek-oscilloscope"] .ui-btn-ghost:active,
+[data-ui-style="tek-oscilloscope"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   18. eurorack-patch — 3U Brushed Matte Aluminum & Copper Patch Jack Matrix
+   ========================================================================== */
+[data-ui-style="eurorack-patch"] .ui-sheet {
+  border: 1.5px solid #3c444d;
+  border-top: 4px solid #343b42;
+  border-bottom: 4px solid #343b42;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 20px -10px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+[data-ui-style="eurorack-patch"] .ui-head {
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 5px), #13161a;
+  border-bottom: 1.5px solid #3c444d;
+}
+[data-ui-style="eurorack-patch"] .ui-code {
+  background: #d97724;
+  color: #160d04;
+  border-color: #d97724;
+  font-weight: 800;
+}
+/* Modular patch-bay telemetry slots with 3.5mm jack ring accent */
+[data-ui-style="eurorack-patch"] .ui-telemetry {
+  gap: 0.5rem;
+  padding: 0.62rem var(--ui-space);
+  background: #14171b;
+  border-bottom: 1px solid #323840;
+}
+[data-ui-style="eurorack-patch"] .ui-telemetry-cell {
+  position: relative;
+  background: var(--ui-lcd-bg);
+  border: 1.5px solid #3a424a;
+  border-radius: 3px;
+  padding-right: 1.7rem;
+}
+[data-ui-style="eurorack-patch"] .ui-telemetry-cell::after {
+  content: "";
+  position: absolute;
+  right: 0.55rem;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  border: 2px solid #7d8791;
+  background: #07090b;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+[data-ui-style="eurorack-patch"] .ui-telemetry-label { color: var(--ui-lcd-muted); }
+[data-ui-style="eurorack-patch"] .ui-telemetry-val { color: var(--ui-lcd-ink); }
+[data-ui-style="eurorack-patch"] .ui-telemetry-cell:hover {
+  border-color: #d97724;
+}
+[data-ui-style="eurorack-patch"] .ui-telemetry-cell:hover::after {
+  border-color: #d97724;
+  transform: scale(1.16);
+}
+[data-ui-style="eurorack-patch"] .ui-record-primary {
+  background: #15181c;
+  border: 1px solid #343b42;
+  border-left: 4px solid #d97724;
+}
+[data-ui-style="eurorack-patch"] .ui-progress {
+  height: 0.58rem;
+  background: #0d1013;
+  border: 1px solid #404852;
+}
+[data-ui-style="eurorack-patch"] .ui-progress-bar {
+  background: repeating-linear-gradient(90deg, #d97724 0 12px, #160d04 12px 14px);
+}
+/* Snap-action modular trigger keys */
+[data-ui-style="eurorack-patch"] .ui-btn-ghost {
+  background: #22272c;
+  border: 1.5px solid #535c66;
+  box-shadow: 0 3px 0 #0a0c0e;
+  transform: translateY(-1px);
+}
+[data-ui-style="eurorack-patch"] .ui-btn-primary {
+  border: 1.5px solid #f5a65b;
+  box-shadow: 0 3px 0 #592e08;
+  transform: translateY(-1px);
+}
+[data-ui-style="eurorack-patch"] .ui-btn-ghost:hover {
+  border-color: #d97724;
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #0a0c0e;
+}
+[data-ui-style="eurorack-patch"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #592e08;
+}
+[data-ui-style="eurorack-patch"] .ui-btn-ghost:active,
+[data-ui-style="eurorack-patch"] .ui-btn-primary:active {
+  transform: translateY(2px);
   box-shadow: none;
 }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>七十二款實體與工藝微互動素材庫 (Tactile Motion Library)</title>
+  <title>八十四款實體與工藝微互動素材庫 (Tactile Motion Library)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -94,8 +94,8 @@
   <main>
     <div class="top-bar">
       <div>
-        <h1>七十二款實體與工藝微互動素材庫</h1>
-        <p class="sub">零框架依賴（Vanilla CSS + JS），涵蓋 12 大功能領域共 72 款可獨立抽取的實體、光學檢視、卡片工作台與字體訊號零件（含彈簧物理引擎 <code>TactileMotion.createSpring</code> 與 FLIP 重排）。製作平台時請依功能需求挑選必要的 0–2 款使用，不堆砌多餘動畫。完整規格見 <a href="../references/tactile-motion.md" style="color: var(--ui-action);">tactile-motion.md</a>。</p>
+        <h1>八十四款實體與工藝微互動素材庫</h1>
+        <p class="sub">零框架依賴（Vanilla CSS + JS），涵蓋 14 大功能領域共 84 款可獨立抽取的實體、光學檢視、物理滑尺與配額單據零件，並可即時切換 18 種實體機殼風格預覽。製作平台時請依功能需求挑選必要的 0–2 款使用，不堆砌多餘動畫。完整規格見 <a href="../references/tactile-motion.md" style="color: var(--ui-action);">tactile-motion.md</a>。</p>
       </div>
       <div class="controls">
         <select id="preset-select" aria-label="切換機殼風格">
@@ -111,13 +111,21 @@
           <option value="vfd-deck">10 真空螢光</option>
           <option value="diazo-drafting">11 製圖藍晒</option>
           <option value="bathysphere-brass">12 深海耐壓艙</option>
+          <option value="braun-et66">13 博朗計算器</option>
+          <option value="risograph-press">14 孔版油印</option>
+          <option value="eink-folio">15 電子紙書</option>
+          <option value="nixie-bench">16 輝光管台</option>
+          <option value="tek-oscilloscope">17 示波器座</option>
+          <option value="eurorack-patch">18 模組合成</option>
         </select>
       </div>
     </div>
 
     <div class="cat-bar" role="group" aria-label="依功能分類篩選元件">
-      <button type="button" class="filter-btn" data-cat-filter="all" aria-pressed="true">全部 72 款</button>
-      <button type="button" class="filter-btn" data-cat-filter="latest" aria-pressed="false">最新 12 款 (TM-61–72)</button>
+      <button type="button" class="filter-btn" data-cat-filter="all" aria-pressed="true">全部 84 款</button>
+      <button type="button" class="filter-btn" data-cat-filter="latest" aria-pressed="false">最新 12 款 (TM-73–84)</button>
+      <button type="button" class="filter-btn" data-cat-filter="tactile" aria-pressed="false">物理滑尺 (6)</button>
+      <button type="button" class="filter-btn" data-cat-filter="ledger" aria-pressed="false">配額單據 (6)</button>
       <button type="button" class="filter-btn" data-cat-filter="desk" aria-pressed="false">卡片工作台 (6)</button>
       <button type="button" class="filter-btn" data-cat-filter="craft" aria-pressed="false">排版訊號 (6)</button>
       <button type="button" class="filter-btn" data-cat-filter="visual" aria-pressed="false">圖表拓樸 (6)</button>
@@ -133,10 +141,232 @@
     </div>
 
     <div class="grid">
-      <!-- ==================== LATEST 12 WIDGETS (TM-61 ~ TM-72) ==================== -->
-      <section class="module ui-sheet" data-cat="desk" data-is-latest="true">
+      <!-- ==================== LATEST 12 WIDGETS (TM-73 ~ TM-84) ==================== -->
+      <section class="module ui-sheet" data-cat="tactile" data-is-latest="true">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-61</span><h3>實體工單檔案疊翻卡</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-73</span><h3>3D 實體檔案夾扇開檢視</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-folder-peek</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">靈感源自 SmoothUI Folder Reveal × React Bits Folder：移入或點擊檔案夾，封面做 3D 傾角掀開並扇出內部三份工單附件。</p>
+          <div class="stage" style="justify-content:center;">
+            <button type="button" class="tm-folder-peek" id="demo-folder" data-tm-folder-peek aria-label="展開 K8-2F 驗收附件夾">
+              <span class="tm-fp-back" aria-hidden="true"></span>
+              <span class="tm-fp-sheet" data-sheet="0">HEPA.csv</span>
+              <span class="tm-fp-sheet" data-sheet="1">PRESS.pdf</span>
+              <span class="tm-fp-sheet" data-sheet="2">SIGN.jpg</span>
+              <span class="tm-fp-front">K8-2F 附件<br>3 份檔案</span>
+            </button>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>3D Fan-Out Archive Folder</span><span class="status-note" id="folder-out">移入預覽 / 點擊鎖定展開</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="tactile" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-74</span><h3>釘選置頂 FLIP 物理清單</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-pin-list</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">靈感源自 Animate UI Pin List：點擊任一項目右側「釘選」，該列即以 FLIP 物理滑移升至清單最頂端。</p>
+          <div class="tm-pin-list" data-tm-pin-list>
+            <div class="tm-pl-item is-pinned" data-label="MAU-04 壓差警戒"><span>MAU-04 壓差警戒</span><button type="button" class="tm-pl-btn" aria-pressed="true">已釘選</button></div>
+            <div class="tm-pl-item" data-label="CH-01 冰水主機月檢"><span>CH-01 冰水主機月檢</span><button type="button" class="tm-pl-btn" aria-pressed="false">釘選</button></div>
+            <div class="tm-pl-item" data-label="TR-01 變壓器紅外線"><span>TR-01 變壓器紅外線</span><button type="button" class="tm-pl-btn" aria-pressed="false">釘選</button></div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>FLIP Pin-to-Top List</span><span class="status-note">點擊切換置頂順暢位移</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="tactile" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-75</span><h3>相機 EV 曝光補償刻度滑尺</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-exposure-ruler</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">靈感源自 SmoothUI Exposure Slider × 徠卡曝光盤：中央紅色準線固定，左右拖曳下方內凹刻度尺本身校正偏差值。</p>
+          <div class="tm-exposure-ruler" data-tm-exposure-ruler data-tm-min="-2" data-tm-max="2" data-tm-step="0.2" data-tm-value="0.4" data-tm-unit=" Pa">
+            <div class="tm-ev-head"><span>感測器零點補償校正</span><span class="tm-ev-val">+0.4 Pa</span></div>
+            <div class="tm-ev-window" aria-label="零點補償刻度尺">
+              <div class="tm-ev-needle" aria-hidden="true"></div>
+              <div class="tm-ev-scale" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Sliding Vernier EV Scale</span><span class="status-note">左右拖曳刻度窗或方向鍵微調</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="tactile" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-76</span><h3>流體游標跟隨高亮導覽列</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-hover-rail</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">靈感源自 SmoothUI Fluid Hover Highlight：共用單一 GPU 滑塊，游標在選項間滑過時即時跟隨、移開後回到當前選中項。</p>
+          <div class="stage" style="justify-content:center;">
+            <nav class="tm-hover-rail" id="demo-hr" data-tm-hover-rail aria-label="檢視模式導覽列">
+              <button type="button" class="tm-hr-item" aria-current="true">即時監控</button>
+              <button type="button" class="tm-hr-item">歷史趨勢</button>
+              <button type="button" class="tm-hr-item">保養排程</button>
+              <button type="button" class="tm-hr-item">異常稽核</button>
+            </nav>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Shared GPU Hover Pill</span><span class="status-note" id="hr-out">目前：即時監控</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="tactile" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-77</span><h3>機械定時器時長快選列</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-duration-dial</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">靈感源自 SmoothUI Duration Picker：維護靜音或停機窗口快速定時器，切換檔位即刻換算預計復歸時間。</p>
+          <div class="tm-duration-dial" data-tm-duration-dial>
+            <div class="tm-dur-keys" role="group" aria-label="維護窗口時長">
+              <button type="button" class="tm-dur-btn" data-min="5">5m</button>
+              <button type="button" class="tm-dur-btn" data-min="15" aria-pressed="true">15m</button>
+              <button type="button" class="tm-dur-btn" data-min="30">30m</button>
+              <button type="button" class="tm-dur-btn" data-min="60">1h</button>
+              <button type="button" class="tm-dur-btn" data-min="240">4h</button>
+            </div>
+            <div class="tm-dur-readout"><span class="tm-dur-val">時長：15m</span><span class="tm-dur-end">預計復歸 --:--</span></div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Mechanical Duration Presets</span><span class="status-note">告警維護靜音窗口設定</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="tactile" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-78</span><h3>彈性過拉阻尼物理滑桿</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-elastic-slider</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">靈感源自 React Bits Elastic Slider：拖曳超過 0% 或 100% 邊界時軌道隨 <code>createSpring</code> 彈性微拉，鬆手物理回彈。</p>
+          <div class="tm-elastic-slider" data-tm-elastic-slider data-tm-value="64" data-tm-unit="%">
+            <div class="tm-es-head"><span>冰水閥門目標開度</span><span class="tm-es-val">64%</span></div>
+            <div class="tm-es-track" aria-label="彈性物理滑桿">
+              <div class="tm-es-fill"></div>
+              <div class="tm-es-thumb"></div>
+            </div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Spring Over-Drag Slider</span><span class="status-note">試著拖過左右兩端體驗回彈</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="ledger" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-79</span><h3>四段分色容量／配額尺</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-context-meter</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">靈感源自 SmoothUI Context Meter × Origin UI Meter：多段容量配額比例條，移入或點擊各段聚焦並降噪其餘區段。</p>
+          <div class="tm-context-meter" data-tm-context-meter>
+            <div class="tm-cm-bar">
+              <button type="button" class="tm-cm-seg" data-name="即時遙測 DB" data-pct="38" data-color="#1b4d89" aria-label="即時遙測 38%"></button>
+              <button type="button" class="tm-cm-seg" data-name="檢驗照片附件" data-pct="26" data-color="#1e5f45" aria-label="照片附件 26%"></button>
+              <button type="button" class="tm-cm-seg" data-name="稽核備份檔" data-pct="18" data-color="#9a6510" aria-label="稽核備份 18%"></button>
+              <button type="button" class="tm-cm-seg" data-name="暫存佇列" data-pct="9" data-color="#b83514" aria-label="暫存佇列 9%"></button>
+            </div>
+            <div class="tm-cm-readout"><span class="tm-cm-label">移入任一色段檢視占比</span><span class="tm-cm-total">已用 91% / 100%</span></div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>4-Segment Allocation Meter</span><span class="status-note">儲存空間／Token 配額總覽</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="ledger" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-80</span><h3>橫向摺頁伸縮設備銘牌卡</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-accordion-strip</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">靈感源自 SmoothUI Expandable Cards：4 條設備葉片橫向並排，點擊任一銘牌平滑展寬顯示詳細讀值，其餘自動收窄。</p>
+          <div class="tm-accordion-strip" data-tm-accordion-strip>
+            <button type="button" class="tm-as-blade" aria-expanded="true"><span class="tm-as-code">CH-01</span><span class="tm-as-detail">冰水主機 · 72%<br>出水 7.1°C · 正常</span></button>
+            <button type="button" class="tm-as-blade" aria-expanded="false"><span class="tm-as-code">MAU-4</span><span class="tm-as-detail">外氣空調 · 42Pa<br>濾網待複測</span></button>
+            <button type="button" class="tm-as-blade" aria-expanded="false"><span class="tm-as-code">TR-01</span><span class="tm-as-detail">主變壓器 · 46.2°C<br>三相平衡 OK</span></button>
+            <button type="button" class="tm-as-blade" aria-expanded="false"><span class="tm-as-code">CDA-2</span><span class="tm-as-detail">空壓系統 · 6.8 bar<br>露點 -42°C</span></button>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Horizontal Blade Expand</span><span class="status-note">點擊任一設備銘牌展寬</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="ledger" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-81</span><h3>三態執行進度形變鈕</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-status-btn</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">靈感源自 SmoothUI Dot Morph Button：單顆鍵帽完成 <code>待命 → 脈動寫入中 → 綠底勾選完成</code> 三態閉環，不跳額外提示框。</p>
+          <div class="stage" style="justify-content:center;">
+            <button type="button" class="tm-status-btn" data-tm-status-btn data-tm-idle="同步電表讀值" data-tm-running="寫入 PostgreSQL..." data-tm-done="✓ 已同步 48 站點">
+              <span class="tm-sb-dot" aria-hidden="true"></span>
+              <span class="tm-sb-text">同步電表讀值</span>
+            </button>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Tri-State Action Morph</span><span class="status-note">點擊觀看三態閉環轉換</span></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="ledger" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-82</span><h3>3×3 工業點陣掃描狀態燈</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-matrix-pulse</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">靈感源自 SmoothUI Grid Loader：以 3×3 工業 LED 矩陣斜向掃描取代俗氣旋轉圈，清楚區分輪詢中／待命／已鎖定三態。</p>
+          <div class="stage" style="justify-content:center;">
+            <div class="tm-matrix-pulse" id="demo-mp" data-tm-matrix-pulse data-mode="running">
+              <div class="tm-mp-grid" aria-hidden="true"></div>
+              <span class="tm-mp-label">SCANNING · 輪詢 PLC 節點</span>
+            </div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>3x3 LED Scan Matrix</span><div class="ui-actions"><button type="button" class="ui-btn-ghost" data-mp="running">輪詢</button><button type="button" class="ui-btn-ghost" data-mp="paused">待命</button><button type="button" class="ui-btn-primary" data-mp="done">鎖定</button></div></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="ledger" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-83</span><h3>垂直滾動增量計數徽章</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-count-badge</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">靈感源自 SmoothUI Count Badge：待處理告警或工單數增減時依方向上下滾動切換，達門檻（≥ 5）自動轉為朱砂紅警戒槽。</p>
+          <div class="stage" style="justify-content:center;">
+            <div class="tm-count-badge" id="demo-cb" data-tm-count-badge data-tm-value="3" data-tm-high="5">
+              <span>未結異常數</span>
+              <span class="tm-cb-slot"><span class="tm-cb-num">3</span></span>
+            </div>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Directional Delta Badge</span><div class="ui-actions"><button type="button" class="ui-btn-ghost" id="cb-dec">−1 結案</button><button type="button" class="ui-btn-primary" id="cb-inc">+1 新增告警</button></div></footer>
+      </section>
+
+      <section class="module ui-sheet" data-cat="ledger" data-is-latest="true">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-84</span><h3>齒孔撕票簽收單聯</h3><span class="new-pill">NEW</span></div>
+          <span class="ui-date">.tm-ticket-stub</span>
+        </header>
+        <div class="mod-body">
+          <p class="mod-desc">靈感源自 SmoothUI Receipt × React Bits Paper：領料單／外包驗收簽收專用，點擊右側撕聯沿虛線齒孔位移分離並轉綠存查。</p>
+          <div class="tm-ticket-stub" data-tm-ticket-stub>
+            <div class="tm-ts-main">
+              <div class="tm-ts-title">領料單 REQ-2026-884 · HEPA 濾網 × 12</div>
+              <div class="tm-ts-meta">領用單位：K8-2F 廠務課 · 倉管覆核通過</div>
+            </div>
+            <button type="button" class="tm-ts-tear" aria-pressed="false">
+              <span class="tm-ts-btn-lbl">簽收撕聯</span>
+              <span style="font-size:0.62rem;opacity:0.8;">STUB-084</span>
+            </button>
+          </div>
+        </div>
+        <footer class="ui-foot"><span>Perforated Receipt Stub</span><span class="status-note">點擊右側聯單測試撕離簽收</span></footer>
+      </section>
+
+      <!-- ==================== BATCH 6 WIDGETS (TM-61 ~ TM-72) ==================== -->
+      <section class="module ui-sheet" data-cat="desk">
+        <header class="ui-head">
+          <div class="ui-title-group"><span class="ui-code">TM-61</span><h3>實體工單檔案疊翻卡</h3></div>
           <span class="ui-date">.tm-card-deck</span>
         </header>
         <div class="mod-body">
@@ -162,9 +392,9 @@
         <footer class="ui-foot"><span class="status-note" id="deck-out">點擊卡片或按鈕翻看下一張</span><button type="button" class="ui-btn-ghost" id="deck-next">翻下一張 ↻</button></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="desk" data-is-latest="true">
+      <section class="module ui-sheet" data-cat="desk">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-62</span><h3>精密光學放大鏡檢視窗</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-62</span><h3>精密光學放大鏡檢視窗</h3></div>
           <span class="ui-date">.tm-loupe-zoom</span>
         </header>
         <div class="mod-body">
@@ -191,9 +421,9 @@
         <footer class="ui-foot"><span>2.4x Optical Loupe</span><button type="button" class="ui-btn-ghost" id="loupe-focus">對焦壓差閥點位</button></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="desk" data-is-latest="true">
+      <section class="module ui-sheet" data-cat="desk">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-63</span><h3>帶行號與一鍵複製設定盒</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-63</span><h3>帶行號與一鍵複製設定盒</h3></div>
           <span class="ui-date">.tm-code-block</span>
         </header>
         <div class="mod-body">
@@ -213,9 +443,9 @@
         <footer class="ui-foot"><span>Line-Pin &amp; LED Copy Box</span><span class="status-note">點任一行標記審查焦點</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="desk" data-is-latest="true">
+      <section class="module ui-sheet" data-cat="desk">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-64</span><h3>精簡三欄狀態泳道移轉板</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-64</span><h3>精簡三欄狀態泳道移轉板</h3></div>
           <span class="ui-date">.tm-kanban-mini</span>
         </header>
         <div class="mod-body">
@@ -244,9 +474,9 @@
         <footer class="ui-foot"><span>FLIP 3-Lane Kanban</span><span class="status-note" id="kb-out">點 ← / → 移轉工單泳道</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="desk" data-is-latest="true">
+      <section class="module ui-sheet" data-cat="desk">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-65</span><h3>機械月曆日期區間選擇盤</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-65</span><h3>機械月曆日期區間選擇盤</h3></div>
           <span class="ui-date">.tm-mini-cal</span>
         </header>
         <div class="mod-body">
@@ -274,9 +504,9 @@
         <footer class="ui-foot"><span>14-Day Mechanical Range</span><span class="status-note">依序點兩日設定起迄區間</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="desk" data-is-latest="true">
+      <section class="module ui-sheet" data-cat="desk">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-66</span><h3>實體鍵帽快捷鍵提示列</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-66</span><h3>實體鍵帽快捷鍵提示列</h3></div>
           <span class="ui-date">.tm-kbd-hud</span>
         </header>
         <div class="mod-body">
@@ -294,9 +524,9 @@
         <footer class="ui-foot"><span>Live 3D Keycap HUD</span><span class="status-note">支援實體鍵盤與滑鼠雙觸發</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="craft" data-is-latest="true">
+      <section class="module ui-sheet" data-cat="craft">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-67</span><h3>逐字機械翻滾按鈕</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-67</span><h3>逐字機械翻滾按鈕</h3></div>
           <span class="ui-date">.tm-letter-swap</span>
         </header>
         <div class="mod-body">
@@ -309,9 +539,9 @@
         <footer class="ui-foot"><span>Staggered Letter Swap</span><span class="status-note">移入或點擊測試逐字滾動</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="craft" data-is-latest="true">
+      <section class="module ui-sheet" data-cat="craft">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-68</span><h3>方向感知滑入底線連結</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-68</span><h3>方向感知滑入底線連結</h3></div>
           <span class="ui-date">.tm-underline-sweep</span>
         </header>
         <div class="mod-body">
@@ -328,9 +558,9 @@
         <footer class="ui-foot"><span>Comes-In-Goes-Out Rule</span><span class="status-note" id="ul-out">目前章節：廠務總覽</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="craft" data-is-latest="true">
+      <section class="module ui-sheet" data-cat="craft">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-69</span><h3>精密工業釉色票選擇盤</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-69</span><h3>精密工業釉色票選擇盤</h3></div>
           <span class="ui-date">.tm-swatch-bar</span>
         </header>
         <div class="mod-body">
@@ -355,9 +585,9 @@
         <footer class="ui-foot"><span>8 Industrial Ceramic Glazes</span><span class="status-note">系統標籤與圖表安全色票</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="craft" data-is-latest="true">
+      <section class="module ui-sheet" data-cat="craft">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-70</span><h3>16 軌振動／音頻頻譜檢視條</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-70</span><h3>16 軌振動／音頻頻譜檢視條</h3></div>
           <span class="ui-date">.tm-waveform</span>
         </header>
         <div class="mod-body">
@@ -370,9 +600,9 @@
         <footer class="ui-foot"><span>16-Band Spectrum</span><div class="ui-actions"><button type="button" class="ui-btn-ghost" id="wf-toggle">凍結 / 續跑</button><button type="button" class="ui-btn-primary" id="wf-alert">模擬共振告警</button></div></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="craft" data-is-latest="true">
+      <section class="module ui-sheet" data-cat="craft">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-71</span><h3>庫存／配額雙向撥補移轉卡</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-71</span><h3>庫存／配額雙向撥補移轉卡</h3></div>
           <span class="ui-date">.tm-currency-flow</span>
         </header>
         <div class="mod-body">
@@ -395,9 +625,9 @@
         <footer class="ui-foot"><span>Dual-Bin Transfer Conduit</span><span class="status-note">HEPA 濾網備料撥補作業</span></footer>
       </section>
 
-      <section class="module ui-sheet" data-cat="craft" data-is-latest="true">
+      <section class="module ui-sheet" data-cat="craft">
         <header class="ui-head">
-          <div class="ui-title-group"><span class="ui-code">TM-72</span><h3>協作人員銘牌疊</h3><span class="new-pill">NEW</span></div>
+          <div class="ui-title-group"><span class="ui-code">TM-72</span><h3>協作人員銘牌疊</h3></div>
           <span class="ui-date">.tm-avatar-pile</span>
         </header>
         <div class="mod-body">
@@ -1716,6 +1946,21 @@
     const cfEl = document.querySelector("#demo-cf");
     document.querySelector("#cf-send").addEventListener("click", () => cfEl._tmCurrencyFlow.transfer());
     document.querySelector("#cf-swap").addEventListener("click", () => cfEl._tmCurrencyFlow.swap());
+
+    document.querySelector("#demo-folder").addEventListener("tm:folder", (e) => {
+      document.querySelector("#folder-out").textContent = e.detail.open ? "已鎖定展開 3 份附件" : "已闔上檔案夾";
+    });
+
+    document.querySelector("#demo-hr").addEventListener("tm:hover-rail", (e) => {
+      document.querySelector("#hr-out").textContent = "目前：" + e.detail.label;
+    });
+
+    const mpEl = document.querySelector("#demo-mp");
+    document.querySelectorAll("[data-mp]").forEach((b) => b.addEventListener("click", () => mpEl._tmMatrixPulse.setMode(b.dataset.mp)));
+
+    const cbEl = document.querySelector("#demo-cb");
+    document.querySelector("#cb-dec").addEventListener("click", () => cbEl._tmCountBadge.step(-1));
+    document.querySelector("#cb-inc").addEventListener("click", () => cbEl._tmCountBadge.step(1));
 
     document.querySelector("#demo-dock").addEventListener("tm:dock", (e) => {
       document.querySelector("#dock-out").textContent = "目前工具：" + e.detail.tool;

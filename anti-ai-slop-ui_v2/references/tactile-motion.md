@@ -1,14 +1,14 @@
-# 七十二款實體與工藝微互動素材庫與「舉一反三」造新零件公式
+# 八十四款實體與工藝微互動素材庫與「舉一反三」造新零件公式
 
-開啟[實體機構微互動預覽](../assets/motion-gallery.html)直接實測全部 **72 款**（12 大功能領域 × 6 款）元件，並即時切換 12 種機殼風格查看適配效果。
+開啟[實體機構微互動預覽](../assets/motion-gallery.html)直接實測全部 **84 款**（14 大功能領域 × 6 款）元件，並即時切換 18 種實體機殼風格查看適配效果。
 
-本素材庫以**零外部依賴的原生 CSS 與 Vanilla JS**（[tactile-motion.css](../assets/motion/tactile-motion.css) ＋ [tactile-motion.js](../assets/motion/tactile-motion.js)）封裝 72 個涵蓋企業、廠務、光學檢視、卡片工作台與字體訊號等常見互動場景的零件（參考 Vercel Design Engineering / Rauno Freiberg、Motion Primitives、Magic UI、Cult UI、Evil Charts、**Kibo UI、Fancy Components、Kokonut UI、Raycast 與 Teenage Engineering OP-1** 等工藝並轉譯為非 AI Slop 的器物語言），並匯出底層物理引擎 `TactileMotion.createSpring`，讓 Agent **既可直接按需取用現成元件，也能依「舉一反三合成公式」組裝出新元件**。
+本素材庫以**零外部依賴的原生 CSS 與 Vanilla JS**（[tactile-motion.css](../assets/motion/tactile-motion.css) ＋ [tactile-motion.js](../assets/motion/tactile-motion.js)）封裝 84 個涵蓋企業、廠務、光學檢視、卡片工作台、物理滑尺與配額單據等常見互動場景的零件（參考 Vercel Design Engineering / Rauno Freiberg、Motion Primitives、Magic UI、Cult UI、Evil Charts、Kibo UI、Fancy Components、Kokonut UI、Raycast、Teenage Engineering OP-1，以及 **SmoothUI、React Bits、Animate UI、Origin UI** 等工藝並轉譯為非 AI Slop 的器物語言），並匯出底層物理引擎 `TactileMotion.createSpring`，讓 Agent **既可直接按需取用現成元件，也能依「舉一反三合成公式」組裝出新元件**。
 
 所有動畫嚴格操作 GPU 合成屬性（`transform`、`opacity`、`clip-path`、`grid-template-rows`），並內建 `prefers-reduced-motion` 與 `@media (hover: hover)` 保護。
 
 ---
 
-## 一、核心原則：依功能需求挑必要的放，不是 72 款全都要用
+## 一、核心原則：依功能需求挑必要的放，不是 84 款全都要用
 
 **請把本素材庫當作「五金零件櫃」，而不是「每做一個平台都要全上的套餐」。**
 
@@ -31,10 +31,12 @@
 | 系統檢核終端、原地編輯、驗證碼與倒數 | `TM-55` 檢核終端機、`TM-56` 原地編輯格、`TM-57` 六格碼槽、`TM-58` SLA 倒數、`TM-59` 撤銷條、`TM-60` 狀態跑馬帶 | 一般靜態公告頁不要放跑馬帶分散注意力；長表單不要全改成原地編輯格 |
 | 工單翻疊、圖面細檢、SQL 審查與泳道排程 | `TM-61` 檔案疊翻卡、`TM-62` 光學放大鏡、`TM-63` 行號設定盒、`TM-64` 三欄泳道板、`TM-65` 機械月曆盤、`TM-66` 鍵帽快捷列 | 一般單日輸入欄位用原生日期即可；小於 3 筆工單無須硬上泳道看板 |
 | 主行動字體、導覽底線、釉色、頻譜與撥補 | `TM-67` 逐字翻滾鍵、`TM-68` 方向底線、`TM-69` 釉色票盤、`TM-70` 16 軌頻譜、`TM-71` 雙向撥補卡、`TM-72` 協作銘牌疊 | 逐字翻滾僅限 1 處主要按鈕，絕不套用於整排表單；非振動／音頻場景不放頻譜條 |
+| 附件夾預覽、釘選清單、EV 校正與彈性滑桿 | `TM-73` 3D 檔案夾、`TM-74` 釘選清單、`TM-75` EV 刻度尺、`TM-76` 流體導覽列、`TM-77` 時長快選、`TM-78` 彈性滑桿 | 只有 1 個附件的列直接放下載連結，不必套 3D 檔案夾；精準小數輸入保留輸入框 |
+| 配額容量、設備展卡、執行態、掃描燈與撕聯 | `TM-79` 四段容量尺、`TM-80` 橫向展卡、`TM-81` 三態進度鈕、`TM-82` 3×3 掃描燈、`TM-83` 增量徽章、`TM-84` 撕票簽收聯 | 超過 6 台設備請改用表格而非橫向展卡；無簽收動作的一般明細不要硬畫撕票虛線 |
 
 ---
 
-## 二、七十二大實體與工藝動態元件速查（12 大功能分類 × 6 款）
+## 二、八十四大實體與工藝動態元件速查（14 大功能分類 × 6 款）
 
 ### A. 數據與即時遙測（Telemetry & Readouts）
 | 編號 | 元件 | 類別與初始化屬性 | 適用業務場景與物理機構 |
@@ -156,11 +158,31 @@
 | **TM-71** | **庫存／配額雙向撥補移轉卡** | `.tm-currency-flow` / `data-tm-currency-flow` | 備品倉→現場線撥補或配額調撥：觸發時導管閃過單向脈衝並即時重算兩端餘量，支援一鍵對調 |
 | **TM-72** | **協作人員銘牌疊** | `.tm-avatar-pile` / `data-tm-avatar-pile` | 值班小組與審核會簽名單：無卡通頭像的等寬工號銘牌疊，移入扇開、點擊展開全名與職責 |
 
+### M. 實體檔案夾、物理滑尺與定時排程（Tactile Folders, Rulers & Spring Sliders）
+| 編號 | 元件 | 類別與初始化屬性 | 適用業務場景與物理機構 |
+| --- | --- | --- | --- |
+| **TM-73** | **3D 實體檔案夾扇開檢視** | `.tm-folder-peek` / `data-tm-folder-peek` | 工單多附件預覽封套：移入或點擊時檔案夾封面做 3D 傾角掀開並扇出內部三份文件 |
+| **TM-74** | **釘選置頂 FLIP 物理清單** | `.tm-pin-list` / `data-tm-pin-list` | 異常與重點待辦清單：點擊釘選按鈕以 FLIP 物理滑移升至頂端，取消釘選平滑歸位 |
+| **TM-75** | **相機 EV 曝光補償刻度滑尺** | `.tm-exposure-ruler` / `data-tm-exposure-ruler` | 感測器零點補償、門檻微調：中央紅準線固定，左右拖曳內凹刻度尺本體校正偏差值 |
+| **TM-76** | **流體游標跟隨高亮導覽列** | `.tm-hover-rail` / `data-tm-hover-rail` | 頁內視角切換列：共用單一 GPU 滑塊跟隨游標與鍵盤焦點滑移，移開後自動停回當前選中項 |
+| **TM-77** | **機械定時器時長快選列** | `.tm-duration-dial` / `data-tm-duration-dial` | 告警維護靜音窗口與短停機排程：`5m/15m/30m/1h/4h` 機械阻尼快選並即時換算復歸時間 |
+| **TM-78** | **彈性過拉阻尼物理滑桿** | `.tm-elastic-slider` / `data-tm-elastic-slider` | 閥門開度與出力比例控制：拖曳超過左右極限時軌道隨 `createSpring` 微幅彈性拉伸並鬆手回彈 |
+
+### N. 容量配額、展卡與簽收單工藝（Capacity Meters, Expand Strips & Receipt Stubs）
+| 編號 | 元件 | 類別與初始化屬性 | 適用業務場景與物理機構 |
+| --- | --- | --- | --- |
+| **TM-79** | **四段分色容量／配額尺** | `.tm-context-meter` / `data-tm-context-meter` | 儲存空間、Token 與系統配額分布：4 段實心色塊比例條，移入聚焦單段並降噪其餘區段 |
+| **TM-80** | **橫向摺頁伸縮設備銘牌卡** | `.tm-accordion-strip` / `data-tm-accordion-strip` | 4 台關鍵主機並排速覽：點擊任一設備銘牌平滑展寬顯示詳細讀值，其餘自動收窄節省空間 |
+| **TM-81** | **三態執行進度形變鈕** | `.tm-status-btn` / `data-tm-status-btn` | 單鍵完成 `待命 → 脈動寫入中 → 綠底勾選完成` 三態閉環回饋，取代額外提示彈窗 |
+| **TM-82** | **3×3 工業點陣掃描狀態燈** | `.tm-matrix-pulse` / `data-tm-matrix-pulse` | 後端輪詢與 PLC 連線狀態：以 3×3 LED 矩陣斜向掃描取代俗氣旋轉圈，區分輪詢／待命／鎖定 |
+| **TM-83** | **垂直滾動增量計數徽章** | `.tm-count-badge` / `data-tm-count-badge` | 未結異常數與待審計數：增減時依方向做垂直槽滾動過渡，達警戒門檻自動轉為朱砂紅槽 |
+| **TM-84** | **齒孔撕票簽收單聯** | `.tm-ticket-stub` / `data-tm-ticket-stub` | 領料單與外包驗收簽收：點擊右側聯單沿虛線齒孔位移分離並轉綠存查，再點可復原 |
+
 ---
 
 ## 三、舉一反三：造新實體元件的「3 層合成公式」
 
-當專案出現上面 72 款未涵蓋的新互動（例如「多軸搖桿」「實體標籤打字機」「雙向拉桿平衡器」）時，**不要退回寫死板 div 或亂寫 `@keyframes`**，改用本庫的 **3 層合成公式** 組合：
+當專案出現上面 84 款未涵蓋的新互動（例如「多軸搖桿」「實體標籤打字機」「雙向拉桿平衡器」）時，**不要退回寫死板 div 或亂寫 `@keyframes`**，改用本庫的 **3 層合成公式** 組合：
 
 ```text
 新實體元件 = [1. 雙層材質結構] ＋ [2. 四選一物理驅動] ＋ [3. 觸覺回饋與降級]
@@ -195,7 +217,7 @@ spring.set(42);
 
 ---
 
-## 四、收錄新元件（TM-73+）回本素材庫的標準檢查清單
+## 四、收錄新元件（TM-85+）回本素材庫的標準檢查清單
 
 若在專案中用 3 層公式造出值得跨專案複用的新互動零件，要正式收錄進本 Skill 時請逐項完成：
 

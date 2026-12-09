@@ -100,7 +100,7 @@ class TestBundledAssets(unittest.TestCase):
         guide = (SKILL_DIR / "references/visual-presets.md").read_text(encoding="utf-8")
         defined = [m.group(1) for m in re.finditer(r'\[data-ui-style="([\w-]+)"\]\s*\{', preset_css)]
         shown = re.findall(r'data-ui-style="([\w-]+)"', preview)
-        self.assertEqual(len(defined), 12)
+        self.assertEqual(len(defined), 18)
         self.assertEqual(len(set(defined)), len(defined))
         self.assertCountEqual(shown, defined)
         self.assertIn('href="styles/presets.css"', preview)
@@ -117,7 +117,7 @@ class TestBundledAssets(unittest.TestCase):
     def test_visual_presets_meet_wcag_aa_contrast(self):
         preset_css = (ASSETS / "styles/presets.css").read_text(encoding="utf-8")
         presets = _parse_presets(preset_css)
-        self.assertEqual(len(presets), 12)
+        self.assertEqual(len(presets), 18)
         pairs = (
             ("--ui-ink", "--ui-canvas"),
             ("--ui-ink", "--ui-surface"),
@@ -167,6 +167,9 @@ class TestBundledAssets(unittest.TestCase):
             ".tm-card-deck", ".tm-loupe-zoom", ".tm-code-block", ".tm-kanban-mini",
             ".tm-mini-cal", ".tm-kbd-hud", ".tm-letter-swap", ".tm-underline-sweep",
             ".tm-swatch-bar", ".tm-waveform", ".tm-currency-flow", ".tm-avatar-pile",
+            ".tm-folder-peek", ".tm-pin-list", ".tm-exposure-ruler", ".tm-hover-rail",
+            ".tm-duration-dial", ".tm-elastic-slider", ".tm-context-meter", ".tm-accordion-strip",
+            ".tm-status-btn", ".tm-matrix-pulse", ".tm-count-badge", ".tm-ticket-stub",
         )
         attrs = (
             "data-tm-odometer", "data-tm-splitflap", "data-tm-gauge", "data-tm-detent",
@@ -187,9 +190,12 @@ class TestBundledAssets(unittest.TestCase):
             "data-tm-card-deck", "data-tm-loupe-zoom", "data-tm-code-block", "data-tm-kanban-mini",
             "data-tm-mini-cal", "data-tm-kbd-hud", "data-tm-letter-swap", "data-tm-underline-sweep",
             "data-tm-swatch-bar", "data-tm-waveform", "data-tm-currency-flow", "data-tm-avatar-pile",
+            "data-tm-folder-peek", "data-tm-pin-list", "data-tm-exposure-ruler", "data-tm-hover-rail",
+            "data-tm-duration-dial", "data-tm-elastic-slider", "data-tm-context-meter", "data-tm-accordion-strip",
+            "data-tm-status-btn", "data-tm-matrix-pulse", "data-tm-count-badge", "data-tm-ticket-stub",
         )
-        self.assertEqual(len(classes), 72)
-        self.assertEqual(len(attrs), 72)
+        self.assertEqual(len(classes), 84)
+        self.assertEqual(len(attrs), 84)
         for cls in classes:
             with self.subTest(widget=cls):
                 self.assertIn(cls, motion_css)
