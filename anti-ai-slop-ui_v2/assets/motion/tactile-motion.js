@@ -1,11 +1,11 @@
 /**
- * Tactile Motion Asset Library (tactile-motion.js) — 60 Physical & Craft UI Mechanisms
+ * Tactile Motion Asset Library (tactile-motion.js) — 72 Physical & Craft UI Mechanisms
  * Zero-dependency vanilla JS controllers + reusable Hooke's-law spring engine.
  *
  * Works in plain HTML/Flask/FastAPI templates or React/Vue wrappers:
  *   TactileMotion.init(document);
  *
- * Widgets (TM-01 ~ TM-60, organized across 10 functional domains x 6):
+ * Widgets (TM-01 ~ TM-72, organized across 12 functional domains x 6):
  *   - [data-tm-odometer]      : TM-01 Per-digit mechanical carry-drum counter
  *   - [data-tm-splitflap]     : TM-02 3D mechanical split-flap character cells
  *   - [data-tm-gauge]         : TM-03 Spring-damped analog needle & vernier gauge
@@ -66,6 +66,18 @@
  *   - [data-tm-countdown]     : TM-58 Precision SLA countdown timer
  *   - [data-tm-undo-bar]      : TM-59 Optimistic delete undo bar with timer rail
  *   - [data-tm-ticker-strip]  : TM-60 Pause-on-hover control-room telemetry marquee
+ *   - [data-tm-card-deck]     : TM-61 Stacked physical work-order card deck
+ *   - [data-tm-loupe-zoom]    : TM-62 Precision 2.4x optical loupe magnifier viewport
+ *   - [data-tm-code-block]    : TM-63 Line-numbered SQL/config box with line pin & copy
+ *   - [data-tm-kanban-mini]   : TM-64 Compact 3-lane FLIP-animated workflow board
+ *   - [data-tm-mini-cal]      : TM-65 Mechanical 14-day range picker calendar grid
+ *   - [data-tm-kbd-hud]       : TM-66 Live 3D mechanical keycap shortcut HUD
+ *   - [data-tm-letter-swap]   : TM-67 Staggered per-character vertical slot-roll button
+ *   - [data-tm-underline-sweep]: TM-68 Direction-aware comes-in-goes-out hairline link bar
+ *   - [data-tm-swatch-bar]    : TM-69 8-glaze WCAG-safe industrial color swatch selector
+ *   - [data-tm-waveform]      : TM-70 16-band GPU scaleY vibration/audio spectrum monitor
+ *   - [data-tm-currency-flow] : TM-71 Dual-bin inventory/quota transfer card
+ *   - [data-tm-avatar-pile]   : TM-72 Fan-out overlapping monospace operator nameplate stack
  *
  * Reusable Engine Primitives (for synthesizing new custom physical widgets):
  *   - TactileMotion.createSpring({ initial, stiffness, damping, onUpdate })
@@ -2447,6 +2459,635 @@
     return el._tmTickerStrip;
   }
 
+  /* ------------------------------------------------------------------------
+     TM-61: Stacked Physical Work-Order Card Deck
+     ------------------------------------------------------------------------ */
+  function createCardDeck(el) {
+    if (el._tmCardDeck) return el._tmCardDeck;
+    const cards = Array.from(el.querySelectorAll(".tm-deck-card"));
+    if (!cards.length) return null;
+    let order = cards.map((_, i) => i);
+    let busy = false;
+
+    function layout() {
+      order.forEach((cardIdx, pos) => {
+        const card = cards[cardIdx];
+        card.setAttribute("data-pos", String(Math.min(pos, 2)));
+        card.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
+      });
+    }
+
+    function next() {
+      if (busy || cards.length < 2) return;
+      const front = cards[order[0]];
+      if (prefersReducedMotion()) {
+        order.push(order.shift());
+        layout();
+      } else {
+        busy = true;
+        front.classList.add("is-flicking");
+        setTimeout(() => {
+          front.classList.remove("is-flicking");
+          order.push(order.shift());
+          layout();
+          busy = false;
+        }, 175);
+      }
+      const nextCard = cards[order[1] !== undefined ? order[1] : order[0]];
+      el.dispatchEvent(new CustomEvent("tm:deck", {
+        bubbles: true,
+        detail: { index: order[0], title: (nextCard.querySelector(".tm-deck-title") || nextCard).textContent.trim() },
+      }));
+    }
+
+    function prev() {
+      if (busy || cards.length < 2) return;
+      order.unshift(order.pop());
+      layout();
+      const topCard = cards[order[0]];
+      el.dispatchEvent(new CustomEvent("tm:deck", {
+        bubbles: true,
+        detail: { index: order[0], title: (topCard.querySelector(".tm-deck-title") || topCard).textContent.trim() },
+      }));
+    }
+
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.addEventListener("click", next);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") {
+        e.preventDefault();
+        next();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prev();
+      }
+    });
+
+    layout();
+    el._tmCardDeck = { next, prev };
+    return el._tmCardDeck;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-62: Precision 2.4x Optical Loupe Magnifier Viewport
+     ------------------------------------------------------------------------ */
+  function createLoupeZoom(el) {
+    if (el._tmLoupeZoom) return el._tmLoupeZoom;
+    const zoom = Number(el.dataset.tmZoom || 2.4);
+    const base = el.querySelector(".tm-loupe-base");
+    if (!base) return null;
+
+    let lens = el.querySelector(".tm-loupe-lens");
+    if (!lens) {
+      lens = document.createElement("div");
+      lens.className = "tm-loupe-lens";
+      lens.setAttribute("aria-hidden", "true");
+      const clone = base.cloneNode(true);
+      clone.classList.remove("tm-loupe-base");
+      clone.classList.add("tm-loupe-magnified");
+      const cross = document.createElement("div");
+      cross.className = "tm-loupe-crosshair";
+      lens.appendChild(clone);
+      lens.appendChild(cross);
+      el.appendChild(lens);
+    }
+    const mag = lens.querySelector(".tm-loupe-magnified");
+    const hud = el.querySelector(".tm-loupe-hud");
+    let locked = false;
+    const presets = [[0.24, 0.42], [0.54, 0.56], [0.78, 0.34]];
+    let presetIdx = 0;
+
+    function place(rx, ry) {
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const cx = Math.max(0, Math.min(1, rx));
+      const cy = Math.max(0, Math.min(1, ry));
+      const px = cx * rect.width;
+      const py = cy * rect.height;
+      lens.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(1)`;
+      if (mag) {
+        mag.style.width = `${rect.width}px`;
+        mag.style.height = `${rect.height}px`;
+        const lensHalf = lens.offsetWidth / 2 || 39;
+        const tx = lensHalf - px * zoom;
+        const ty = lensHalf - py * zoom;
+        mag.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${zoom})`;
+      }
+      if (hud) {
+        hud.textContent = `${zoom.toFixed(1)}x · X:${Math.round(cx * 100)} Y:${Math.round(cy * 100)}${locked ? " [LOCK]" : ""}`;
+      }
+      el.dispatchEvent(new CustomEvent("tm:loupe", {
+        bubbles: true,
+        detail: { x: Math.round(cx * 100), y: Math.round(cy * 100), locked },
+      }));
+    }
+
+    el.setAttribute("tabindex", "0");
+    el.addEventListener("pointerenter", (e) => {
+      if (locked) return;
+      el.classList.add("is-active");
+      const rect = el.getBoundingClientRect();
+      place((e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height);
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (locked) return;
+      el.classList.add("is-active");
+      const rect = el.getBoundingClientRect();
+      place((e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height);
+    });
+    el.addEventListener("pointerleave", () => {
+      if (!locked) el.classList.remove("is-active");
+    });
+    el.addEventListener("click", (e) => {
+      locked = !locked;
+      const rect = el.getBoundingClientRect();
+      if (locked) {
+        el.classList.add("is-active");
+        place((e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height);
+      } else {
+        el.classList.remove("is-active");
+        if (hud) hud.textContent = `${zoom.toFixed(1)}x · 移入檢視`;
+      }
+    });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        locked = true;
+        el.classList.add("is-active");
+        const pt = presets[presetIdx % presets.length];
+        presetIdx += 1;
+        place(pt[0], pt[1]);
+      } else if (e.key === "Escape") {
+        locked = false;
+        el.classList.remove("is-active");
+      }
+    });
+
+    el._tmLoupeZoom = {
+      focus(xPct, yPct) {
+        locked = true;
+        el.classList.add("is-active");
+        place(xPct / 100, yPct / 100);
+      },
+    };
+    return el._tmLoupeZoom;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-63: Line-Numbered SQL / Config Box with Line Pin & LED Copy
+     ------------------------------------------------------------------------ */
+  function createCodeBlock(el) {
+    if (el._tmCodeBlock) return el._tmCodeBlock;
+    const copyBtn = el.querySelector(".tm-code-copy");
+    const lines = Array.from(el.querySelectorAll(".tm-code-line"));
+    let copyTimer = null;
+
+    function pinLine(idx) {
+      lines.forEach((line, i) => {
+        const active = i === idx ? !line.classList.contains("is-pinned") : false;
+        line.classList.toggle("is-pinned", active);
+        line.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+
+    lines.forEach((line, idx) => {
+      line.setAttribute("aria-pressed", line.classList.contains("is-pinned") ? "true" : "false");
+      line.addEventListener("click", () => pinLine(idx));
+    });
+
+    function copy() {
+      const code = lines.map((l) => (l.querySelector(".tm-code-txt") || l).textContent).join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      if (copyBtn) {
+        const lbl = copyBtn.querySelector(".tm-code-copy-lbl");
+        copyBtn.classList.add("is-copied");
+        if (lbl) lbl.textContent = "已複製";
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyBtn.classList.remove("is-copied");
+          if (lbl) lbl.textContent = "複製";
+        }, 1500);
+      }
+      el.dispatchEvent(new CustomEvent("tm:code-copy", { bubbles: true, detail: { length: code.length } }));
+    }
+
+    if (copyBtn) copyBtn.addEventListener("click", copy);
+    el._tmCodeBlock = { copy, pinLine };
+    return el._tmCodeBlock;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-64: Compact 3-Lane FLIP-Animated Workflow Transfer Board
+     ------------------------------------------------------------------------ */
+  function createKanbanMini(el) {
+    if (el._tmKanbanMini) return el._tmKanbanMini;
+    const cols = Array.from(el.querySelectorAll(".tm-kb-col"));
+
+    function syncCounts() {
+      cols.forEach((col, colIdx) => {
+        const list = col.querySelector(".tm-kb-list");
+        const cards = list ? Array.from(list.querySelectorAll(".tm-kb-card")) : [];
+        const badge = col.querySelector(".tm-kb-count");
+        if (badge) badge.textContent = String(cards.length);
+        cards.forEach((card) => {
+          const left = card.querySelector("[data-dir='-1']");
+          const right = card.querySelector("[data-dir='1']");
+          if (left) left.disabled = colIdx === 0;
+          if (right) right.disabled = colIdx === cols.length - 1;
+        });
+      });
+    }
+
+    function move(card, dir) {
+      const curCol = card.closest(".tm-kb-col");
+      const curIdx = cols.indexOf(curCol);
+      const nextIdx = curIdx + dir;
+      if (nextIdx < 0 || nextIdx >= cols.length) return;
+      const targetList = cols[nextIdx].querySelector(".tm-kb-list");
+      if (!targetList) return;
+
+      const before = card.getBoundingClientRect();
+      targetList.appendChild(card);
+      syncCounts();
+
+      if (!prefersReducedMotion()) {
+        const after = card.getBoundingClientRect();
+        const dx = before.left - after.left;
+        const dy = before.top - after.top;
+        card.style.transition = "none";
+        card.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+        card.getBoundingClientRect();
+        card.style.transition = "transform 240ms cubic-bezier(0.23, 1, 0.32, 1)";
+        card.style.transform = "translate3d(0, 0, 0)";
+        setTimeout(() => { card.style.transition = ""; card.style.transform = ""; }, 260);
+      }
+      el.dispatchEvent(new CustomEvent("tm:kanban", {
+        bubbles: true,
+        detail: { id: card.dataset.cardId || card.textContent.trim(), lane: cols[nextIdx].dataset.lane || String(nextIdx) },
+      }));
+    }
+
+    el.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tm-kb-move");
+      if (!btn) return;
+      const card = btn.closest(".tm-kb-card");
+      if (card) move(card, Number(btn.dataset.dir || 0));
+    });
+
+    syncCounts();
+    el._tmKanbanMini = { move };
+    return el._tmKanbanMini;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-65: Mechanical 14-Day Range Picker Calendar Grid
+     ------------------------------------------------------------------------ */
+  function createMiniCal(el) {
+    if (el._tmMiniCal) return el._tmMiniCal;
+    const days = Array.from(el.querySelectorAll(".tm-cal-day"));
+    const readout = el.querySelector(".tm-cal-readout");
+    let start = Number(el.dataset.tmStart || 3);
+    let end = Number(el.dataset.tmEnd || 7);
+    let pickingEnd = false;
+
+    function render() {
+      const lo = Math.min(start, end);
+      const hi = Math.max(start, end);
+      days.forEach((btn, i) => {
+        const d = Number(btn.dataset.day || i + 1);
+        const isEdge = d === lo || d === hi;
+        const inRange = d >= lo && d <= hi;
+        btn.classList.toggle("is-edge", isEdge);
+        btn.classList.toggle("is-in-range", inRange && !isEdge);
+        btn.setAttribute("aria-pressed", inRange ? "true" : "false");
+      });
+      const count = hi - lo + 1;
+      if (readout) {
+        const prefix = el.dataset.tmMonth || "12/";
+        readout.textContent = `${prefix}${String(lo).padStart(2, "0")}–${prefix}${String(hi).padStart(2, "0")} (${count}天)`;
+      }
+      el.dispatchEvent(new CustomEvent("tm:cal-range", {
+        bubbles: true,
+        detail: { start: lo, end: hi, days: count },
+      }));
+    }
+
+    days.forEach((btn, i) => {
+      btn.addEventListener("click", () => {
+        const d = Number(btn.dataset.day || i + 1);
+        if (!pickingEnd) {
+          start = d;
+          end = d;
+          pickingEnd = true;
+        } else {
+          end = d;
+          pickingEnd = false;
+        }
+        render();
+      });
+    });
+
+    render();
+    el._tmMiniCal = {
+      setRange(a, b) { start = a; end = b; pickingEnd = false; render(); },
+    };
+    return el._tmMiniCal;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-66: Live 3D Mechanical Keycap Shortcut HUD
+     ------------------------------------------------------------------------ */
+  function createKbdHud(el) {
+    if (el._tmKbdHud) return el._tmKbdHud;
+    const caps = Array.from(el.querySelectorAll(".tm-kbd-cap"));
+    const readout = el.querySelector(".tm-kbd-readout");
+    const timers = new Map();
+
+    function trigger(key) {
+      const norm = String(key || "").toUpperCase();
+      const cap = caps.find((c) => String(c.dataset.key || "").toUpperCase() === norm);
+      if (!cap) return false;
+      cap.classList.add("is-pressed");
+      clearTimeout(timers.get(cap));
+      timers.set(cap, setTimeout(() => cap.classList.remove("is-pressed"), 220));
+      const action = cap.dataset.action || norm;
+      if (readout) readout.textContent = `[${norm}] ${action}`;
+      el.dispatchEvent(new CustomEvent("tm:kbd", { bubbles: true, detail: { key: norm, action } }));
+      return true;
+    }
+
+    caps.forEach((cap) => {
+      cap.addEventListener("click", () => trigger(cap.dataset.key));
+    });
+
+    if (el.dataset.tmGlobal !== "false") {
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable)) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const k = e.key === "Escape" ? "ESC" : e.key.toUpperCase();
+        trigger(k);
+      });
+    }
+
+    el._tmKbdHud = { trigger };
+    return el._tmKbdHud;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-67: Staggered Per-Character Vertical Slot-Roll Button
+     ------------------------------------------------------------------------ */
+  function createLetterSwap(el) {
+    if (el._tmLetterSwap) return el._tmLetterSwap;
+    const raw = (el.dataset.tmLabel || el.textContent || "").trim();
+    const track = document.createElement("span");
+    track.className = "tm-ls-track";
+    track.setAttribute("aria-hidden", "true");
+    Array.from(raw).forEach((ch, idx) => {
+      const cell = document.createElement("span");
+      cell.className = "tm-ls-char";
+      cell.style.setProperty("--tm-d", `${idx * 22}ms`);
+      const top = document.createElement("span");
+      top.className = "tm-ls-top";
+      top.textContent = ch === " " ? "\u00A0" : ch;
+      const bot = document.createElement("span");
+      bot.className = "tm-ls-bot";
+      bot.textContent = ch === " " ? "\u00A0" : ch;
+      cell.appendChild(top);
+      cell.appendChild(bot);
+      track.appendChild(cell);
+    });
+    el.setAttribute("aria-label", raw);
+    el.textContent = "";
+    el.appendChild(track);
+
+    let timer = null;
+    function pulse() {
+      el.classList.add("is-swapped");
+      clearTimeout(timer);
+      timer = setTimeout(() => el.classList.remove("is-swapped"), 420);
+    }
+
+    el.addEventListener("click", pulse);
+    el._tmLetterSwap = { pulse };
+    return el._tmLetterSwap;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-68: Direction-Aware Comes-In-Goes-Out Hairline Link Bar
+     ------------------------------------------------------------------------ */
+  function createUnderlineSweep(el) {
+    if (el._tmUnderlineSweep) return el._tmUnderlineSweep;
+    const links = Array.from(el.querySelectorAll(".tm-ul-link"));
+
+    function setActive(idx) {
+      links.forEach((link, i) => {
+        link.setAttribute("aria-current", i === idx ? "true" : "false");
+      });
+      if (links[idx]) {
+        el.dispatchEvent(new CustomEvent("tm:link", {
+          bubbles: true,
+          detail: { index: idx, label: links[idx].textContent.trim() },
+        }));
+      }
+    }
+
+    links.forEach((link, idx) => {
+      link.addEventListener("click", () => setActive(idx));
+    });
+
+    el._tmUnderlineSweep = { setActive };
+    return el._tmUnderlineSweep;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-69: 8-Glaze WCAG-Safe Industrial Color Swatch Selector
+     ------------------------------------------------------------------------ */
+  function createSwatchBar(el) {
+    if (el._tmSwatchBar) return el._tmSwatchBar;
+    const btns = Array.from(el.querySelectorAll(".tm-swatch-btn"));
+    const readout = el.querySelector(".tm-swatch-label");
+    const chip = el.querySelector(".tm-swatch-chip");
+
+    function select(hex) {
+      const target = btns.find((b) => (b.dataset.hex || "").toLowerCase() === String(hex || "").toLowerCase()) || btns[0];
+      if (!target) return;
+      btns.forEach((b) => b.setAttribute("aria-pressed", b === target ? "true" : "false"));
+      const code = target.dataset.hex || "#1b4d89";
+      const name = target.dataset.name || code;
+      if (chip) chip.style.backgroundColor = code;
+      if (readout) readout.textContent = `${name} · ${code.toUpperCase()}`;
+      el.dispatchEvent(new CustomEvent("tm:swatch", { bubbles: true, detail: { hex: code, name } }));
+    }
+
+    btns.forEach((btn) => {
+      if (btn.dataset.hex) btn.style.backgroundColor = btn.dataset.hex;
+      btn.addEventListener("click", () => select(btn.dataset.hex));
+    });
+
+    const initial = btns.find((b) => b.getAttribute("aria-pressed") === "true") || btns[0];
+    if (initial) select(initial.dataset.hex);
+    el._tmSwatchBar = { select };
+    return el._tmSwatchBar;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-70: 16-Band GPU ScaleY Vibration / Audio Spectrum Monitor
+     ------------------------------------------------------------------------ */
+  function createWaveform(el) {
+    if (el._tmWaveform) return el._tmWaveform;
+    const screen = el.querySelector(".tm-wf-screen");
+    const peakNode = el.querySelector(".tm-wf-peak");
+    if (!screen) return null;
+    const count = 16;
+    if (!screen.children.length) {
+      for (let i = 0; i < count; i += 1) {
+        const bar = document.createElement("span");
+        bar.className = "tm-wf-bar";
+        screen.appendChild(bar);
+      }
+    }
+    const bars = Array.from(screen.querySelectorAll(".tm-wf-bar"));
+    let running = !prefersReducedMotion();
+    let alertMode = false;
+    let phase = 0;
+    let rafId = null;
+
+    function drawFrame(t) {
+      let maxVal = 0;
+      bars.forEach((bar, i) => {
+        const base = alertMode ? 0.42 : 0.24;
+        const amp = alertMode ? 0.54 : 0.42;
+        const wave = Math.abs(Math.sin(t * (alertMode ? 0.0065 : 0.0032) + i * 0.55) * Math.cos(t * 0.0019 - i * 0.31));
+        const v = Math.max(0.1, Math.min(0.98, base + wave * amp));
+        if (v > maxVal) maxVal = v;
+        bar.style.transform = `scaleY(${v.toFixed(3)})`;
+      });
+      if (peakNode) {
+        const rms = (maxVal * (alertMode ? 9.4 : 4.2)).toFixed(1);
+        peakNode.textContent = `${rms} mm/s · ${running ? (alertMode ? "共振告警" : "監測中") : "已凍結"}`;
+      }
+    }
+
+    function loop(ts) {
+      if (!running) return;
+      phase = ts;
+      drawFrame(phase);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function toggle() {
+      running = !running;
+      if (running && !prefersReducedMotion()) {
+        rafId = requestAnimationFrame(loop);
+      } else {
+        if (rafId) cancelAnimationFrame(rafId);
+        drawFrame(phase || 1200);
+      }
+      el.dispatchEvent(new CustomEvent("tm:waveform", { bubbles: true, detail: { running, alert: alertMode } }));
+      return running;
+    }
+
+    function setAlert(flag) {
+      alertMode = Boolean(flag);
+      el.classList.toggle("is-alert", alertMode);
+      drawFrame(phase || 1200);
+    }
+
+    drawFrame(1200);
+    if (running) rafId = requestAnimationFrame(loop);
+    el._tmWaveform = { toggle, setAlert };
+    return el._tmWaveform;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-71: Dual-Bin Inventory / Quota Transfer Card
+     ------------------------------------------------------------------------ */
+  function createCurrencyFlow(el) {
+    if (el._tmCurrencyFlow) return el._tmCurrencyFlow;
+    const fromValEl = el.querySelector("[data-cf-from]");
+    const toValEl = el.querySelector("[data-cf-to]");
+    const amtEl = el.querySelector("[data-cf-amt]");
+    const unit = el.dataset.tmUnit || " 組";
+    let fromVal = Number(el.dataset.tmFrom || 120);
+    let toVal = Number(el.dataset.tmTo || 35);
+    let step = Number(el.dataset.tmStep || 15);
+    let sendingTimer = null;
+
+    function sync() {
+      if (fromValEl) fromValEl.textContent = `${fromVal}${unit}`;
+      if (toValEl) toValEl.textContent = `${toVal}${unit}`;
+      if (amtEl) amtEl.textContent = `撥補量：${step}${unit}`;
+    }
+
+    function transfer() {
+      if (fromVal < step) return false;
+      fromVal -= step;
+      toVal += step;
+      el.classList.remove("is-sending");
+      void el.offsetWidth;
+      el.classList.add("is-sending");
+      clearTimeout(sendingTimer);
+      sendingTimer = setTimeout(() => el.classList.remove("is-sending"), 380);
+      sync();
+      el.dispatchEvent(new CustomEvent("tm:transfer", {
+        bubbles: true,
+        detail: { from: fromVal, to: toVal, amount: step },
+      }));
+      return true;
+    }
+
+    function swap() {
+      const tmp = fromVal;
+      fromVal = toVal;
+      toVal = tmp;
+      sync();
+      el.dispatchEvent(new CustomEvent("tm:transfer", {
+        bubbles: true,
+        detail: { from: fromVal, to: toVal, amount: 0, swapped: true },
+      }));
+    }
+
+    sync();
+    el._tmCurrencyFlow = { transfer, swap };
+    return el._tmCurrencyFlow;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-72: Fan-Out Overlapping Monospace Operator Nameplate Stack
+     ------------------------------------------------------------------------ */
+  function createAvatarPile(el) {
+    if (el._tmAvatarPile) return el._tmAvatarPile;
+    const badges = Array.from(el.querySelectorAll(".tm-ap-badge"));
+    const readout = el.querySelector(".tm-ap-readout");
+
+    function select(idx) {
+      const target = badges[idx];
+      if (!target) return;
+      badges.forEach((b, i) => b.setAttribute("aria-pressed", i === idx ? "true" : "false"));
+      el.classList.add("is-fanned");
+      const code = target.textContent.trim();
+      const name = target.dataset.name || code;
+      const role = target.dataset.role || "";
+      if (readout) readout.textContent = `${code} · ${name}${role ? " — " + role : ""}`;
+      el.dispatchEvent(new CustomEvent("tm:operator", {
+        bubbles: true,
+        detail: { code, name, role },
+      }));
+    }
+
+    badges.forEach((badge, idx) => {
+      badge.addEventListener("click", () => select(idx));
+    });
+
+    if (badges.length) select(0);
+    el._tmAvatarPile = { select };
+    return el._tmAvatarPile;
+  }
+
   function init(root) {
     const scope = root || document;
     scope.querySelectorAll("[data-tm-odometer]").forEach(createOdometer);
@@ -2509,6 +3150,18 @@
     scope.querySelectorAll("[data-tm-countdown]").forEach(createCountdown);
     scope.querySelectorAll("[data-tm-undo-bar]").forEach(createUndoBar);
     scope.querySelectorAll("[data-tm-ticker-strip]").forEach(createTickerStrip);
+    scope.querySelectorAll("[data-tm-card-deck]").forEach(createCardDeck);
+    scope.querySelectorAll("[data-tm-loupe-zoom]").forEach(createLoupeZoom);
+    scope.querySelectorAll("[data-tm-code-block]").forEach(createCodeBlock);
+    scope.querySelectorAll("[data-tm-kanban-mini]").forEach(createKanbanMini);
+    scope.querySelectorAll("[data-tm-mini-cal]").forEach(createMiniCal);
+    scope.querySelectorAll("[data-tm-kbd-hud]").forEach(createKbdHud);
+    scope.querySelectorAll("[data-tm-letter-swap]").forEach(createLetterSwap);
+    scope.querySelectorAll("[data-tm-underline-sweep]").forEach(createUnderlineSweep);
+    scope.querySelectorAll("[data-tm-swatch-bar]").forEach(createSwatchBar);
+    scope.querySelectorAll("[data-tm-waveform]").forEach(createWaveform);
+    scope.querySelectorAll("[data-tm-currency-flow]").forEach(createCurrencyFlow);
+    scope.querySelectorAll("[data-tm-avatar-pile]").forEach(createAvatarPile);
   }
 
   return {
@@ -2574,5 +3227,17 @@
     createCountdown,
     createUndoBar,
     createTickerStrip,
+    createCardDeck,
+    createLoupeZoom,
+    createCodeBlock,
+    createKanbanMini,
+    createMiniCal,
+    createKbdHud,
+    createLetterSwap,
+    createUnderlineSweep,
+    createSwatchBar,
+    createWaveform,
+    createCurrencyFlow,
+    createAvatarPile,
   };
 });

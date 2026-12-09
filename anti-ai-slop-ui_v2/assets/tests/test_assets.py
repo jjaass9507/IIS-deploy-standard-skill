@@ -164,6 +164,9 @@ class TestBundledAssets(unittest.TestCase):
             ".tm-flow-beam", ".tm-ring-gauge", ".tm-heatmap", ".tm-bar-chart",
             ".tm-diff-ledger", ".tm-pin-map", ".tm-terminal", ".tm-inline-edit",
             ".tm-otp-cells", ".tm-countdown", ".tm-undo-bar", ".tm-ticker-strip",
+            ".tm-card-deck", ".tm-loupe-zoom", ".tm-code-block", ".tm-kanban-mini",
+            ".tm-mini-cal", ".tm-kbd-hud", ".tm-letter-swap", ".tm-underline-sweep",
+            ".tm-swatch-bar", ".tm-waveform", ".tm-currency-flow", ".tm-avatar-pile",
         )
         attrs = (
             "data-tm-odometer", "data-tm-splitflap", "data-tm-gauge", "data-tm-detent",
@@ -181,9 +184,12 @@ class TestBundledAssets(unittest.TestCase):
             "data-tm-flow-beam", "data-tm-ring-gauge", "data-tm-heatmap", "data-tm-bar-chart",
             "data-tm-diff-ledger", "data-tm-pin-map", "data-tm-terminal", "data-tm-inline-edit",
             "data-tm-otp-cells", "data-tm-countdown", "data-tm-undo-bar", "data-tm-ticker-strip",
+            "data-tm-card-deck", "data-tm-loupe-zoom", "data-tm-code-block", "data-tm-kanban-mini",
+            "data-tm-mini-cal", "data-tm-kbd-hud", "data-tm-letter-swap", "data-tm-underline-sweep",
+            "data-tm-swatch-bar", "data-tm-waveform", "data-tm-currency-flow", "data-tm-avatar-pile",
         )
-        self.assertEqual(len(classes), 60)
-        self.assertEqual(len(attrs), 60)
+        self.assertEqual(len(classes), 72)
+        self.assertEqual(len(attrs), 72)
         for cls in classes:
             with self.subTest(widget=cls):
                 self.assertIn(cls, motion_css)

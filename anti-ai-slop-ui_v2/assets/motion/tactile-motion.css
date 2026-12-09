@@ -1,6 +1,6 @@
 /*
- * Tactile Motion Asset Library (tactile-motion.css) — 60 Physical & Craft UI Mechanisms
- * Zero-dependency physical & mechanical micro-interaction components (10 categories x 6).
+ * Tactile Motion Asset Library (tactile-motion.css) — 72 Physical & Craft UI Mechanisms
+ * Zero-dependency physical & mechanical micro-interaction components (12 categories x 6).
  *
  * Telemetry & Readouts (6):
  *   TM-01 .tm-odometer       — Per-digit mechanical carry-drum rolling counter
@@ -81,6 +81,22 @@
  *   TM-58 .tm-countdown      — Precision SLA countdown timer with threshold bar
  *   TM-59 .tm-undo-bar       — Optimistic delete undo bar with draining timer rail
  *   TM-60 .tm-ticker-strip   — Pause-on-hover seamless control-room telemetry marquee
+ *
+ * Card Deck, Optics & Code Workbench (6):
+ *   TM-61 .tm-card-deck      — Stacked physical work-order card deck with flick cycle
+ *   TM-62 .tm-loupe-zoom     — Precision 2.4x optical loupe magnifier viewport
+ *   TM-63 .tm-code-block     — Line-numbered SQL/config box with line pin & LED copy
+ *   TM-64 .tm-kanban-mini    — Compact 3-lane FLIP-animated workflow transfer board
+ *   TM-65 .tm-mini-cal       — Mechanical 14-day range picker calendar grid
+ *   TM-66 .tm-kbd-hud        — Live 3D mechanical keycap shortcut HUD
+ *
+ * Kinetic Type, Glaze Swatch & Signal Craft (6):
+ *   TM-67 .tm-letter-swap    — Staggered per-character vertical slot-roll button
+ *   TM-68 .tm-underline-sweep — Direction-aware comes-in-goes-out hairline link bar
+ *   TM-69 .tm-swatch-bar     — 8-glaze WCAG-safe industrial color swatch selector
+ *   TM-70 .tm-waveform       — 16-band GPU scaleY vibration/audio spectrum monitor
+ *   TM-71 .tm-currency-flow  — Dual-bin inventory/quota transfer card with conduit pulse
+ *   TM-72 .tm-avatar-pile    — Fan-out overlapping monospace operator nameplate stack
  *
  * Consumes --ui-* tokens from presets.css when present, with standalone fallbacks.
  * Strictly animates GPU-friendly transform, opacity, and clip-path, and honors
@@ -3290,6 +3306,800 @@
 }
 
 /* ==========================================================================
+   61. Stacked Physical Work-Order Card Deck (.tm-card-deck)
+   ========================================================================== */
+.tm-card-deck {
+  position: relative;
+  width: 100%;
+  min-height: 118px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tm-deck-card {
+  position: absolute;
+  inset: 0 0 auto 0;
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  box-shadow: 0 3px 0 var(--ui-line, #9da8b3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform-origin: 50% 100%;
+  transition: transform 260ms var(--tm-ease-out), opacity 220ms ease;
+}
+
+.tm-deck-card[data-pos="0"] {
+  z-index: 3;
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.tm-deck-card[data-pos="1"] {
+  z-index: 2;
+  transform: translateY(10px) scale(0.96);
+  opacity: 0.86;
+}
+
+.tm-deck-card[data-pos="2"] {
+  z-index: 1;
+  transform: translateY(20px) scale(0.92);
+  opacity: 0.68;
+}
+
+.tm-deck-card.is-flicking {
+  transform: translateX(26px) translateY(-6px) rotate(3deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tm-deck-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font: 700 0.7rem/1.2 var(--ui-mono, monospace);
+  color: var(--ui-muted, #52606d);
+  margin-bottom: 0.32rem;
+}
+
+.tm-deck-title {
+  margin: 0;
+  font: 700 0.86rem/1.3 var(--ui-font, sans-serif);
+}
+
+.tm-deck-sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.76rem;
+  color: var(--ui-ink-secondary, #3e4c59);
+}
+
+/* ==========================================================================
+   62. Precision 2.4x Optical Loupe Magnifier Viewport (.tm-loupe-zoom)
+   ========================================================================== */
+.tm-loupe-zoom {
+  position: relative;
+  width: 100%;
+  height: 126px;
+  overflow: hidden;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.tm-loupe-zoom:focus-visible {
+  outline: 2px solid var(--ui-action, #b83514);
+  outline-offset: 2px;
+}
+
+.tm-loupe-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tm-loupe-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 78px;
+  height: 78px;
+  margin: -39px 0 0 -39px;
+  border-radius: 50%;
+  border: 2px solid var(--ui-action, #b83514);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  background: var(--ui-lcd-bg, #151c20);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(50%, 50%, 0) scale(0.86);
+  transition: opacity 160ms ease, transform 160ms var(--tm-ease-out);
+}
+
+.tm-loupe-zoom.is-active .tm-loupe-lens {
+  opacity: 1;
+}
+
+.tm-loupe-magnified {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.tm-loupe-crosshair {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tm-loupe-crosshair::before,
+.tm-loupe-crosshair::after {
+  content: "";
+  position: absolute;
+  background: rgba(184, 53, 20, 0.55);
+}
+
+.tm-loupe-crosshair::before {
+  left: 50%;
+  top: 12%;
+  bottom: 12%;
+  width: 1px;
+}
+
+.tm-loupe-crosshair::after {
+  top: 50%;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+}
+
+.tm-loupe-hud {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 0.14rem 0.42rem;
+  border-radius: 3px;
+  background: rgba(21, 28, 32, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font: 700 0.66rem/1.2 var(--ui-mono, monospace);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   63. Line-Numbered SQL / Config Box with Line Pin & LED Copy (.tm-code-block)
+   ========================================================================== */
+.tm-code-block {
+  width: 100%;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  overflow: hidden;
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.36rem 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.tm-code-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.2rem 0.48rem;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font: 700 0.68rem/1.1 var(--ui-mono, monospace);
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.tm-code-copy:active {
+  transform: translateY(1px);
+}
+
+.tm-code-copy.is-copied {
+  border-color: #2f9e66;
+  background: rgba(47, 158, 102, 0.22);
+}
+
+.tm-code-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ui-lcd-muted, #87a09a);
+  transition: background-color 140ms ease;
+}
+
+.tm-code-copy.is-copied .tm-code-led {
+  background: #38c172;
+}
+
+.tm-code-body {
+  padding: 0.35rem 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.tm-code-line {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.12rem 0.6rem;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.tm-code-line.is-pinned {
+  background: rgba(184, 53, 20, 0.22);
+  border-left-color: var(--ui-action, #b83514);
+}
+
+.tm-code-ln {
+  color: var(--ui-lcd-muted, #87a09a);
+  text-align: right;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-code-txt {
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   64. Compact 3-Lane FLIP-Animated Workflow Transfer Board (.tm-kanban-mini)
+   ========================================================================== */
+.tm-kanban-mini {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.tm-kb-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+  padding: 0.42rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  min-height: 112px;
+}
+
+.tm-kb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 0.68rem/1.2 var(--ui-mono, monospace);
+  color: var(--ui-muted, #52606d);
+  padding-bottom: 0.22rem;
+  border-bottom: 1px solid var(--ui-line, #c8d0d8);
+}
+
+.tm-kb-count {
+  font-variant-numeric: tabular-nums;
+  padding: 0.05rem 0.3rem;
+  border-radius: 3px;
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  border: 1px solid var(--ui-line, #c8d0d8);
+}
+
+.tm-kb-list {
+  display: grid;
+  gap: 0.34rem;
+}
+
+.tm-kb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.26rem;
+  padding: 0.36rem 0.42rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  box-shadow: 0 2px 0 var(--ui-line, #9da8b3);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.tm-kb-acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.22rem;
+}
+
+.tm-kb-move {
+  padding: 0.1rem 0.34rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.68rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+  transition: transform 110ms ease, background-color 140ms ease;
+}
+
+.tm-kb-move:active {
+  transform: translateY(1px);
+}
+
+.tm-kb-move:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+/* ==========================================================================
+   65. Mechanical 14-Day Range Picker Calendar Grid (.tm-mini-cal)
+   ========================================================================== */
+.tm-mini-cal {
+  width: 100%;
+  display: grid;
+  gap: 0.42rem;
+}
+
+.tm-cal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 0.72rem/1.2 var(--ui-mono, monospace);
+  color: var(--ui-muted, #52606d);
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-cal-readout {
+  padding: 0.14rem 0.42rem;
+  border-radius: 3px;
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+}
+
+.tm-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.28rem;
+}
+
+.tm-cal-day {
+  padding: 0.32rem 0.15rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.72rem/1.1 var(--ui-mono, monospace);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ui-line, #9da8b3);
+  transition: transform 110ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.tm-cal-day:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ui-line, #9da8b3);
+}
+
+.tm-cal-day.is-in-range {
+  background: var(--ui-surface-subtle, #dce4ec);
+  border-color: var(--ui-action, #134b70);
+}
+
+.tm-cal-day.is-edge {
+  background: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  border-color: var(--ui-action, #134b70);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+   66. Live 3D Mechanical Keycap Shortcut HUD (.tm-kbd-hud)
+   ========================================================================== */
+.tm-kbd-hud {
+  width: 100%;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tm-kbd-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+  align-items: center;
+}
+
+.tm-kbd-cap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.34rem 0.58rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  box-shadow: 0 3px 0 var(--ui-line-strong, #2a323b), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  font: 700 0.72rem/1.1 var(--ui-mono, monospace);
+  cursor: pointer;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+.tm-kbd-cap kbd {
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font: 700 0.68rem/1 var(--ui-mono, monospace);
+}
+
+.tm-kbd-cap.is-pressed,
+.tm-kbd-cap:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--ui-line-strong, #2a323b);
+  background: var(--ui-action, #b83514);
+  color: var(--ui-action-ink, #ffffff);
+}
+
+.tm-kbd-readout {
+  padding: 0.32rem 0.55rem;
+  border-radius: 3px;
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font: 700 0.72rem/1.25 var(--ui-mono, monospace);
+}
+
+/* ==========================================================================
+   67. Staggered Per-Character Vertical Slot-Roll Button (.tm-letter-swap)
+   ========================================================================== */
+.tm-letter-swap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.52rem 0.92rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  font: 700 0.82rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+  transition: transform 110ms ease, box-shadow 110ms ease;
+}
+
+.tm-letter-swap:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.32);
+}
+
+.tm-ls-track {
+  display: inline-flex;
+  align-items: center;
+}
+
+.tm-ls-char {
+  position: relative;
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  line-height: 1.2em;
+}
+
+.tm-ls-top,
+.tm-ls-bot {
+  display: block;
+  transition: transform 240ms var(--tm-ease-out);
+  transition-delay: var(--tm-d, 0ms);
+}
+
+.tm-ls-bot {
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+.tm-letter-swap.is-swapped .tm-ls-top,
+.tm-letter-swap:focus-visible .tm-ls-top {
+  transform: translateY(-100%);
+}
+
+.tm-letter-swap.is-swapped .tm-ls-bot,
+.tm-letter-swap:focus-visible .tm-ls-bot {
+  transform: translateY(-100%);
+}
+
+/* ==========================================================================
+   68. Direction-Aware Comes-In-Goes-Out Hairline Link Bar (.tm-underline-sweep)
+   ========================================================================== */
+.tm-underline-sweep {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+  width: 100%;
+}
+
+.tm-ul-link {
+  position: relative;
+  display: inline-block;
+  padding: 0.24rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink, #181d23);
+  font: 700 0.82rem/1.3 var(--ui-font, sans-serif);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.tm-ul-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ui-action, #b83514);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 240ms var(--tm-ease-out);
+}
+
+.tm-ul-link[aria-current="true"]::after,
+.tm-ul-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* ==========================================================================
+   69. 8-Glaze WCAG-Safe Industrial Color Swatch Selector (.tm-swatch-bar)
+   ========================================================================== */
+.tm-swatch-bar {
+  width: 100%;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tm-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.34rem;
+}
+
+.tm-swatch-btn {
+  height: 28px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 0 rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+  transition: transform 130ms var(--tm-ease-out), border-color 140ms ease, box-shadow 130ms ease;
+}
+
+.tm-swatch-btn[aria-pressed="true"] {
+  border-color: var(--ui-ink, #181d23);
+  transform: translateY(1px) scale(0.95);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.tm-swatch-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.55rem;
+  border-radius: 3px;
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font: 700 0.72rem/1.2 var(--ui-mono, monospace);
+}
+
+.tm-swatch-chip {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  vertical-align: -2px;
+  margin-right: 0.36rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* ==========================================================================
+   70. 16-Band GPU ScaleY Vibration / Audio Spectrum Monitor (.tm-waveform)
+   ========================================================================== */
+.tm-waveform {
+  width: 100%;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.tm-wf-screen {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  align-items: end;
+  gap: 3px;
+  height: 76px;
+  padding: 0.48rem 0.55rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-lcd-bg, #151c20);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.tm-wf-bar {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px 2px 0 0;
+  background: #2f9e66;
+  transform-origin: bottom center;
+  transform: scaleY(0.2);
+  will-change: transform;
+}
+
+.tm-waveform.is-alert .tm-wf-bar {
+  background: #c93b2b;
+}
+
+.tm-wf-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 0.7rem/1.2 var(--ui-mono, monospace);
+  color: var(--ui-muted, #52606d);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   71. Dual-Bin Inventory / Quota Transfer Card (.tm-currency-flow)
+   ========================================================================== */
+.tm-currency-flow {
+  width: 100%;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tm-cf-lanes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tm-cf-bin {
+  padding: 0.46rem 0.58rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-cf-lbl {
+  display: block;
+  font: 700 0.66rem/1.2 var(--ui-mono, monospace);
+  color: var(--ui-muted, #52606d);
+}
+
+.tm-cf-val {
+  display: block;
+  margin-top: 0.16rem;
+  font: 700 1.02rem/1.1 var(--ui-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-cf-conduit {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ui-line, #c8d0d8);
+  overflow: hidden;
+}
+
+.tm-cf-pulse {
+  position: absolute;
+  inset: 0;
+  background: var(--ui-action, #b83514);
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.tm-currency-flow.is-sending .tm-cf-pulse {
+  opacity: 1;
+  transition: transform 340ms var(--tm-ease-out), opacity 120ms ease;
+  transform: translateX(100%);
+}
+
+.tm-cf-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font: 700 0.72rem/1.2 var(--ui-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   72. Fan-Out Overlapping Monospace Operator Nameplate Stack (.tm-avatar-pile)
+   ========================================================================== */
+.tm-avatar-pile {
+  width: 100%;
+  display: grid;
+  gap: 0.46rem;
+}
+
+.tm-ap-row {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 6px;
+}
+
+.tm-ap-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--ui-surface, #f4f6f8);
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font: 700 0.66rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 200ms var(--tm-ease-out), border-color 140ms ease, background-color 140ms ease;
+}
+
+.tm-ap-badge:first-child {
+  margin-left: 0;
+}
+
+.tm-ap-badge[aria-pressed="true"] {
+  background: var(--ui-action, #b83514);
+  color: var(--ui-action-ink, #ffffff);
+  z-index: 4;
+  transform: translateY(-3px);
+}
+
+.tm-avatar-pile.is-fanned .tm-ap-badge:nth-child(2) { transform: translateX(8px); }
+.tm-avatar-pile.is-fanned .tm-ap-badge:nth-child(3) { transform: translateX(16px); }
+.tm-avatar-pile.is-fanned .tm-ap-badge:nth-child(4) { transform: translateX(24px); }
+.tm-avatar-pile.is-fanned .tm-ap-badge:nth-child(5) { transform: translateX(32px); }
+
+.tm-ap-readout {
+  padding: 0.3rem 0.55rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line, #c8d0d8);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.72rem/1.25 var(--ui-mono, monospace);
+}
+
+/* ==========================================================================
    Accessibility & Device Capability Safeguards
    ========================================================================== */
 @media (hover: hover) and (pointer: fine) {
@@ -3310,6 +4120,17 @@
   .tm-radial-opt:hover { background: var(--ui-action, #134b70); color: var(--ui-action-ink, #ffffff); }
   .tm-hm-cell:hover { transform: scale(1.1); border-color: var(--ui-ink, #181d23); }
   .tm-map-pin:hover { transform: scale(1.18); }
+  .tm-code-line:hover { background: rgba(255, 255, 255, 0.06); }
+  .tm-cal-day:hover:not(.is-edge) { border-color: var(--ui-action, #134b70); }
+  .tm-kbd-cap:hover:not(:active):not(.is-pressed) { transform: translateY(-1px); }
+  .tm-letter-swap:hover .tm-ls-top,
+  .tm-letter-swap:hover .tm-ls-bot { transform: translateY(-100%); }
+  .tm-ul-link:hover::after { transform: scaleX(1); transform-origin: left center; }
+  .tm-swatch-btn:hover:not([aria-pressed="true"]) { transform: translateY(-2px); }
+  .tm-ap-row:hover .tm-ap-badge:nth-child(2) { transform: translateX(8px); }
+  .tm-ap-row:hover .tm-ap-badge:nth-child(3) { transform: translateX(16px); }
+  .tm-ap-row:hover .tm-ap-badge:nth-child(4) { transform: translateX(24px); }
+  .tm-ap-row:hover .tm-ap-badge:nth-child(5) { transform: translateX(32px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3375,7 +4196,22 @@
   .tm-inline-edit,
   .tm-otp-box,
   .tm-cd-fill,
-  .tm-undo-bar {
+  .tm-undo-bar,
+  .tm-deck-card,
+  .tm-loupe-lens,
+  .tm-code-copy,
+  .tm-code-led,
+  .tm-code-line,
+  .tm-kb-move,
+  .tm-cal-day,
+  .tm-kbd-cap,
+  .tm-letter-swap,
+  .tm-ls-top,
+  .tm-ls-bot,
+  .tm-ul-link::after,
+  .tm-swatch-btn,
+  .tm-cf-pulse,
+  .tm-ap-badge {
     transition-duration: 0.01ms !important;
   }
 }
