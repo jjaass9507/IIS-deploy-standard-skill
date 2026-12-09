@@ -1,11 +1,11 @@
 /**
- * Tactile Motion Asset Library (tactile-motion.js) — 84 Physical & Craft UI Mechanisms
+ * Tactile Motion Asset Library (tactile-motion.js) — 114 Physical & Craft UI Mechanisms
  * Zero-dependency vanilla JS controllers + reusable Hooke's-law spring engine.
  *
  * Works in plain HTML/Flask/FastAPI templates or React/Vue wrappers:
  *   TactileMotion.init(document);
  *
- * Widgets (TM-01 ~ TM-84, organized across 14 functional domains x 6):
+ * Widgets (TM-01 ~ TM-114, organized across 19 functional domains x 6):
  *   - [data-tm-odometer]      : TM-01 Per-digit mechanical carry-drum counter
  *   - [data-tm-splitflap]     : TM-02 3D mechanical split-flap character cells
  *   - [data-tm-gauge]         : TM-03 Spring-damped analog needle & vernier gauge
@@ -90,6 +90,36 @@
  *   - [data-tm-matrix-pulse]  : TM-82 3x3 industrial LED scan-matrix activity indicator
  *   - [data-tm-count-badge]   : TM-83 Directional vertical-rolling delta counter badge
  *   - [data-tm-ticket-stub]   : TM-84 Perforated tear-off receipt confirmation stub
+ *   - [data-tm-uptime-track]  : TM-85 30-day service health status tracker strip
+ *   - [data-tm-bullet-chart]  : TM-86 Tufte bullet target-vs-actual attainment bar
+ *   - [data-tm-funnel-steps]  : TM-87 Stepped conversion/throughput funnel bar list
+ *   - [data-tm-radar-sweep]   : TM-88 ATC radial radar sweep bearing & blip scope
+ *   - [data-tm-ecg-trace]     : TM-89 Live clinical vital-monitor ECG waveform strip
+ *   - [data-tm-delta-pill]    : TM-90 Bi-directional positive/negative delta comparison bar
+ *   - [data-tm-chrono-watch]  : TM-91 Mechanical chronograph stopwatch & lap splitter
+ *   - [data-tm-patch-matrix]  : TM-92 4x4 Eurorack crosspoint signal routing matrix
+ *   - [data-tm-compass-dial]  : TM-93 Survey/marine azimuth bearing compass dial
+ *   - [data-tm-dip-bank]      : TM-94 8-bit industrial DIP switch bank with binary/hex mask
+ *   - [data-tm-eq-bank]       : TM-95 5-band analog graphic equalizer fader bank
+ *   - [data-tm-contact-sheet] : TM-96 35mm darkroom film contact sheet inspection strip
+ *   - [data-tm-minimap]       : TM-97 Scroll-linked technical document minimap ruler
+ *   - [data-tm-toc-rail]      : TM-98 Editorial table-of-contents rail with progress wire
+ *   - [data-tm-search-hl]     : TM-99 Live keyword highlight & prev/next match navigator
+ *   - [data-tm-footnote-pop]  : TM-100 Tufte inline citation & floating reference card
+ *   - [data-tm-redaction]     : TM-101 Audit redaction mask strip with click-to-reveal
+ *   - [data-tm-hotkey-seq]    : TM-102 Multi-key chord shortcut recorder & validator
+ *   - [data-tm-strength-bar]  : TM-103 4-tier credential strength meter & criteria checks
+ *   - [data-tm-tri-check]     : TM-104 Parent-child indeterminate tri-state checkbox group
+ *   - [data-tm-rate-scale]    : TM-105 5-level incident severity/priority stepped scale
+ *   - [data-tm-chip-input]    : TM-106 Enter-to-tag & Backspace-to-pop nameplate input bar
+ *   - [data-tm-split-btn]     : TM-107 Primary action + mode-switch dropdown split button
+ *   - [data-tm-sig-pad]       : TM-108 Field sign-off canvas handwritten signature pad
+ *   - [data-tm-spotlight-card]: TM-109 Cursor-following matte optical spotlight card
+ *   - [data-tm-marquee-3d]    : TM-110 Dual-row opposing tilted nameplate marquee
+ *   - [data-tm-slice-scrubber]: TM-111 Multi-layer BIM/floor cross-section stack viewer
+ *   - [data-tm-audit-trail]   : TM-112 State-transition timeline stepper & replay player
+ *   - [data-tm-resizer-box]   : TM-113 Draggable responsive breakpoint width tester
+ *   - [data-tm-glass-shutter] : TM-114 Slatted louver shutter reveal panel
  *
  * Reusable Engine Primitives (for synthesizing new custom physical widgets):
  *   - TactileMotion.createSpring({ initial, stiffness, damping, onUpdate })
@@ -3558,6 +3588,1190 @@
     return el._tmTicketStub;
   }
 
+  /* ------------------------------------------------------------------------
+     TM-85: 30-Day Service Health Uptime Tracker
+     ------------------------------------------------------------------------ */
+  function createUptimeTrack(el) {
+    if (el._tmUptimeTrack) return el._tmUptimeTrack;
+    const barsWrap = el.querySelector(".tm-ut-bars");
+    const detailEl = el.querySelector(".tm-ut-detail");
+    const pctEl = el.querySelector(".tm-ut-pct");
+    if (!barsWrap) return null;
+
+    const states = (el.dataset.tmSeries || "ok,ok,ok,ok,ok,ok,warn,ok,ok,ok,ok,ok,ok,ok,maint,ok,ok,ok,ok,ok,ok,down,ok,ok,ok,ok,ok,warn,ok,ok").split(",");
+    const labels = { ok: "正常 100%", warn: "延遲尖峰 98.4%", down: "連線中斷 4 分", maint: "排程維護窗口" };
+    if (!barsWrap.children.length) {
+      states.slice(0, 30).forEach((st, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tm-ut-bar";
+        b.dataset.state = st.trim() || "ok";
+        b.dataset.day = String(idx + 1);
+        b.setAttribute("aria-label", `第 ${idx + 1} 日：${labels[b.dataset.state] || "正常"}`);
+        barsWrap.appendChild(b);
+      });
+    }
+    const bars = Array.from(barsWrap.querySelectorAll(".tm-ut-bar"));
+
+    function calcPct() {
+      const okCount = bars.filter((b) => b.dataset.state === "ok" || b.dataset.state === "maint").length;
+      if (pctEl) pctEl.textContent = `${((okCount / Math.max(1, bars.length)) * 100).toFixed(2)}%`;
+    }
+
+    function focusBar(bar) {
+      bars.forEach((b) => b.classList.toggle("is-selected", b === bar));
+      const d = Number(bar.dataset.day || 1);
+      const st = bar.dataset.state || "ok";
+      if (detailEl) detailEl.textContent = `D-${30 - d} · ${labels[st] || st}`;
+      el.dispatchEvent(new CustomEvent("tm:uptime", { bubbles: true, detail: { day: d, state: st } }));
+    }
+
+    bars.forEach((bar) => {
+      bar.addEventListener("pointerenter", () => focusBar(bar));
+      bar.addEventListener("click", () => {
+        const order = ["ok", "warn", "down", "maint"];
+        const next = order[(order.indexOf(bar.dataset.state) + 1) % order.length];
+        bar.dataset.state = next;
+        calcPct();
+        focusBar(bar);
+      });
+    });
+
+    calcPct();
+    el._tmUptimeTrack = { focus: (i) => bars[i] && focusBar(bars[i]) };
+    return el._tmUptimeTrack;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-86: Tufte Bullet Target Attainment Chart
+     ------------------------------------------------------------------------ */
+  function createBulletChart(el) {
+    if (el._tmBulletChart) return el._tmBulletChart;
+    const fill = el.querySelector(".tm-bc-fill");
+    const targetMark = el.querySelector(".tm-bc-target");
+    const valEl = el.querySelector(".tm-bc-val");
+    const max = Number(el.dataset.tmMax || 100);
+    const target = Number(el.dataset.tmTarget || 85);
+    const unit = el.dataset.tmUnit || "%";
+    let value = Number(el.dataset.tmValue || 76);
+
+    function set(v) {
+      value = Math.max(0, Math.min(max, Number(v)));
+      if (fill) fill.style.transform = `scaleX(${(value / max).toFixed(4)})`;
+      if (targetMark) targetMark.style.left = `${((target / max) * 100).toFixed(1)}%`;
+      if (valEl) {
+        const diff = value - target;
+        valEl.textContent = `${value}${unit} / 目標 ${target}${unit} (${diff >= 0 ? "+" : ""}${diff})`;
+      }
+      el.dispatchEvent(new CustomEvent("tm:bullet", { bubbles: true, detail: { value, target } }));
+    }
+
+    set(value);
+    el._tmBulletChart = { set };
+    return el._tmBulletChart;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-87: Stepped Throughput Funnel Bar List
+     ------------------------------------------------------------------------ */
+  function createFunnelSteps(el) {
+    if (el._tmFunnelSteps) return el._tmFunnelSteps;
+    const rows = Array.from(el.querySelectorAll(".tm-fn-row"));
+    const maxVal = Math.max(1, ...rows.map((r) => Number(r.dataset.val || 0)));
+
+    rows.forEach((row) => {
+      const ratio = Math.max(0.05, Math.min(1, Number(row.dataset.val || 0) / maxVal));
+      const bar = row.querySelector(".tm-fn-bar");
+      if (bar) bar.style.transform = `scaleX(${ratio.toFixed(3)})`;
+      row.addEventListener("click", () => {
+        const already = row.classList.contains("is-active");
+        rows.forEach((r) => r.classList.remove("is-active"));
+        if (!already) {
+          row.classList.add("is-active");
+          el.classList.add("has-focus");
+        } else {
+          el.classList.remove("has-focus");
+        }
+        el.dispatchEvent(new CustomEvent("tm:funnel", {
+          bubbles: true,
+          detail: { label: row.dataset.label || "", value: Number(row.dataset.val || 0), active: !already },
+        }));
+      });
+    });
+
+    el._tmFunnelSteps = {
+      clear() {
+        rows.forEach((r) => r.classList.remove("is-active"));
+        el.classList.remove("has-focus");
+      },
+    };
+    return el._tmFunnelSteps;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-88: ATC Radial Radar Sweep Scope
+     ------------------------------------------------------------------------ */
+  function createRadarSweep(el) {
+    if (el._tmRadarSweep) return el._tmRadarSweep;
+    const blips = Array.from(el.querySelectorAll(".tm-rd-blip"));
+    const titleEl = el.querySelector(".tm-rd-title");
+    const metaEl = el.querySelector(".tm-rd-meta");
+    let paused = prefersReducedMotion();
+    if (paused) el.classList.add("is-paused");
+
+    function select(idx) {
+      const target = blips[idx];
+      if (!target) return;
+      blips.forEach((b, i) => b.setAttribute("aria-pressed", i === idx ? "true" : "false"));
+      if (titleEl) titleEl.textContent = target.dataset.code || "TGT";
+      if (metaEl) metaEl.textContent = target.dataset.meta || "";
+      el.dispatchEvent(new CustomEvent("tm:radar", {
+        bubbles: true,
+        detail: { code: target.dataset.code || "", meta: target.dataset.meta || "" },
+      }));
+    }
+
+    blips.forEach((b, i) => b.addEventListener("click", () => select(i)));
+    if (blips.length) select(0);
+
+    function toggle() {
+      paused = !paused;
+      el.classList.toggle("is-paused", paused);
+      return !paused;
+    }
+
+    el._tmRadarSweep = { select, toggle };
+    return el._tmRadarSweep;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-89: Live Clinical Vital-Monitor ECG Strip
+     ------------------------------------------------------------------------ */
+  function createEcgTrace(el) {
+    if (el._tmEcgTrace) return el._tmEcgTrace;
+    const bpmEl = el.querySelector(".tm-ecg-bpm");
+    const stateEl = el.querySelector(".tm-ecg-state");
+    const modes = {
+      normal: { bpm: "72 BPM", text: "正常竇性節律 · 穩定" },
+      warn: { bpm: "108 BPM", text: "負載偏高 · 持續追蹤" },
+      alert: { bpm: "146 BPM", text: "尖峰異常 · 立即檢核" },
+    };
+
+    function setMode(mode) {
+      const key = modes[mode] ? mode : "normal";
+      el.classList.remove("is-warn", "is-alert");
+      if (key === "warn") el.classList.add("is-warn");
+      if (key === "alert") el.classList.add("is-alert");
+      if (bpmEl) bpmEl.textContent = modes[key].bpm;
+      if (stateEl) stateEl.textContent = modes[key].text;
+      el.dispatchEvent(new CustomEvent("tm:ecg", { bubbles: true, detail: { mode: key } }));
+    }
+
+    function togglePause() {
+      const p = el.classList.toggle("is-paused");
+      return !p;
+    }
+
+    setMode(el.dataset.tmMode || "normal");
+    el._tmEcgTrace = { setMode, togglePause };
+    return el._tmEcgTrace;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-90: Bi-Directional Delta Comparison Bar
+     ------------------------------------------------------------------------ */
+  function createDeltaPill(el) {
+    if (el._tmDeltaPill) return el._tmDeltaPill;
+    const bar = el.querySelector(".tm-dp-bar");
+    const badge = el.querySelector(".tm-dp-badge");
+    const maxAbs = Number(el.dataset.tmMax || 50);
+    let val = Number(el.dataset.tmValue || 18.4);
+
+    function set(v) {
+      val = Math.max(-maxAbs, Math.min(maxAbs, Number(v)));
+      el.classList.toggle("is-neg", val < 0);
+      const ratio = Math.min(1, Math.abs(val) / maxAbs);
+      if (bar) bar.style.transform = `scaleX(${ratio.toFixed(3)})`;
+      if (badge) badge.textContent = `${val > 0 ? "+" : ""}${val.toFixed(1)}%`;
+      el.dispatchEvent(new CustomEvent("tm:delta", { bubbles: true, detail: { value: val } }));
+    }
+
+    set(val);
+    el._tmDeltaPill = { set };
+    return el._tmDeltaPill;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-91: Mechanical Chronograph Stopwatch & Lap Splitter
+     ------------------------------------------------------------------------ */
+  function createChronoWatch(el) {
+    if (el._tmChronoWatch) return el._tmChronoWatch;
+    const timeEl = el.querySelector(".tm-ch-time");
+    const handEl = el.querySelector(".tm-ch-hand");
+    const lapsEl = el.querySelector(".tm-ch-laps");
+    const toggleBtn = el.querySelector("[data-ch='toggle']");
+    const lapBtn = el.querySelector("[data-ch='lap']");
+    const resetBtn = el.querySelector("[data-ch='reset']");
+    let elapsed = 0;
+    let running = false;
+    let startTs = 0;
+    let rafId = null;
+    let laps = [];
+
+    function fmt(ms) {
+      const mins = Math.floor(ms / 60000);
+      const secs = Math.floor((ms % 60000) / 1000);
+      const cs = Math.floor((ms % 1000) / 10);
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}.${String(cs).padStart(2, "0")}`;
+    }
+
+    function render(ms) {
+      if (timeEl) timeEl.textContent = fmt(ms);
+      if (handEl) handEl.style.transform = `rotate(${((ms % 60000) / 60000) * 360}deg)`;
+    }
+
+    function tick(now) {
+      if (!running) return;
+      render(elapsed + (now - startTs));
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function toggle() {
+      if (!running) {
+        running = true;
+        startTs = performance.now();
+        if (toggleBtn) { toggleBtn.textContent = "暫停"; toggleBtn.classList.add("is-running"); }
+        rafId = requestAnimationFrame(tick);
+      } else {
+        running = false;
+        elapsed += performance.now() - startTs;
+        if (rafId) cancelAnimationFrame(rafId);
+        if (toggleBtn) { toggleBtn.textContent = "開始"; toggleBtn.classList.remove("is-running"); }
+        render(elapsed);
+      }
+    }
+
+    function lap() {
+      const cur = running ? elapsed + (performance.now() - startTs) : elapsed;
+      if (cur <= 0) return;
+      laps.unshift(fmt(cur));
+      laps = laps.slice(0, 3);
+      if (lapsEl) {
+        lapsEl.innerHTML = "";
+        laps.forEach((t, i) => {
+          const span = document.createElement("span");
+          span.className = "tm-ch-lap";
+          span.textContent = `L${laps.length - i} ${t}`;
+          lapsEl.appendChild(span);
+        });
+      }
+      el.dispatchEvent(new CustomEvent("tm:chrono-lap", { bubbles: true, detail: { lap: fmt(cur) } }));
+    }
+
+    function reset() {
+      running = false;
+      elapsed = 0;
+      laps = [];
+      if (rafId) cancelAnimationFrame(rafId);
+      if (toggleBtn) { toggleBtn.textContent = "開始"; toggleBtn.classList.remove("is-running"); }
+      if (lapsEl) lapsEl.innerHTML = "<span class='tm-ch-lap'>尚無分段紀錄</span>";
+      render(0);
+    }
+
+    if (toggleBtn) toggleBtn.addEventListener("click", toggle);
+    if (lapBtn) lapBtn.addEventListener("click", lap);
+    if (resetBtn) resetBtn.addEventListener("click", reset);
+    render(0);
+    el._tmChronoWatch = { toggle, lap, reset };
+    return el._tmChronoWatch;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-92: 4x4 Eurorack Crosspoint Signal Routing Matrix
+     ------------------------------------------------------------------------ */
+  function createPatchMatrix(el) {
+    if (el._tmPatchMatrix) return el._tmPatchMatrix;
+    const jacks = Array.from(el.querySelectorAll(".tm-pm-jack"));
+    const summaryEl = el.querySelector(".tm-pm-summary");
+
+    function sync() {
+      const active = jacks.filter((j) => j.getAttribute("aria-pressed") === "true").map((j) => j.dataset.route || "");
+      if (summaryEl) summaryEl.textContent = active.length ? `已接通 (${active.length})：${active.join(" · ")}` : "尚無訊號跳線";
+      el.dispatchEvent(new CustomEvent("tm:patch", { bubbles: true, detail: { routes: active } }));
+    }
+
+    jacks.forEach((j) => {
+      j.addEventListener("click", () => {
+        const next = j.getAttribute("aria-pressed") !== "true";
+        j.setAttribute("aria-pressed", next ? "true" : "false");
+        sync();
+      });
+    });
+
+    sync();
+    el._tmPatchMatrix = {
+      clear() {
+        jacks.forEach((j) => j.setAttribute("aria-pressed", "false"));
+        sync();
+      },
+    };
+    return el._tmPatchMatrix;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-93: Survey / Marine Azimuth Compass Dial
+     ------------------------------------------------------------------------ */
+  function createCompassDial(el) {
+    if (el._tmCompassDial) return el._tmCompassDial;
+    const ring = el.querySelector(".tm-cp-ring");
+    const needle = el.querySelector(".tm-cp-needle");
+    const degEl = el.querySelector(".tm-cp-deg");
+    const dirEl = el.querySelector(".tm-cp-dir");
+    let deg = Number(el.dataset.tmDeg || 45);
+    const dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+
+    function setDeg(d) {
+      deg = ((Math.round(d) % 360) + 360) % 360;
+      if (needle) needle.style.transform = `rotate(${deg}deg)`;
+      const sector = dirs[Math.round(deg / 45) % 8];
+      if (degEl) degEl.textContent = `${String(deg).padStart(3, "0")}° ${sector}`;
+      if (dirEl) dirEl.textContent = `方位角 Azimuth · 象限 ${sector}`;
+      el.dispatchEvent(new CustomEvent("tm:compass", { bubbles: true, detail: { deg, sector } }));
+    }
+
+    let dragging = false;
+    function updateFromPointer(e) {
+      const rect = ring.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const rad = Math.atan2(e.clientY - cy, e.clientX - cx);
+      setDeg(rad * (180 / Math.PI) + 90);
+    }
+
+    if (ring) {
+      ring.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        ring.setPointerCapture(e.pointerId);
+        updateFromPointer(e);
+      });
+      ring.addEventListener("pointermove", (e) => { if (dragging) updateFromPointer(e); });
+      ring.addEventListener("pointerup", () => { dragging = false; });
+      ring.addEventListener("pointercancel", () => { dragging = false; });
+    }
+
+    el.querySelectorAll(".tm-cp-step").forEach((btn) => {
+      btn.addEventListener("click", () => setDeg(deg + Number(btn.dataset.step || 15)));
+    });
+
+    setDeg(deg);
+    el._tmCompassDial = { setDeg };
+    return el._tmCompassDial;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-94: 8-Bit Industrial DIP Switch Bank
+     ------------------------------------------------------------------------ */
+  function createDipBank(el) {
+    if (el._tmDipBank) return el._tmDipBank;
+    const switches = Array.from(el.querySelectorAll(".tm-dip-sw"));
+    const readEl = el.querySelector(".tm-dip-readout");
+
+    function sync() {
+      let mask = 0;
+      let bin = "";
+      switches.forEach((sw, i) => {
+        const on = sw.getAttribute("aria-checked") === "true";
+        bin += on ? "1" : "0";
+        if (on) mask |= (1 << (switches.length - 1 - i));
+      });
+      const hex = `0x${mask.toString(16).toUpperCase().padStart(2, "0")}`;
+      if (readEl) readEl.textContent = `BIN ${bin} · HEX ${hex} (${mask})`;
+      el.dispatchEvent(new CustomEvent("tm:dip", { bubbles: true, detail: { mask, hex, bin } }));
+    }
+
+    switches.forEach((sw) => {
+      sw.addEventListener("click", () => {
+        const next = sw.getAttribute("aria-checked") !== "true";
+        sw.setAttribute("aria-checked", next ? "true" : "false");
+        sync();
+      });
+    });
+
+    sync();
+    el._tmDipBank = { sync };
+    return el._tmDipBank;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-95: 5-Band Analog Graphic Equalizer Bank
+     ------------------------------------------------------------------------ */
+  function createEqBank(el) {
+    if (el._tmEqBank) return el._tmEqBank;
+    const cols = Array.from(el.querySelectorAll(".tm-eq-col"));
+    const state = cols.map((c) => Number(c.dataset.db || 0));
+
+    function renderCol(idx) {
+      const col = cols[idx];
+      const db = Math.max(-12, Math.min(12, Math.round(state[idx])));
+      state[idx] = db;
+      const pct = ((12 - db) / 24) * 84 + 8;
+      const thumb = col.querySelector(".tm-eq-thumb");
+      const valEl = col.querySelector(".tm-eq-val");
+      if (thumb) thumb.style.top = `${pct.toFixed(1)}%`;
+      if (valEl) valEl.textContent = `${db > 0 ? "+" : ""}${db}`;
+    }
+
+    cols.forEach((col, idx) => {
+      const track = col.querySelector(".tm-eq-track");
+      if (!track) return;
+      let dragging = false;
+      function update(e) {
+        const rect = track.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        state[idx] = Math.round(12 - ratio * 24);
+        renderCol(idx);
+        el.dispatchEvent(new CustomEvent("tm:eq", { bubbles: true, detail: { bands: state.slice() } }));
+      }
+      track.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        track.setPointerCapture(e.pointerId);
+        update(e);
+      });
+      track.addEventListener("pointermove", (e) => { if (dragging) update(e); });
+      track.addEventListener("pointerup", () => { dragging = false; });
+      track.addEventListener("pointercancel", () => { dragging = false; });
+      renderCol(idx);
+    });
+
+    el._tmEqBank = {
+      setBands(arr) {
+        arr.forEach((v, i) => { if (i < state.length) { state[i] = v; renderCol(i); } });
+      },
+    };
+    return el._tmEqBank;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-96: 35mm Darkroom Film Contact Sheet
+     ------------------------------------------------------------------------ */
+  function createContactSheet(el) {
+    if (el._tmContactSheet) return el._tmContactSheet;
+    const frames = Array.from(el.querySelectorAll(".tm-cs-frame"));
+    const metaEl = el.querySelector(".tm-cs-info");
+    const countEl = el.querySelector(".tm-cs-count");
+
+    function sync(lastFrame) {
+      const picked = frames.filter((f) => f.getAttribute("aria-pressed") === "true");
+      if (countEl) countEl.textContent = `已圈選 ${picked.length} / ${frames.length} 格`;
+      if (metaEl && lastFrame) metaEl.textContent = `${lastFrame.dataset.frame || ""} · ${lastFrame.dataset.exp || ""}`;
+      el.dispatchEvent(new CustomEvent("tm:contact-sheet", {
+        bubbles: true,
+        detail: { selected: picked.map((f) => f.dataset.frame) },
+      }));
+    }
+
+    frames.forEach((f) => {
+      f.addEventListener("click", () => {
+        const next = f.getAttribute("aria-pressed") !== "true";
+        f.setAttribute("aria-pressed", next ? "true" : "false");
+        sync(f);
+      });
+    });
+
+    sync(frames.find((f) => f.getAttribute("aria-pressed") === "true") || frames[0]);
+    el._tmContactSheet = { sync };
+    return el._tmContactSheet;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-97: Scroll-Linked Technical Document Minimap
+     ------------------------------------------------------------------------ */
+  function createMinimap(el) {
+    if (el._tmMinimap) return el._tmMinimap;
+    const doc = el.querySelector(".tm-mm-doc");
+    const rail = el.querySelector(".tm-mm-rail");
+    const lens = el.querySelector(".tm-mm-lens");
+    if (!doc || !rail || !lens) return null;
+
+    function sync() {
+      const maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const ratio = doc.scrollTop / maxScroll;
+      const lensH = Math.max(22, (doc.clientHeight / Math.max(1, doc.scrollHeight)) * 100);
+      lens.style.height = `${lensH.toFixed(1)}%`;
+      const travel = Math.max(0, rail.clientHeight - lens.offsetHeight);
+      lens.style.transform = `translateY(${(ratio * travel).toFixed(1)}px)`;
+    }
+
+    doc.addEventListener("scroll", sync, { passive: true });
+    rail.addEventListener("click", (e) => {
+      const rect = rail.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      doc.scrollTop = ratio * (doc.scrollHeight - doc.clientHeight);
+      sync();
+    });
+
+    requestAnimationFrame(sync);
+    el._tmMinimap = { sync };
+    return el._tmMinimap;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-98: Editorial TOC Rail with Progress Wire
+     ------------------------------------------------------------------------ */
+  function createTocRail(el) {
+    if (el._tmTocRail) return el._tmTocRail;
+    const links = Array.from(el.querySelectorAll(".tm-toc-link"));
+    const wire = el.querySelector(".tm-toc-wire");
+
+    function select(idx) {
+      const target = links[idx];
+      if (!target) return;
+      links.forEach((l, i) => l.setAttribute("aria-current", i === idx ? "true" : "false"));
+      if (wire) {
+        wire.style.height = `${target.offsetHeight}px`;
+        wire.style.transform = `translateY(${target.offsetTop}px)`;
+      }
+      el.dispatchEvent(new CustomEvent("tm:toc", { bubbles: true, detail: { index: idx, label: target.textContent.trim() } }));
+    }
+
+    links.forEach((l, i) => l.addEventListener("click", () => select(i)));
+    requestAnimationFrame(() => select(Math.max(0, links.findIndex((l) => l.getAttribute("aria-current") === "true"))));
+    el._tmTocRail = { select };
+    return el._tmTocRail;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-99: Live Keyword Highlight & Jump Navigator
+     ------------------------------------------------------------------------ */
+  function createSearchHl(el) {
+    if (el._tmSearchHl) return el._tmSearchHl;
+    const input = el.querySelector(".tm-sh-input");
+    const body = el.querySelector(".tm-sh-body");
+    const countEl = el.querySelector(".tm-sh-count");
+    const prevBtn = el.querySelector("[data-sh='prev']");
+    const nextBtn = el.querySelector("[data-sh='next']");
+    if (!input || !body) return null;
+
+    const rawText = body.dataset.raw || body.textContent;
+    body.dataset.raw = rawText;
+    let marks = [];
+    let cur = 0;
+
+    function focusMark(idx) {
+      if (!marks.length) {
+        if (countEl) countEl.textContent = "0 / 0";
+        return;
+      }
+      cur = ((idx % marks.length) + marks.length) % marks.length;
+      marks.forEach((m, i) => m.classList.toggle("is-current", i === cur));
+      if (countEl) countEl.textContent = `${cur + 1} / ${marks.length}`;
+    }
+
+    function run() {
+      const q = input.value.trim();
+      body.textContent = "";
+      marks = [];
+      if (!q) {
+        body.textContent = rawText;
+        focusMark(0);
+        return;
+      }
+      const lower = rawText.toLowerCase();
+      const qLow = q.toLowerCase();
+      let pos = 0;
+      let hit = lower.indexOf(qLow, pos);
+      while (hit !== -1) {
+        if (hit > pos) body.appendChild(document.createTextNode(rawText.slice(pos, hit)));
+        const m = document.createElement("mark");
+        m.textContent = rawText.slice(hit, hit + q.length);
+        body.appendChild(m);
+        marks.push(m);
+        pos = hit + q.length;
+        hit = lower.indexOf(qLow, pos);
+      }
+      if (pos < rawText.length) body.appendChild(document.createTextNode(rawText.slice(pos)));
+      focusMark(0);
+    }
+
+    input.addEventListener("input", run);
+    if (prevBtn) prevBtn.addEventListener("click", () => focusMark(cur - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => focusMark(cur + 1));
+    run();
+    el._tmSearchHl = { run, next: () => focusMark(cur + 1), prev: () => focusMark(cur - 1) };
+    return el._tmSearchHl;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-100: Tufte Inline Citation & Sidenote Card
+     ------------------------------------------------------------------------ */
+  function createFootnotePop(el) {
+    if (el._tmFootnotePop) return el._tmFootnotePop;
+    const refs = Array.from(el.querySelectorAll(".tm-fn-ref"));
+    const card = el.querySelector(".tm-fn-card");
+
+    function show(ref) {
+      refs.forEach((r) => r.setAttribute("aria-expanded", r === ref ? "true" : "false"));
+      if (card) card.textContent = `[${ref.textContent.trim()}] ${ref.dataset.note || ""}`;
+      el.dispatchEvent(new CustomEvent("tm:footnote", { bubbles: true, detail: { id: ref.textContent.trim() } }));
+    }
+
+    refs.forEach((r) => r.addEventListener("click", () => show(r)));
+    if (refs.length) show(refs[0]);
+    el._tmFootnotePop = { show };
+    return el._tmFootnotePop;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-101: Audit Redaction Mask Strip
+     ------------------------------------------------------------------------ */
+  function createRedaction(el) {
+    if (el._tmRedaction) return el._tmRedaction;
+    const masks = Array.from(el.querySelectorAll(".tm-rdx-mask"));
+
+    function setAll(reveal) {
+      masks.forEach((m) => {
+        m.classList.toggle("is-revealed", reveal);
+        m.setAttribute("aria-pressed", reveal ? "true" : "false");
+      });
+    }
+
+    masks.forEach((m) => {
+      m.addEventListener("click", () => {
+        const next = !m.classList.contains("is-revealed");
+        m.classList.toggle("is-revealed", next);
+        m.setAttribute("aria-pressed", next ? "true" : "false");
+        el.dispatchEvent(new CustomEvent("tm:redaction", { bubbles: true, detail: { revealed: next } }));
+      });
+    });
+
+    el._tmRedaction = { setAll };
+    return el._tmRedaction;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-102: Multi-Key Chord Shortcut Recorder
+     ------------------------------------------------------------------------ */
+  function createHotkeySeq(el) {
+    if (el._tmHotkeySeq) return el._tmHotkeySeq;
+    const stage = el.querySelector(".tm-hk-stage");
+    const keysWrap = el.querySelector(".tm-hk-keys");
+    const statusEl = el.querySelector(".tm-hk-status");
+    let recording = false;
+
+    function renderKeys(list) {
+      if (!keysWrap) return;
+      keysWrap.innerHTML = "";
+      list.forEach((k) => {
+        const cap = document.createElement("kbd");
+        cap.className = "tm-hk-cap";
+        cap.textContent = k;
+        keysWrap.appendChild(cap);
+      });
+    }
+
+    function setChord(list) {
+      recording = false;
+      el.classList.remove("is-recording");
+      renderKeys(list);
+      if (statusEl) statusEl.textContent = `已綁定：${list.join(" + ")}`;
+      el.dispatchEvent(new CustomEvent("tm:hotkey", { bubbles: true, detail: { chord: list } }));
+    }
+
+    if (stage) {
+      stage.setAttribute("tabindex", "0");
+      stage.addEventListener("click", () => {
+        recording = true;
+        el.classList.add("is-recording");
+        if (statusEl) statusEl.textContent = "請按下組合鍵（例 Ctrl+Shift+K）...";
+        stage.focus();
+      });
+      stage.addEventListener("keydown", (e) => {
+        if (!recording) return;
+        e.preventDefault();
+        const parts = [];
+        if (e.ctrlKey) parts.push("CTRL");
+        if (e.metaKey) parts.push("CMD");
+        if (e.altKey) parts.push("ALT");
+        if (e.shiftKey) parts.push("SHIFT");
+        const k = e.key.toUpperCase();
+        if (!["CONTROL", "META", "ALT", "SHIFT"].includes(k)) {
+          parts.push(k === " " ? "SPACE" : k);
+          setChord(parts);
+        }
+      });
+    }
+
+    el._tmHotkeySeq = { setChord };
+    return el._tmHotkeySeq;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-103: 4-Tier Credential Strength Meter
+     ------------------------------------------------------------------------ */
+  function createStrengthBar(el) {
+    if (el._tmStrengthBar) return el._tmStrengthBar;
+    const input = el.querySelector(".tm-sb-input");
+    const cells = Array.from(el.querySelectorAll(".tm-sb-cell"));
+    const rules = Array.from(el.querySelectorAll("[data-rule]"));
+    const labelEl = el.querySelector(".tm-sb-label");
+    if (!input) return null;
+
+    const tiers = ["尚未輸入", "弱 (1/4)", "普通 (2/4)", "強 (3/4)", "合規高強度 (4/4)"];
+
+    function evaluate() {
+      const v = input.value || "";
+      const checks = {
+        len: v.length >= 10,
+        upper: /[A-Z]/.test(v),
+        num: /\d/.test(v),
+        sym: /[^A-Za-z0-9]/.test(v),
+      };
+      const score = Object.values(checks).filter(Boolean).length;
+      rules.forEach((r) => r.classList.toggle("is-ok", Boolean(checks[r.dataset.rule])));
+      cells.forEach((c, i) => {
+        c.className = "tm-sb-cell";
+        if (i < score) c.classList.add(`is-l${score}`);
+      });
+      if (labelEl) labelEl.textContent = tiers[score];
+      el.dispatchEvent(new CustomEvent("tm:strength", { bubbles: true, detail: { score } }));
+    }
+
+    input.addEventListener("input", evaluate);
+    evaluate();
+    el._tmStrengthBar = { evaluate };
+    return el._tmStrengthBar;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-104: Parent-Child Indeterminate Tri-State Checkbox Group
+     ------------------------------------------------------------------------ */
+  function createTriCheck(el) {
+    if (el._tmTriCheck) return el._tmTriCheck;
+    const master = el.querySelector("[data-tc-master]");
+    const items = Array.from(el.querySelectorAll("[data-tc-item]"));
+    const badge = el.querySelector(".tm-tc-badge");
+    if (!master) return null;
+
+    function syncFromChildren() {
+      const checkedCount = items.filter((i) => i.checked).length;
+      master.checked = checkedCount === items.length;
+      master.indeterminate = checkedCount > 0 && checkedCount < items.length;
+      if (badge) badge.textContent = `${checkedCount} / ${items.length} 已勾選`;
+      el.dispatchEvent(new CustomEvent("tm:tri-check", {
+        bubbles: true,
+        detail: { checked: checkedCount, total: items.length, indeterminate: master.indeterminate },
+      }));
+    }
+
+    master.addEventListener("change", () => {
+      items.forEach((i) => { i.checked = master.checked; });
+      syncFromChildren();
+    });
+    items.forEach((i) => i.addEventListener("change", syncFromChildren));
+    syncFromChildren();
+    el._tmTriCheck = { sync: syncFromChildren };
+    return el._tmTriCheck;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-105: 5-Level Incident Severity Scale
+     ------------------------------------------------------------------------ */
+  function createRateScale(el) {
+    if (el._tmRateScale) return el._tmRateScale;
+    const steps = Array.from(el.querySelectorAll(".tm-rs-step"));
+    const outEl = el.querySelector(".tm-rs-out");
+    const desc = [
+      "",
+      "S1 低微 · 記錄留存即可",
+      "S2 輕度 · 納入例行檢修",
+      "S3 中度 · 24h 內完成處置",
+      "S4 嚴重 · 立即派工並通報課長",
+      "S5 緊急停線 · 啟動廠區應變會議",
+    ];
+    let level = Number(el.dataset.tmLevel || 3);
+
+    function set(lv) {
+      level = Math.max(1, Math.min(steps.length, Number(lv)));
+      el.dataset.level = String(level);
+      steps.forEach((s, i) => {
+        s.classList.toggle("is-filled", i < level);
+        s.setAttribute("aria-pressed", i + 1 === level ? "true" : "false");
+      });
+      if (outEl) outEl.textContent = desc[level] || `等級 ${level}`;
+      el.dispatchEvent(new CustomEvent("tm:rate", { bubbles: true, detail: { level } }));
+    }
+
+    steps.forEach((s, i) => s.addEventListener("click", () => set(i + 1)));
+    set(level);
+    el._tmRateScale = { set };
+    return el._tmRateScale;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-106: Enter-to-Tag Nameplate Input Bar
+     ------------------------------------------------------------------------ */
+  function createChipInput(el) {
+    if (el._tmChipInput) return el._tmChipInput;
+    const field = el.querySelector(".tm-ci-field");
+    if (!field) return null;
+
+    function getTags() {
+      return Array.from(el.querySelectorAll(".tm-ci-tag")).map((t) => t.dataset.val || "");
+    }
+
+    function emit() {
+      el.dispatchEvent(new CustomEvent("tm:chips", { bubbles: true, detail: { tags: getTags() } }));
+    }
+
+    function addTag(text) {
+      const clean = String(text || "").trim();
+      if (!clean || getTags().includes(clean)) return;
+      const chip = document.createElement("span");
+      chip.className = "tm-ci-tag";
+      chip.dataset.val = clean;
+      chip.textContent = clean;
+      const x = document.createElement("button");
+      x.type = "button";
+      x.className = "tm-ci-x";
+      x.setAttribute("aria-label", `移除 ${clean}`);
+      x.textContent = "×";
+      x.addEventListener("click", () => { chip.remove(); emit(); });
+      chip.appendChild(x);
+      el.insertBefore(chip, field);
+      emit();
+    }
+
+    el.querySelectorAll(".tm-ci-x").forEach((x) => {
+      x.addEventListener("click", () => { x.closest(".tm-ci-tag").remove(); emit(); });
+    });
+
+    field.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === ",") {
+        e.preventDefault();
+        addTag(field.value);
+        field.value = "";
+      } else if (e.key === "Backspace" && !field.value) {
+        const tags = el.querySelectorAll(".tm-ci-tag");
+        if (tags.length) { tags[tags.length - 1].remove(); emit(); }
+      }
+    });
+
+    el._tmChipInput = { addTag, getTags };
+    return el._tmChipInput;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-107: Primary Action + Dropdown Split Button
+     ------------------------------------------------------------------------ */
+  function createSplitBtn(el) {
+    if (el._tmSplitBtn) return el._tmSplitBtn;
+    const mainBtn = el.querySelector(".tm-sp-main");
+    const caretBtn = el.querySelector(".tm-sp-caret");
+    const opts = Array.from(el.querySelectorAll(".tm-sp-opt"));
+    let current = opts[0] ? opts[0].dataset.action || opts[0].textContent.trim() : "";
+
+    function setOpen(flag) {
+      el.classList.toggle("is-open", flag);
+      if (caretBtn) caretBtn.setAttribute("aria-expanded", flag ? "true" : "false");
+    }
+
+    if (caretBtn) {
+      caretBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(!el.classList.contains("is-open"));
+      });
+    }
+
+    opts.forEach((opt) => {
+      opt.addEventListener("click", () => {
+        opts.forEach((o) => o.setAttribute("aria-selected", o === opt ? "true" : "false"));
+        current = opt.dataset.action || opt.textContent.trim();
+        if (mainBtn) mainBtn.textContent = opt.textContent.trim();
+        setOpen(false);
+        el.dispatchEvent(new CustomEvent("tm:split-mode", { bubbles: true, detail: { action: current } }));
+      });
+    });
+
+    if (mainBtn) {
+      mainBtn.addEventListener("click", () => {
+        setOpen(false);
+        el.dispatchEvent(new CustomEvent("tm:split-exec", { bubbles: true, detail: { action: current } }));
+      });
+    }
+
+    document.addEventListener("click", (e) => { if (!el.contains(e.target)) setOpen(false); });
+    el._tmSplitBtn = { setOpen };
+    return el._tmSplitBtn;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-108: Field Sign-Off Canvas Signature Pad
+     ------------------------------------------------------------------------ */
+  function createSigPad(el) {
+    if (el._tmSigPad) return el._tmSigPad;
+    const canvas = el.querySelector(".tm-sig-canvas");
+    const statusEl = el.querySelector(".tm-sig-status");
+    const clearBtn = el.querySelector("[data-sig='clear']");
+    const confirmBtn = el.querySelector("[data-sig='confirm']");
+    if (!canvas) return null;
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+    let strokes = 0;
+
+    function pos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / Math.max(1, rect.width)) * canvas.width,
+        y: ((e.clientY - rect.top) / Math.max(1, rect.height)) * canvas.height,
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      drawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      const p = pos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#182330";
+      strokes += 1;
+      el.classList.remove("is-signed");
+      if (statusEl) statusEl.textContent = `已繪製 ${strokes} 筆畫`;
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drawing) return;
+      const p = pos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    });
+    canvas.addEventListener("pointerup", () => { drawing = false; });
+    canvas.addEventListener("pointercancel", () => { drawing = false; });
+
+    function clear() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      strokes = 0;
+      el.classList.remove("is-signed");
+      if (statusEl) statusEl.textContent = "待現場簽名驗收";
+    }
+
+    function confirm() {
+      if (strokes === 0) {
+        if (statusEl) statusEl.textContent = "請先於框內簽名";
+        return false;
+      }
+      el.classList.add("is-signed");
+      if (statusEl) statusEl.textContent = `✓ 已封存簽名 (${strokes} 筆)`;
+      el.dispatchEvent(new CustomEvent("tm:signed", { bubbles: true, detail: { strokes } }));
+      return true;
+    }
+
+    if (clearBtn) clearBtn.addEventListener("click", clear);
+    if (confirmBtn) confirmBtn.addEventListener("click", confirm);
+    el._tmSigPad = { clear, confirm };
+    return el._tmSigPad;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-109: Cursor-Following Matte Optical Spotlight Card
+     ------------------------------------------------------------------------ */
+  function createSpotlightCard(el) {
+    if (el._tmSpotlightCard) return el._tmSpotlightCard;
+    const coordEl = el.querySelector(".tm-sl-coord");
+
+    el.addEventListener("pointermove", (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = Math.round(((e.clientX - rect.left) / Math.max(1, rect.width)) * 100);
+      const y = Math.round(((e.clientY - rect.top) / Math.max(1, rect.height)) * 100);
+      el.style.setProperty("--tm-sx", `${x}%`);
+      el.style.setProperty("--tm-sy", `${y}%`);
+      if (coordEl) coordEl.textContent = `FOCUS ${x}% , ${y}%`;
+    });
+
+    el.addEventListener("pointerleave", () => {
+      el.style.setProperty("--tm-sx", "50%");
+      el.style.setProperty("--tm-sy", "50%");
+    });
+
+    el._tmSpotlightCard = { reset() { el.style.setProperty("--tm-sx", "50%"); el.style.setProperty("--tm-sy", "50%"); } };
+    return el._tmSpotlightCard;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-110: Dual-Row Opposing Tilted Nameplate Marquee
+     ------------------------------------------------------------------------ */
+  function createMarquee3d(el) {
+    if (el._tmMarquee3d) return el._tmMarquee3d;
+    el.querySelectorAll(".tm-m3d-row").forEach((row) => {
+      if (!row.dataset.duped) {
+        row.innerHTML += row.innerHTML;
+        row.dataset.duped = "1";
+      }
+    });
+    if (prefersReducedMotion()) el.classList.add("is-paused");
+
+    function toggle() {
+      const paused = el.classList.toggle("is-paused");
+      return !paused;
+    }
+
+    el._tmMarquee3d = { toggle };
+    return el._tmMarquee3d;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-111: Multi-Layer BIM / Floor Cross-Section Stack Viewer
+     ------------------------------------------------------------------------ */
+  function createSliceScrubber(el) {
+    if (el._tmSliceScrubber) return el._tmSliceScrubber;
+    const layers = Array.from(el.querySelectorAll(".tm-sc-layer"));
+    const range = el.querySelector(".tm-sc-range");
+    const outEl = el.querySelector(".tm-sc-out");
+
+    function select(idx) {
+      const clamped = Math.max(0, Math.min(layers.length - 1, Number(idx)));
+      layers.forEach((l, i) => l.classList.toggle("is-active", i === clamped));
+      if (range) range.value = String(clamped);
+      if (outEl && layers[clamped]) outEl.textContent = layers[clamped].dataset.info || layers[clamped].textContent.trim();
+      el.dispatchEvent(new CustomEvent("tm:slice", { bubbles: true, detail: { index: clamped } }));
+    }
+
+    layers.forEach((l, i) => l.addEventListener("click", () => select(i)));
+    if (range) {
+      range.max = String(Math.max(0, layers.length - 1));
+      range.addEventListener("input", () => select(Number(range.value)));
+    }
+
+    select(Number(el.dataset.tmIndex || 1));
+    el._tmSliceScrubber = { select };
+    return el._tmSliceScrubber;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-112: State-Transition Audit Timeline Replay
+     ------------------------------------------------------------------------ */
+  function createAuditTrail(el) {
+    if (el._tmAuditTrail) return el._tmAuditTrail;
+    const steps = Array.from(el.querySelectorAll(".tm-at-step"));
+    const playBtn = el.querySelector("[data-at='play']");
+    const stepBtn = el.querySelector("[data-at='step']");
+    const statusEl = el.querySelector(".tm-at-status");
+    let cur = 0;
+    let timer = null;
+
+    function render() {
+      steps.forEach((s, i) => {
+        s.classList.toggle("is-done", i < cur);
+        s.classList.toggle("is-current", i === cur);
+      });
+      if (statusEl) statusEl.textContent = `步驟 ${cur + 1} / ${steps.length}`;
+      el.dispatchEvent(new CustomEvent("tm:audit-step", { bubbles: true, detail: { index: cur } }));
+    }
+
+    function next() {
+      cur = (cur + 1) % Math.max(1, steps.length);
+      render();
+    }
+
+    function togglePlay() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+        if (playBtn) playBtn.textContent = "▶ 回放";
+      } else {
+        if (playBtn) playBtn.textContent = "❚❚ 暫停";
+        timer = setInterval(next, 950);
+      }
+    }
+
+    if (stepBtn) stepBtn.addEventListener("click", next);
+    if (playBtn) playBtn.addEventListener("click", togglePlay);
+    render();
+    el._tmAuditTrail = { next, togglePlay };
+    return el._tmAuditTrail;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-113: Draggable Responsive Breakpoint Resizer Box
+     ------------------------------------------------------------------------ */
+  function createResizerBox(el) {
+    if (el._tmResizerBox) return el._tmResizerBox;
+    const stage = el.querySelector(".tm-rz-stage");
+    const frame = el.querySelector(".tm-rz-frame");
+    const handle = el.querySelector(".tm-rz-handle");
+    const readEl = el.querySelector(".tm-rz-read");
+    if (!stage || !frame) return null;
+
+    function setPct(pct) {
+      const clamped = Math.max(38, Math.min(96, Math.round(pct)));
+      frame.style.width = `${clamped}%`;
+      const bp = clamped < 55 ? "SM 單欄" : clamped < 78 ? "MD 雙欄" : "LG 三欄";
+      if (readEl) readEl.textContent = `${clamped}% · ${bp}`;
+      el.dispatchEvent(new CustomEvent("tm:resize-box", { bubbles: true, detail: { pct: clamped, bp } }));
+    }
+
+    let dragging = false;
+    if (handle) {
+      handle.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        handle.setPointerCapture(e.pointerId);
+      });
+      handle.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const rect = stage.getBoundingClientRect();
+        setPct(((e.clientX - rect.left) / Math.max(1, rect.width)) * 100);
+      });
+      handle.addEventListener("pointerup", () => { dragging = false; });
+      handle.addEventListener("pointercancel", () => { dragging = false; });
+    }
+
+    el.querySelectorAll(".tm-rz-btn").forEach((b) => {
+      b.addEventListener("click", () => setPct(Number(b.dataset.pct || 78)));
+    });
+
+    setPct(78);
+    el._tmResizerBox = { setPct };
+    return el._tmResizerBox;
+  }
+
+  /* ------------------------------------------------------------------------
+     TM-114: Slatted Louver Shutter Reveal Panel
+     ------------------------------------------------------------------------ */
+  function createGlassShutter(el) {
+    if (el._tmGlassShutter) return el._tmGlassShutter;
+    const slatsWrap = el.querySelector(".tm-gs-slats");
+    const tagEl = el.querySelector(".tm-gs-tag");
+    if (slatsWrap && !slatsWrap.children.length) {
+      for (let i = 0; i < 6; i += 1) {
+        const s = document.createElement("span");
+        s.className = "tm-gs-slat";
+        s.style.setProperty("--tm-sd", `${i * 34}ms`);
+        slatsWrap.appendChild(s);
+      }
+    }
+
+    function setOpen(open) {
+      el.classList.toggle("is-open", open);
+      el.setAttribute("aria-expanded", open ? "true" : "false");
+      if (tagEl) tagEl.textContent = open ? "收合百葉" : "展開檢視";
+      el.dispatchEvent(new CustomEvent("tm:shutter", { bubbles: true, detail: { open } }));
+    }
+
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.addEventListener("click", () => setOpen(!el.classList.contains("is-open")));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setOpen(!el.classList.contains("is-open"));
+      }
+    });
+
+    setOpen(el.classList.contains("is-open"));
+    el._tmGlassShutter = { setOpen, toggle: () => setOpen(!el.classList.contains("is-open")) };
+    return el._tmGlassShutter;
+  }
+
   function init(root) {
     const scope = root || document;
     scope.querySelectorAll("[data-tm-odometer]").forEach(createOdometer);
@@ -3644,6 +4858,36 @@
     scope.querySelectorAll("[data-tm-matrix-pulse]").forEach(createMatrixPulse);
     scope.querySelectorAll("[data-tm-count-badge]").forEach(createCountBadge);
     scope.querySelectorAll("[data-tm-ticket-stub]").forEach(createTicketStub);
+    scope.querySelectorAll("[data-tm-uptime-track]").forEach(createUptimeTrack);
+    scope.querySelectorAll("[data-tm-bullet-chart]").forEach(createBulletChart);
+    scope.querySelectorAll("[data-tm-funnel-steps]").forEach(createFunnelSteps);
+    scope.querySelectorAll("[data-tm-radar-sweep]").forEach(createRadarSweep);
+    scope.querySelectorAll("[data-tm-ecg-trace]").forEach(createEcgTrace);
+    scope.querySelectorAll("[data-tm-delta-pill]").forEach(createDeltaPill);
+    scope.querySelectorAll("[data-tm-chrono-watch]").forEach(createChronoWatch);
+    scope.querySelectorAll("[data-tm-patch-matrix]").forEach(createPatchMatrix);
+    scope.querySelectorAll("[data-tm-compass-dial]").forEach(createCompassDial);
+    scope.querySelectorAll("[data-tm-dip-bank]").forEach(createDipBank);
+    scope.querySelectorAll("[data-tm-eq-bank]").forEach(createEqBank);
+    scope.querySelectorAll("[data-tm-contact-sheet]").forEach(createContactSheet);
+    scope.querySelectorAll("[data-tm-minimap]").forEach(createMinimap);
+    scope.querySelectorAll("[data-tm-toc-rail]").forEach(createTocRail);
+    scope.querySelectorAll("[data-tm-search-hl]").forEach(createSearchHl);
+    scope.querySelectorAll("[data-tm-footnote-pop]").forEach(createFootnotePop);
+    scope.querySelectorAll("[data-tm-redaction]").forEach(createRedaction);
+    scope.querySelectorAll("[data-tm-hotkey-seq]").forEach(createHotkeySeq);
+    scope.querySelectorAll("[data-tm-strength-bar]").forEach(createStrengthBar);
+    scope.querySelectorAll("[data-tm-tri-check]").forEach(createTriCheck);
+    scope.querySelectorAll("[data-tm-rate-scale]").forEach(createRateScale);
+    scope.querySelectorAll("[data-tm-chip-input]").forEach(createChipInput);
+    scope.querySelectorAll("[data-tm-split-btn]").forEach(createSplitBtn);
+    scope.querySelectorAll("[data-tm-sig-pad]").forEach(createSigPad);
+    scope.querySelectorAll("[data-tm-spotlight-card]").forEach(createSpotlightCard);
+    scope.querySelectorAll("[data-tm-marquee-3d]").forEach(createMarquee3d);
+    scope.querySelectorAll("[data-tm-slice-scrubber]").forEach(createSliceScrubber);
+    scope.querySelectorAll("[data-tm-audit-trail]").forEach(createAuditTrail);
+    scope.querySelectorAll("[data-tm-resizer-box]").forEach(createResizerBox);
+    scope.querySelectorAll("[data-tm-glass-shutter]").forEach(createGlassShutter);
   }
 
   return {
@@ -3733,5 +4977,35 @@
     createMatrixPulse,
     createCountBadge,
     createTicketStub,
+    createUptimeTrack,
+    createBulletChart,
+    createFunnelSteps,
+    createRadarSweep,
+    createEcgTrace,
+    createDeltaPill,
+    createChronoWatch,
+    createPatchMatrix,
+    createCompassDial,
+    createDipBank,
+    createEqBank,
+    createContactSheet,
+    createMinimap,
+    createTocRail,
+    createSearchHl,
+    createFootnotePop,
+    createRedaction,
+    createHotkeySeq,
+    createStrengthBar,
+    createTriCheck,
+    createRateScale,
+    createChipInput,
+    createSplitBtn,
+    createSigPad,
+    createSpotlightCard,
+    createMarquee3d,
+    createSliceScrubber,
+    createAuditTrail,
+    createResizerBox,
+    createGlassShutter,
   };
 });

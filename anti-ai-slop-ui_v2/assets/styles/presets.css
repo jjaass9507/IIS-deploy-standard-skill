@@ -1,5 +1,5 @@
 /*
- * Anti-AI-Slop UI v2 — Eighteen Tactile Industrial & Physical Craft Design Systems
+ * Anti-AI-Slop UI v2 — Twenty-Four Tactile Industrial, Editorial & Physical Craft Design Systems
  *
  * Every preset defines:
  *   1. WCAG AA (>= 4.5:1) verified color & typography tokens
@@ -669,6 +669,225 @@
   --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
   --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   19. 瑞士海報 swiss-grid (Light · Zurich International Grid & Red Accent)
+   ========================================================================== */
+[data-ui-style="swiss-grid"] {
+  --ui-canvas: #e6e7e4;
+  --ui-surface: #f8f9f7;
+  --ui-surface-subtle: #eceee9;
+  --ui-header: #111213;
+  --ui-header-ink: #f8f9f7;
+  --ui-header-border: #111213;
+  --ui-ink: #111213;
+  --ui-ink-secondary: #2e3134;
+  --ui-muted: #4c5156;
+  --ui-line: #bfc2bd;
+  --ui-line-strong: #111213;
+  --ui-action: #c41e14;
+  --ui-action-hover: #9e150d;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #147344;
+  --ui-warn-bg: #faeec5;
+  --ui-warn-ink: #693c00;
+  --ui-warn-border: #d1a749;
+  --ui-alert-bg: #fcdedf;
+  --ui-alert-ink: #8f1717;
+  --ui-alert-border: #d98b90;
+  --ui-radius: 0px;
+  --ui-radius-sm: 0px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.025em;
+  --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   20. 和紙印章 washi-hanko (Light · Indigo Sumi Ledger & Carved Vermilion Seal)
+   ========================================================================== */
+[data-ui-style="washi-hanko"] {
+  --ui-canvas: #dfe3dc;
+  --ui-surface: #f0f2ed;
+  --ui-surface-subtle: #e5e8e1;
+  --ui-header: #1e2d3b;
+  --ui-header-ink: #f2f4ef;
+  --ui-header-border: #131e28;
+  --ui-ink: #1a2530;
+  --ui-ink-secondary: #31404f;
+  --ui-muted: #495866;
+  --ui-line: #b8c1b8;
+  --ui-line-strong: #1e2d3b;
+  --ui-action: #b5281c;
+  --ui-action-hover: #911d13;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #1a724a;
+  --ui-warn-bg: #f8ebc2;
+  --ui-warn-ink: #663b00;
+  --ui-warn-border: #cca44d;
+  --ui-alert-bg: #fbdede;
+  --ui-alert-ink: #8b1818;
+  --ui-alert-border: #d48c8c;
+  --ui-radius: 3px;
+  --ui-radius-sm: 2px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.01em;
+  --ui-font: "Atkinson Hyperlegible Next", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Atkinson Hyperlegible Next", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   21. 等高測繪 topo-survey (Light · USGS Field Survey & Burnt Sienna Contours)
+   ========================================================================== */
+[data-ui-style="topo-survey"] {
+  --ui-canvas: #d8e0d6;
+  --ui-surface: #eff3ed;
+  --ui-surface-subtle: #e2e9df;
+  --ui-header: #1b4734;
+  --ui-header-ink: #f2f6f0;
+  --ui-header-border: #102e21;
+  --ui-ink: #162920;
+  --ui-ink-secondary: #2b4437;
+  --ui-muted: #425b4d;
+  --ui-line: #acc0b2;
+  --ui-line-strong: #1b4734;
+  --ui-action: #a64214;
+  --ui-action-hover: #85330e;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #1c7a4e;
+  --ui-warn-bg: #f9ecc2;
+  --ui-warn-ink: #663c00;
+  --ui-warn-border: #cfa44b;
+  --ui-alert-bg: #fbe0df;
+  --ui-alert-ink: #8c1a16;
+  --ui-alert-border: #d68e8b;
+  --ui-radius: 4px;
+  --ui-radius-sm: 2px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.01em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   22. 機械計時 chrono-dial (Dark · Slate Navy Watch Dial & Lume Sub-Registers)
+   ========================================================================== */
+[data-ui-style="chrono-dial"] {
+  --ui-canvas: #0d131c;
+  --ui-surface: #151f2d;
+  --ui-surface-subtle: #101824;
+  --ui-header: #0c121b;
+  --ui-header-ink: #edf3f8;
+  --ui-header-border: #2c3d54;
+  --ui-ink: #edf3f8;
+  --ui-ink-secondary: #becbd8;
+  --ui-muted: #92a4b8;
+  --ui-line: #2a3a50;
+  --ui-line-strong: #c73626;
+  --ui-action: #c73626;
+  --ui-action-hover: #e04433;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #44cf8c;
+  --ui-warn-bg: #362910;
+  --ui-warn-ink: #f5ca72;
+  --ui-warn-border: #7d5d22;
+  --ui-alert-bg: #3f1919;
+  --ui-alert-ink: #ffa49e;
+  --ui-alert-border: #8c3733;
+  --ui-lcd-bg: #090e15;
+  --ui-lcd-ink: #dff5e6;
+  --ui-lcd-muted: #8ab5a0;
+  --ui-radius: 10px;
+  --ui-radius-sm: 4px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.015em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   23. 臨床監護 vital-monitor (Dark · ICU Multi-Channel Telemetry Console)
+   ========================================================================== */
+[data-ui-style="vital-monitor"] {
+  --ui-canvas: #0b1013;
+  --ui-surface: #131b20;
+  --ui-surface-subtle: #0e151a;
+  --ui-header: #0c1216;
+  --ui-header-ink: #e8f2f5;
+  --ui-header-border: #273842;
+  --ui-ink: #e8f2f5;
+  --ui-ink-secondary: #b7cad1;
+  --ui-muted: #8aa2ab;
+  --ui-line: #24353f;
+  --ui-line-strong: #4be096;
+  --ui-action: #167358;
+  --ui-action-hover: #1e8f6e;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #4be096;
+  --ui-warn-bg: #36280d;
+  --ui-warn-ink: #f5cb6e;
+  --ui-warn-border: #7c5c1f;
+  --ui-alert-bg: #401718;
+  --ui-alert-ink: #ffa3a3;
+  --ui-alert-border: #8f3638;
+  --ui-lcd-bg: #080d10;
+  --ui-lcd-ink: #4be096;
+  --ui-lcd-muted: #69b394;
+  --ui-radius: 6px;
+  --ui-radius-sm: 3px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.01em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   24. 暗房底片 film-contact (Dark · 35mm Sprocket Strip & Amber Frame Marks)
+   ========================================================================== */
+[data-ui-style="film-contact"] {
+  --ui-canvas: #101011;
+  --ui-surface: #1a1a1c;
+  --ui-surface-subtle: #141416;
+  --ui-header: #111112;
+  --ui-header-ink: #f2f0ec;
+  --ui-header-border: #333230;
+  --ui-ink: #f2f0ec;
+  --ui-ink-secondary: #c7c4be;
+  --ui-muted: #9d9991;
+  --ui-line: #32312e;
+  --ui-line-strong: #d98a24;
+  --ui-action: #d98a24;
+  --ui-action-hover: #eb9c36;
+  --ui-action-ink: #171005;
+  --ui-ok-dot: #4bc27f;
+  --ui-warn-bg: #38290e;
+  --ui-warn-ink: #f7cb72;
+  --ui-warn-border: #805f22;
+  --ui-alert-bg: #401818;
+  --ui-alert-ink: #ffa3a0;
+  --ui-alert-border: #8f3734;
+  --ui-lcd-bg: #0b0b0c;
+  --ui-lcd-ink: #f5ba5b;
+  --ui-lcd-muted: #bd965e;
+  --ui-radius: 3px;
+  --ui-radius-sm: 2px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.02em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
 }
 
 /* ==========================================================================
@@ -2612,6 +2831,421 @@
 }
 [data-ui-style="eurorack-patch"] .ui-btn-ghost:active,
 [data-ui-style="eurorack-patch"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   19. swiss-grid — Zurich Mathematical Hairline Grid & Red Editorial Rule
+   ========================================================================== */
+[data-ui-style="swiss-grid"] .ui-sheet {
+  border: 2px solid #111213;
+  box-shadow: none;
+}
+[data-ui-style="swiss-grid"] .ui-head {
+  border-bottom: 4px solid #c41e14;
+}
+[data-ui-style="swiss-grid"] .ui-code {
+  background: #c41e14;
+  color: #ffffff;
+  border-color: #c41e14;
+}
+[data-ui-style="swiss-grid"] .ui-telemetry {
+  background: #111213;
+  gap: 1px;
+  border-bottom: 2px solid #111213;
+}
+[data-ui-style="swiss-grid"] .ui-telemetry-cell {
+  background: #f8f9f7;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+[data-ui-style="swiss-grid"] .ui-telemetry-cell:hover {
+  background: #ffffff;
+  box-shadow: inset 0 -4px 0 #c41e14;
+}
+[data-ui-style="swiss-grid"] .ui-record-primary {
+  background: #ffffff;
+  border: 1px solid #111213;
+  border-left: 5px solid #111213;
+}
+[data-ui-style="swiss-grid"] .ui-record-primary:hover {
+  border-left-color: #c41e14;
+}
+[data-ui-style="swiss-grid"] .ui-progress {
+  height: 0.45rem;
+  background: #e4e6e2;
+  border: 1px solid #111213;
+}
+[data-ui-style="swiss-grid"] .ui-progress-bar {
+  background: #c41e14;
+}
+[data-ui-style="swiss-grid"] .ui-btn-ghost {
+  background: #f8f9f7;
+  color: #111213;
+  border: 1.5px solid #111213;
+}
+[data-ui-style="swiss-grid"] .ui-btn-primary {
+  border: 1.5px solid #111213;
+}
+[data-ui-style="swiss-grid"] .ui-btn-ghost:hover {
+  background: #111213;
+  color: #f8f9f7;
+}
+[data-ui-style="swiss-grid"] .ui-btn-primary:hover {
+  background: #111213;
+  color: #ffffff;
+}
+[data-ui-style="swiss-grid"] .ui-btn-ghost:active,
+[data-ui-style="swiss-grid"] .ui-btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   20. washi-hanko — Indigo Sumi Seam-Bound Ledger & Carved Vermilion Seal
+   ========================================================================== */
+[data-ui-style="washi-hanko"] .ui-sheet {
+  border: 1.5px solid #1e2d3b;
+  border-right: 6px solid #1e2d3b;
+  box-shadow: 0 5px 14px -10px rgba(20, 32, 44, 0.35);
+}
+[data-ui-style="washi-hanko"] .ui-head {
+  border-bottom: 2px solid #b5281c;
+}
+[data-ui-style="washi-hanko"] .ui-code {
+  background: #b5281c;
+  color: #ffffff;
+  border: 1.5px solid #f2f4ef;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+[data-ui-style="washi-hanko"] .ui-telemetry {
+  background: #b8c1b8;
+  gap: 1px;
+  border-bottom: 1.5px solid #1e2d3b;
+}
+[data-ui-style="washi-hanko"] .ui-telemetry-cell {
+  background: #f0f2ed;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+[data-ui-style="washi-hanko"] .ui-telemetry-cell:hover {
+  background: #f7f9f5;
+  box-shadow: inset 3px 0 0 #b5281c;
+}
+[data-ui-style="washi-hanko"] .ui-record-primary {
+  background: #f7f9f5;
+  border: 1px solid #96a49d;
+  border-left: 4px solid #b5281c;
+}
+[data-ui-style="washi-hanko"] .ui-progress {
+  height: 0.5rem;
+  background: #dfe4dd;
+  border: 1px solid #1e2d3b;
+}
+[data-ui-style="washi-hanko"] .ui-progress-bar {
+  background: #1e2d3b;
+}
+[data-ui-style="washi-hanko"] .ui-btn-ghost {
+  background: #f0f2ed;
+  color: #1e2d3b;
+  border: 1.5px solid #1e2d3b;
+}
+[data-ui-style="washi-hanko"] .ui-btn-primary {
+  border: 1.5px solid #8a1a10;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 2px 0 #70140c;
+}
+[data-ui-style="washi-hanko"] .ui-btn-ghost:hover {
+  background: #e2e7e0;
+  transform: translateY(-1px);
+}
+[data-ui-style="washi-hanko"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(-1px);
+}
+[data-ui-style="washi-hanko"] .ui-btn-ghost:active,
+[data-ui-style="washi-hanko"] .ui-btn-primary:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   21. topo-survey — USGS Contour Field Sheet & Compass Bearing Scale
+   ========================================================================== */
+[data-ui-style="topo-survey"] .ui-sheet {
+  border: 2px solid #1b4734;
+  background: repeating-radial-gradient(circle at 12% 18%, transparent 0 22px, rgba(27, 71, 52, 0.045) 22px 23px), var(--ui-surface);
+}
+[data-ui-style="topo-survey"] .ui-head {
+  border-bottom: 2px solid #a64214;
+}
+[data-ui-style="topo-survey"] .ui-code {
+  background: #f2f6f0;
+  color: #1b4734;
+  border-color: #f2f6f0;
+}
+[data-ui-style="topo-survey"] .ui-telemetry {
+  background: #1b4734;
+  gap: 1px;
+  border-bottom: 2px solid #1b4734;
+}
+[data-ui-style="topo-survey"] .ui-telemetry-cell {
+  background: #eff3ed;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+[data-ui-style="topo-survey"] .ui-telemetry-cell:hover {
+  background: #ffffff;
+  box-shadow: inset 0 3px 0 #a64214;
+}
+[data-ui-style="topo-survey"] .ui-record-primary {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid #1b4734;
+  border-left: 5px solid #a64214;
+}
+[data-ui-style="topo-survey"] .ui-progress {
+  height: 0.56rem;
+  background: repeating-linear-gradient(90deg, #1b4734 0 12px, #eff3ed 12px 24px);
+  border: 1.5px solid #1b4734;
+}
+[data-ui-style="topo-survey"] .ui-progress-bar {
+  background: #a64214;
+}
+[data-ui-style="topo-survey"] .ui-btn-ghost {
+  background: #eff3ed;
+  color: #1b4734;
+  border: 1.5px solid #1b4734;
+}
+[data-ui-style="topo-survey"] .ui-btn-primary {
+  border: 1.5px solid #702909;
+  box-shadow: 0 2px 0 #1b4734;
+}
+[data-ui-style="topo-survey"] .ui-btn-ghost:hover {
+  background: #dde8dc;
+  transform: translateX(2px);
+}
+[data-ui-style="topo-survey"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateX(2px);
+}
+[data-ui-style="topo-survey"] .ui-btn-ghost:active,
+[data-ui-style="topo-survey"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   22. chrono-dial — Mechanical Chronograph Tachymeter & Pusher Keys
+   ========================================================================== */
+[data-ui-style="chrono-dial"] .ui-sheet {
+  border: 2px solid #30445e;
+  border-top: 5px solid #24364d;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 22px -8px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+[data-ui-style="chrono-dial"] .ui-head {
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 8px) 0 0 / 100% 5px no-repeat, #0c121b;
+  border-bottom: 1.5px solid #2c3d54;
+}
+[data-ui-style="chrono-dial"] .ui-code {
+  background: #c73626;
+  color: #ffffff;
+  border-color: #c73626;
+}
+[data-ui-style="chrono-dial"] .ui-telemetry {
+  gap: 0.55rem;
+  padding: 0.62rem var(--ui-space);
+  background: #101824;
+  border-bottom: 1px solid #2a3a50;
+}
+[data-ui-style="chrono-dial"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  border: 1.5px solid #354b66;
+  border-radius: 18px;
+  padding: 0.36rem 0.72rem;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+[data-ui-style="chrono-dial"] .ui-telemetry-label { color: var(--ui-lcd-muted); }
+[data-ui-style="chrono-dial"] .ui-telemetry-val { color: var(--ui-lcd-ink); }
+[data-ui-style="chrono-dial"] .ui-telemetry-cell:hover {
+  border-color: #c73626;
+  transform: scale(1.03);
+}
+[data-ui-style="chrono-dial"] .ui-record-primary {
+  background: #101824;
+  border: 1px solid #2d4059;
+  border-left: 4px solid #c73626;
+}
+[data-ui-style="chrono-dial"] .ui-progress {
+  height: 0.54rem;
+  background: repeating-linear-gradient(90deg, transparent 0 9%, #2f435c 9% 10%), #090e15;
+  border: 1px solid #354b66;
+}
+[data-ui-style="chrono-dial"] .ui-progress-bar {
+  background: #c73626;
+}
+[data-ui-style="chrono-dial"] .ui-btn-ghost {
+  background: #1d2a3d;
+  border: 1.5px solid #486180;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #070b12;
+  transform: translateY(-1px);
+}
+[data-ui-style="chrono-dial"] .ui-btn-primary {
+  border: 1.5px solid #f28d82;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #5e140c;
+  transform: translateY(-1px);
+}
+[data-ui-style="chrono-dial"] .ui-btn-ghost:hover {
+  border-color: #dff5e6;
+  transform: translateY(0);
+}
+[data-ui-style="chrono-dial"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(0);
+}
+[data-ui-style="chrono-dial"] .ui-btn-ghost:active,
+[data-ui-style="chrono-dial"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   23. vital-monitor — Clinical ICU Multi-Channel Telemetry Bezel
+   ========================================================================== */
+[data-ui-style="vital-monitor"] .ui-sheet {
+  border: 2px solid #2d424e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 22px -10px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+[data-ui-style="vital-monitor"] .ui-head {
+  border-bottom: 2px solid #167358;
+}
+[data-ui-style="vital-monitor"] .ui-code {
+  background: #080d10;
+  color: #4be096;
+  border: 1px solid #2b8a64;
+}
+[data-ui-style="vital-monitor"] .ui-telemetry {
+  gap: 0.45rem;
+  padding: 0.58rem var(--ui-space);
+  background: #0c1216;
+  border-bottom: 1px solid #24353f;
+}
+[data-ui-style="vital-monitor"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  border: 1px solid #24353f;
+  border-top: 3px solid #4be096;
+  border-radius: 3px;
+}
+[data-ui-style="vital-monitor"] .ui-telemetry-cell:nth-child(2) { border-top-color: #3dc4d6; }
+[data-ui-style="vital-monitor"] .ui-telemetry-cell:nth-child(3) { border-top-color: #e8a838; }
+[data-ui-style="vital-monitor"] .ui-telemetry-label { color: var(--ui-lcd-muted); }
+[data-ui-style="vital-monitor"] .ui-telemetry-val { color: var(--ui-lcd-ink); }
+[data-ui-style="vital-monitor"] .ui-telemetry-cell:hover {
+  background: #101b21;
+  border-color: #4be096;
+}
+[data-ui-style="vital-monitor"] .ui-record-primary {
+  background: #0e151a;
+  border: 1px solid #273842;
+  border-left: 4px solid #4be096;
+}
+[data-ui-style="vital-monitor"] .ui-progress {
+  height: 0.54rem;
+  background: #080d10;
+  border: 1px solid #273842;
+}
+[data-ui-style="vital-monitor"] .ui-progress-bar {
+  background: #4be096;
+}
+[data-ui-style="vital-monitor"] .ui-btn-ghost {
+  background: #182329;
+  border: 1.5px solid #3c5463;
+  box-shadow: 0 2px 0 #070a0d;
+}
+[data-ui-style="vital-monitor"] .ui-btn-primary {
+  border: 1.5px solid #4be096;
+  box-shadow: 0 2px 0 #082e23;
+}
+[data-ui-style="vital-monitor"] .ui-btn-ghost:hover {
+  border-color: #3dc4d6;
+  transform: translateY(-1px);
+}
+[data-ui-style="vital-monitor"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(-1px);
+}
+[data-ui-style="vital-monitor"] .ui-btn-ghost:active,
+[data-ui-style="vital-monitor"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   24. film-contact — 35mm Darkroom Sprocket Strip & Amber Frame Loupe
+   ========================================================================== */
+[data-ui-style="film-contact"] .ui-sheet {
+  border: 2px solid #383633;
+  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+}
+[data-ui-style="film-contact"] .ui-head {
+  background: repeating-linear-gradient(90deg, #2b2926 0 8px, transparent 8px 18px) 0 3px / 100% 4px no-repeat, #111112;
+  padding-top: calc(var(--ui-space) * 0.95);
+  border-bottom: 1.5px solid #383633;
+}
+[data-ui-style="film-contact"] .ui-code {
+  background: #21180a;
+  color: #f5ba5b;
+  border: 1px solid #a66c1c;
+}
+[data-ui-style="film-contact"] .ui-telemetry {
+  gap: 0.45rem;
+  padding: 0.58rem var(--ui-space);
+  background: #111112;
+  border-bottom: 1px solid #32312e;
+}
+[data-ui-style="film-contact"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  border: 1.5px solid #3d3b36;
+  border-radius: 2px;
+}
+[data-ui-style="film-contact"] .ui-telemetry-label { color: var(--ui-lcd-muted); }
+[data-ui-style="film-contact"] .ui-telemetry-val { color: var(--ui-lcd-ink); }
+[data-ui-style="film-contact"] .ui-telemetry-cell:hover {
+  border-color: #d98a24;
+  transform: scale(1.02);
+}
+[data-ui-style="film-contact"] .ui-record-primary {
+  background: #141416;
+  border: 1px solid #383633;
+  border-left: 4px solid #d98a24;
+}
+[data-ui-style="film-contact"] .ui-progress {
+  height: 0.56rem;
+  background: repeating-linear-gradient(90deg, #242320 0 10px, #0b0b0c 10px 14px);
+  border: 1px solid #4a4742;
+}
+[data-ui-style="film-contact"] .ui-progress-bar {
+  background: #d98a24;
+}
+[data-ui-style="film-contact"] .ui-btn-ghost {
+  background: #222224;
+  border: 1.5px solid #524f49;
+  box-shadow: 0 2px 0 #09090a;
+}
+[data-ui-style="film-contact"] .ui-btn-primary {
+  border: 1.5px solid #f7ca7c;
+  box-shadow: 0 2px 0 #593506;
+}
+[data-ui-style="film-contact"] .ui-btn-ghost:hover {
+  border-color: #d98a24;
+  transform: translateY(-1px);
+}
+[data-ui-style="film-contact"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(-1px);
+}
+[data-ui-style="film-contact"] .ui-btn-ghost:active,
+[data-ui-style="film-contact"] .ui-btn-primary:active {
   transform: translateY(2px);
   box-shadow: none;
 }

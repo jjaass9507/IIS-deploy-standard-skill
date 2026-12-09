@@ -100,7 +100,7 @@ class TestBundledAssets(unittest.TestCase):
         guide = (SKILL_DIR / "references/visual-presets.md").read_text(encoding="utf-8")
         defined = [m.group(1) for m in re.finditer(r'\[data-ui-style="([\w-]+)"\]\s*\{', preset_css)]
         shown = re.findall(r'data-ui-style="([\w-]+)"', preview)
-        self.assertEqual(len(defined), 18)
+        self.assertEqual(len(defined), 24)
         self.assertEqual(len(set(defined)), len(defined))
         self.assertCountEqual(shown, defined)
         self.assertIn('href="styles/presets.css"', preview)
@@ -117,7 +117,7 @@ class TestBundledAssets(unittest.TestCase):
     def test_visual_presets_meet_wcag_aa_contrast(self):
         preset_css = (ASSETS / "styles/presets.css").read_text(encoding="utf-8")
         presets = _parse_presets(preset_css)
-        self.assertEqual(len(presets), 18)
+        self.assertEqual(len(presets), 24)
         pairs = (
             ("--ui-ink", "--ui-canvas"),
             ("--ui-ink", "--ui-surface"),
@@ -170,6 +170,14 @@ class TestBundledAssets(unittest.TestCase):
             ".tm-folder-peek", ".tm-pin-list", ".tm-exposure-ruler", ".tm-hover-rail",
             ".tm-duration-dial", ".tm-elastic-slider", ".tm-context-meter", ".tm-accordion-strip",
             ".tm-status-btn", ".tm-matrix-pulse", ".tm-count-badge", ".tm-ticket-stub",
+            ".tm-uptime-track", ".tm-bullet-chart", ".tm-funnel-steps", ".tm-radar-sweep",
+            ".tm-ecg-trace", ".tm-delta-pill", ".tm-chrono-watch", ".tm-patch-matrix",
+            ".tm-compass-dial", ".tm-dip-bank", ".tm-eq-bank", ".tm-contact-sheet",
+            ".tm-minimap", ".tm-toc-rail", ".tm-search-hl", ".tm-footnote-pop",
+            ".tm-redaction", ".tm-hotkey-seq", ".tm-strength-bar", ".tm-tri-check",
+            ".tm-rate-scale", ".tm-chip-input", ".tm-split-btn", ".tm-sig-pad",
+            ".tm-spotlight-card", ".tm-marquee-3d", ".tm-slice-scrubber", ".tm-audit-trail",
+            ".tm-resizer-box", ".tm-glass-shutter",
         )
         attrs = (
             "data-tm-odometer", "data-tm-splitflap", "data-tm-gauge", "data-tm-detent",
@@ -193,9 +201,17 @@ class TestBundledAssets(unittest.TestCase):
             "data-tm-folder-peek", "data-tm-pin-list", "data-tm-exposure-ruler", "data-tm-hover-rail",
             "data-tm-duration-dial", "data-tm-elastic-slider", "data-tm-context-meter", "data-tm-accordion-strip",
             "data-tm-status-btn", "data-tm-matrix-pulse", "data-tm-count-badge", "data-tm-ticket-stub",
+            "data-tm-uptime-track", "data-tm-bullet-chart", "data-tm-funnel-steps", "data-tm-radar-sweep",
+            "data-tm-ecg-trace", "data-tm-delta-pill", "data-tm-chrono-watch", "data-tm-patch-matrix",
+            "data-tm-compass-dial", "data-tm-dip-bank", "data-tm-eq-bank", "data-tm-contact-sheet",
+            "data-tm-minimap", "data-tm-toc-rail", "data-tm-search-hl", "data-tm-footnote-pop",
+            "data-tm-redaction", "data-tm-hotkey-seq", "data-tm-strength-bar", "data-tm-tri-check",
+            "data-tm-rate-scale", "data-tm-chip-input", "data-tm-split-btn", "data-tm-sig-pad",
+            "data-tm-spotlight-card", "data-tm-marquee-3d", "data-tm-slice-scrubber", "data-tm-audit-trail",
+            "data-tm-resizer-box", "data-tm-glass-shutter",
         )
-        self.assertEqual(len(classes), 84)
-        self.assertEqual(len(attrs), 84)
+        self.assertEqual(len(classes), 114)
+        self.assertEqual(len(attrs), 114)
         for cls in classes:
             with self.subTest(widget=cls):
                 self.assertIn(cls, motion_css)

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>十八種實體工業與器物工藝互動 UI 風格</title>
+  <title>二十四種實體工業、印藝與器物工藝互動 UI 風格</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -130,29 +130,97 @@
   <main>
     <div class="page-head">
       <div>
-        <h1>十八種實體工業與器物工藝互動 UI 風格</h1>
-        <p class="lead">每一款皆具備專屬的物理回饋機構（Hover 讀數窗、進度尺與按鍵行程各不相同），且可直接點擊操作卡片內的按鈕與讀數槽。</p>
+        <h1>二十四種實體工業、印藝與器物工藝互動 UI 風格</h1>
+        <p class="lead">橫跨工業儀表、瑞士海報、和紙印章、等高測繪、機械製錶、臨床監護與暗房底片，每一款皆具備專屬物理回饋機構。</p>
       </div>
       <div class="toolbar" role="toolbar" aria-label="預覽檢視切換">
         <button type="button" id="toggle-gray" aria-pressed="false">灰階結構檢視</button>
         <button type="button" id="toggle-single" aria-pressed="false">單欄放大</button>
-        <button type="button" data-filter="all" aria-pressed="true">全部 18 款</button>
-        <button type="button" data-filter="batch3" aria-pressed="false">最新 6 款 (13–18)</button>
-        <button type="button" data-filter="batch2" aria-pressed="false">中批 6 款 (07–12)</button>
-        <button type="button" data-filter="batch1" aria-pressed="false">首批 6 款 (01–06)</button>
-        <button type="button" data-filter="light" aria-pressed="false">淺色 11 款</button>
-        <button type="button" data-filter="dark" aria-pressed="false">深色 7 款</button>
+        <button type="button" data-filter="all" aria-pressed="true">全部 24 款</button>
+        <button type="button" data-filter="batch4" aria-pressed="false">最新 6 款 (19–24)</button>
+        <button type="button" data-filter="batch3" aria-pressed="false">第 3 批 (13–18)</button>
+        <button type="button" data-filter="batch2" aria-pressed="false">第 2 批 (07–12)</button>
+        <button type="button" data-filter="batch1" aria-pressed="false">第 1 批 (01–06)</button>
+        <button type="button" data-filter="light" aria-pressed="false">淺色 14 款</button>
+        <button type="button" data-filter="dark" aria-pressed="false">深色 10 款</button>
       </div>
     </div>
 
     <p class="hint-bar">
-      <b>即時互動實測：</b>將滑鼠移過每款的<b>讀數格、主工項卡、進度刻度與兩顆按鍵</b>觀察各別物理行程；點擊<b>「填寫複測結果」</b>可動態推進燈條／翻頁牌／卡尺／示波軌跡至 100%，點擊<b>「檢視歷程」</b>可展開檢驗紀錄抽屜。
+      <b>即時互動實測：</b>將滑鼠移過每款的<b>讀數格、主工項卡、進度刻度與兩顆按鍵</b>觀察各別物理行程；點擊<b>「填寫複測結果」</b>可動態推進進度至 100%，點擊<b>「檢視歷程」</b>可展開檢驗紀錄抽屜。
     </p>
 
     <div class="gallery" id="gallery">
-      <!-- Batch 3: Newly added 6 tactile craft styles (13-18) shown first -->
+      <!-- Batch 4: 6 newly added cross-discipline styles (19-24) -->
+      <section class="style-card" data-tone="light" data-batch="batch4">
+        <div class="style-meta"><h2>19 瑞士海報 <span class="batch-tag">NEW</span></h2><code>swiss-grid</code></div>
+        <ul class="grammar-tags">
+          <li>蘇黎世國際主義 0px 銳角格線</li>
+          <li>黑底國際紅粗線刊頭</li>
+          <li>Hover 底部紅規線鎖定</li>
+          <li>純黑反白銳利排版鍵</li>
+        </ul>
+        <div class="example" data-ui-style="swiss-grid"></div>
+      </section>
+
+      <section class="style-card" data-tone="light" data-batch="batch4">
+        <div class="style-meta"><h2>20 和紙印章 <span class="batch-tag">NEW</span></h2><code>washi-hanko</code></div>
+        <ul class="grammar-tags">
+          <li>冷灰麻和紙底＋右側深藍線裝脊</li>
+          <li>朱砂落款印章編號章</li>
+          <li>Hover 左側朱砂線標記</li>
+          <li>實體落印按鍵微震回饋</li>
+        </ul>
+        <div class="example" data-ui-style="washi-hanko"></div>
+      </section>
+
+      <section class="style-card" data-tone="light" data-batch="batch4">
+        <div class="style-meta"><h2>21 等高測繪 <span class="batch-tag">NEW</span></h2><code>topo-survey</code></div>
+        <ul class="grammar-tags">
+          <li>USGS 地形等高線淺紋紙面</li>
+          <li>測量森林綠刊頭＋赭紅高程線</li>
+          <li>黑白交錯比例尺進度條</li>
+          <li>導向橫移測繪鍵回饋</li>
+        </ul>
+        <div class="example" data-ui-style="topo-survey"></div>
+      </section>
+
+      <section class="style-card" data-tone="dark" data-batch="batch4">
+        <div class="style-meta"><h2>22 機械計時 <span class="batch-tag">NEW</span></h2><code>chrono-dial</code></div>
+        <ul class="grammar-tags">
+          <li>深海藍錶盤＋頂緣測速儀刻度</li>
+          <li>Super-LumiNova 夜光圓艙副錶盤</li>
+          <li>計時紅針與十分格進度軌</li>
+          <li>圓弧計時按把短行程下壓</li>
+        </ul>
+        <div class="example" data-ui-style="chrono-dial"></div>
+      </section>
+
+      <section class="style-card" data-tone="dark" data-batch="batch4">
+        <div class="style-meta"><h2>23 臨床監護 <span class="batch-tag">NEW</span></h2><code>vital-monitor</code></div>
+        <ul class="grammar-tags">
+          <li>ICU 多通道生理監護炭黑框</li>
+          <li>心電綠／血氧青／血壓琥珀分色槽</li>
+          <li>清晰高對比零眩光數值窗</li>
+          <li>臨床消音硬鍵精準行程</li>
+        </ul>
+        <div class="example" data-ui-style="vital-monitor"></div>
+      </section>
+
+      <section class="style-card" data-tone="dark" data-batch="batch4">
+        <div class="style-meta"><h2>24 暗房底片 <span class="batch-tag">NEW</span></h2><code>film-contact</code></div>
+        <ul class="grammar-tags">
+          <li>35mm 暗房檢片齒孔頂帶</li>
+          <li>柯達式琥珀片號與暗盒讀數框</li>
+          <li>Hover 放大鏡選片框高亮</li>
+          <li>齒孔格段進度尺與暗房鍵</li>
+        </ul>
+        <div class="example" data-ui-style="film-contact"></div>
+      </section>
+
+      <!-- Batch 3: 6 tactile craft styles (13-18) -->
       <section class="style-card" data-tone="light" data-batch="batch3">
-        <div class="style-meta"><h2>13 博朗計算器 <span class="batch-tag">NEW</span></h2><code>braun-et66</code></div>
+        <div class="style-meta"><h2>13 博朗計算器</h2><code>braun-et66</code></div>
         <ul class="grammar-tags">
           <li>Dieter Rams 霧黑微點面板</li>
           <li>內凹草綠計算機 LCD 讀數窗</li>
@@ -163,7 +231,7 @@
       </section>
 
       <section class="style-card" data-tone="light" data-batch="batch3">
-        <div class="style-meta"><h2>14 孔版油印 <span class="batch-tag">NEW</span></h2><code>risograph-press</code></div>
+        <div class="style-meta"><h2>14 孔版油印</h2><code>risograph-press</code></div>
         <ul class="grammar-tags">
           <li>群青鈷藍 × 朱砂紅雙色套印</li>
           <li>網點礦物紙底＋斜紋刊頭</li>
@@ -174,7 +242,7 @@
       </section>
 
       <section class="style-card" data-tone="light" data-batch="batch3">
-        <div class="style-meta"><h2>15 電子紙書 <span class="batch-tag">NEW</span></h2><code>eink-folio</code></div>
+        <div class="style-meta"><h2>15 電子紙書</h2><code>eink-folio</code></div>
         <ul class="grammar-tags">
           <li>零眩光微膠囊電子墨水紙面</li>
           <li>左側磁吸觸控筆實線書脊</li>
@@ -185,7 +253,7 @@
       </section>
 
       <section class="style-card" data-tone="dark" data-batch="batch3">
-        <div class="style-meta"><h2>16 輝光管台 <span class="batch-tag">NEW</span></h2><code>nixie-bench</code></div>
+        <div class="style-meta"><h2>16 輝光管台</h2><code>nixie-bench</code></div>
         <ul class="grammar-tags">
           <li>酚醛電木深棕機箱＋銅色邊框</li>
           <li>IN-14 蜂巢金屬網陰極輝光管</li>
@@ -196,7 +264,7 @@
       </section>
 
       <section class="style-card" data-tone="dark" data-batch="batch3">
-        <div class="style-meta"><h2>17 示波器座 <span class="batch-tag">NEW</span></h2><code>tek-oscilloscope</code></div>
+        <div class="style-meta"><h2>17 示波器座</h2><code>tek-oscilloscope</code></div>
         <ul class="grammar-tags">
           <li>Tektronix 藍灰烤漆鋼板外殼</li>
           <li>10×8 刻度線螢光綠 CRT 螢幕</li>
@@ -207,7 +275,7 @@
       </section>
 
       <section class="style-card" data-tone="dark" data-batch="batch3">
-        <div class="style-meta"><h2>18 模組合成 <span class="batch-tag">NEW</span></h2><code>eurorack-patch</code></div>
+        <div class="style-meta"><h2>18 模組合成</h2><code>eurorack-patch</code></div>
         <ul class="grammar-tags">
           <li>3U 霧黑拉絲鋁機櫃導軌框</li>
           <li>3.5mm 接線插孔環＋紅銅銘標</li>
@@ -474,7 +542,7 @@
         }
         for (const card of cards) {
           if (mode === "all") card.hidden = false;
-          else if (mode === "batch1" || mode === "batch2" || mode === "batch3") card.hidden = card.dataset.batch !== mode;
+          else if (mode === "batch1" || mode === "batch2" || mode === "batch3" || mode === "batch4") card.hidden = card.dataset.batch !== mode;
           else card.hidden = card.dataset.tone !== mode;
         }
       });
