@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>電表父子關係</title>
+  <g fill="currentColor" fill-opacity=".12"><rect x="15" y="5" width="18" height="12" rx="3"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="5" width="18" height="12" rx="3"/><path d="M24 17v8m-12 7v-7h24v7"/><rect x="6" y="32" width="12" height="10" rx="2"/><rect x="30" y="32" width="12" height="10" rx="2"/></g>
+  <g stroke="#8b5009" style="stroke:var(--icon-accent,#8b5009)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11h8M10 37h4m20 0h4"/></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" style="color:var(--icon-ink,#263746)">
+  <title>稽核歷程</title>
+  <g fill="currentColor" fill-opacity=".12"><path d="M12 8h27v32H12Z"/></g>
+  <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8h27v32H12M8 11v26m13-22h12m-12 9h12m-12 9h12"/></g>
+  <g stroke="#a03d39" style="stroke:var(--icon-accent,#a03d39)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="2.5" fill="white"/><circle cx="8" cy="24" r="2.5" fill="white"/><circle cx="8" cy="33" r="2.5" fill="white"/></g>
+</svg>

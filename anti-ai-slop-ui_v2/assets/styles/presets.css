@@ -1,0 +1,3282 @@
+/*
+ * Anti-AI-Slop UI v2 — Twenty-Four Tactile Industrial, Editorial & Physical Craft Design Systems
+ *
+ * Every preset defines:
+ *   1. WCAG AA (>= 4.5:1) verified color & typography tokens
+ *   2. Multi-material structural sub-assemblies (.ui-*)
+ *   3. Style-authentic interactive mechanics (:hover, :active, :focus-visible,
+ *      smooth gauge transitions, mechanical key travel, flip-drums, guarded switches)
+ */
+
+/* ==========================================================================
+   01. 實體機台 cassette-console (Light · Anodized Aluminum & Sunken Olive LCD)
+   ========================================================================== */
+[data-ui-style="cassette-console"] {
+  --ui-canvas: #d8dde2;
+  --ui-surface: #eef1f4;
+  --ui-surface-subtle: #e1e6eb;
+  --ui-header: #dfe4e8;
+  --ui-header-ink: #181d23;
+  --ui-header-border: #aeb7c2;
+  --ui-ink: #181d23;
+  --ui-ink-secondary: #353e47;
+  --ui-muted: #4b5560;
+  --ui-line: #b5bec9;
+  --ui-line-strong: #2a323b;
+  --ui-action: #b83514;
+  --ui-action-hover: #96290d;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #12804a;
+  --ui-warn-bg: #fceec9;
+  --ui-warn-ink: #6e3d00;
+  --ui-warn-border: #d9b15b;
+  --ui-alert-bg: #fde2e2;
+  --ui-alert-ink: #941919;
+  --ui-alert-border: #df9898;
+  --ui-lcd-bg: #16211e;
+  --ui-lcd-ink: #d8f3dc;
+  --ui-lcd-muted: #95b8a6;
+  --ui-radius: 12px;
+  --ui-radius-sm: 5px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.015em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   02. 鐵道翻牌 solari-board (Light · Swiss Split-Flap Drums & Baton Track)
+   ========================================================================== */
+[data-ui-style="solari-board"] {
+  --ui-canvas: #e4e6e1;
+  --ui-surface: #f7f8f5;
+  --ui-surface-subtle: #ebede8;
+  --ui-header: #16181b;
+  --ui-header-ink: #f4f5f0;
+  --ui-header-border: #0b0c0e;
+  --ui-ink: #16181b;
+  --ui-ink-secondary: #33383f;
+  --ui-muted: #4f5660;
+  --ui-line: #c4c8bf;
+  --ui-line-strong: #16181b;
+  --ui-action: #b81d1d;
+  --ui-action-hover: #921515;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #147a46;
+  --ui-warn-bg: #fdefc7;
+  --ui-warn-ink: #6b3d00;
+  --ui-warn-border: #d9b252;
+  --ui-alert-bg: #fde0e0;
+  --ui-alert-ink: #8f1717;
+  --ui-alert-border: #dc9393;
+  --ui-lcd-bg: #1d2024;
+  --ui-lcd-ink: #f5f6f2;
+  --ui-lcd-muted: #a7b0ba;
+  --ui-radius: 6px;
+  --ui-radius-sm: 3px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.02em;
+  --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   03. 活頁圖審 index-binder (Light · Die-Cut Folder Tab & Punched Graph Sheet)
+   ========================================================================== */
+[data-ui-style="index-binder"] {
+  --ui-canvas: #d6dde2;
+  --ui-surface: #fbfcfa;
+  --ui-surface-subtle: #edf2f5;
+  --ui-header: #eef2f5;
+  --ui-header-ink: #172430;
+  --ui-header-border: #b8c5cf;
+  --ui-ink: #172430;
+  --ui-ink-secondary: #304252;
+  --ui-muted: #4a5d6e;
+  --ui-line: #bfd0dc;
+  --ui-line-strong: #14533f;
+  --ui-action: #14533f;
+  --ui-action-hover: #0d3b2c;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #157a4c;
+  --ui-warn-bg: #fceed0;
+  --ui-warn-ink: #6c3e00;
+  --ui-warn-border: #d8b263;
+  --ui-alert-bg: #fce2e4;
+  --ui-alert-ink: #911a24;
+  --ui-alert-border: #dc99a0;
+  --ui-radius: 6px;
+  --ui-radius-sm: 3px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.015em;
+  --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   04. 實驗卡匣 ceramic-lab (Light · 2-Column Cartridge Dock & Capillary Tube)
+   ========================================================================== */
+[data-ui-style="ceramic-lab"] {
+  --ui-canvas: #dce5e8;
+  --ui-surface: #ffffff;
+  --ui-surface-subtle: #e6eef1;
+  --ui-header: #e6eef1;
+  --ui-header-ink: #12232b;
+  --ui-header-border: #bdd0d7;
+  --ui-ink: #12232b;
+  --ui-ink-secondary: #2d434e;
+  --ui-muted: #48606b;
+  --ui-line: #c2d3da;
+  --ui-line-strong: #0c556a;
+  --ui-action: #0c556a;
+  --ui-action-hover: #083d4d;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #118056;
+  --ui-warn-bg: #fef1d1;
+  --ui-warn-ink: #704000;
+  --ui-warn-border: #dfb968;
+  --ui-alert-bg: #fde4e7;
+  --ui-alert-ink: #941b29;
+  --ui-alert-border: #e3a0a9;
+  --ui-radius: 14px;
+  --ui-radius-sm: 6px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.015em;
+  --ui-font: "Atkinson Hyperlegible Next", "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   05. 光學測距 leica-optical (Dark · Knurled Black-Chrome & Vernier Scale)
+   ========================================================================== */
+[data-ui-style="leica-optical"] {
+  --ui-canvas: #111214;
+  --ui-surface: #1a1c1f;
+  --ui-surface-subtle: #141618;
+  --ui-header: #141618;
+  --ui-header-ink: #f0f2f4;
+  --ui-header-border: #2e3238;
+  --ui-ink: #f0f2f4;
+  --ui-ink-secondary: #c4c9d0;
+  --ui-muted: #9299a3;
+  --ui-line: #2d3137;
+  --ui-line-strong: #e09f36;
+  --ui-action: #e09f36;
+  --ui-action-hover: #edb04d;
+  --ui-action-ink: #171208;
+  --ui-ok-dot: #36c97d;
+  --ui-warn-bg: #382a10;
+  --ui-warn-ink: #f7c96d;
+  --ui-warn-border: #7d5d22;
+  --ui-alert-bg: #3e1818;
+  --ui-alert-ink: #ffa1a1;
+  --ui-alert-border: #8f3838;
+  --ui-radius: 8px;
+  --ui-radius-sm: 4px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.01em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   06. 導播控台 studio-fader (Dark · Scribble-Strip Tape & VU Meter Bridge)
+   ========================================================================== */
+[data-ui-style="studio-fader"] {
+  --ui-canvas: #171b20;
+  --ui-surface: #222830;
+  --ui-surface-subtle: #1b2027;
+  --ui-header: #191e24;
+  --ui-header-ink: #ebeef2;
+  --ui-header-border: #323b46;
+  --ui-ink: #ebeef2;
+  --ui-ink-secondary: #c3cbd4;
+  --ui-muted: #94a0ad;
+  --ui-line: #343d48;
+  --ui-line-strong: #e26236;
+  --ui-action: #e26236;
+  --ui-action-hover: #ee744a;
+  --ui-action-ink: #180b06;
+  --ui-ok-dot: #46d185;
+  --ui-warn-bg: #3a2c12;
+  --ui-warn-ink: #f7cb72;
+  --ui-warn-border: #7d5f26;
+  --ui-alert-bg: #401a1d;
+  --ui-alert-ink: #ffa3ab;
+  --ui-alert-border: #8f3a42;
+  --ui-lcd-bg: #101418;
+  --ui-lcd-ink: #7ee2a8;
+  --ui-lcd-muted: #8ea0b0;
+  --ui-radius: 7px;
+  --ui-radius-sm: 4px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.015em;
+  --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   07. 航電撥桿 avionics-cockpit (Dark · Airbus/Boeing Panel & Guarded Korry)
+   ========================================================================== */
+[data-ui-style="avionics-cockpit"] {
+  --ui-canvas: #1e2730;
+  --ui-surface: #27323d;
+  --ui-surface-subtle: #202a34;
+  --ui-header: #1a222a;
+  --ui-header-ink: #eaf1f7;
+  --ui-header-border: #485b6e;
+  --ui-ink: #eaf1f7;
+  --ui-ink-secondary: #c4d2de;
+  --ui-muted: #97aab9;
+  --ui-line: #465869;
+  --ui-line-strong: #d8e4ef;
+  --ui-action: #e89b25;
+  --ui-action-hover: #f3ac3d;
+  --ui-action-ink: #171105;
+  --ui-ok-dot: #4ad688;
+  --ui-warn-bg: #3d2e10;
+  --ui-warn-ink: #f9cd6e;
+  --ui-warn-border: #8a6721;
+  --ui-alert-bg: #451b1b;
+  --ui-alert-ink: #ffa3a3;
+  --ui-alert-border: #963b3b;
+  --ui-lcd-bg: #0d1217;
+  --ui-lcd-ink: #8ef0b8;
+  --ui-lcd-muted: #8ea4b5;
+  --ui-radius: 8px;
+  --ui-radius-sm: 4px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.01em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   08. 銀行登摺 passbook-ledger (Light · Intaglio Security Paper & Teller Keys)
+   ========================================================================== */
+[data-ui-style="passbook-ledger"] {
+  --ui-canvas: #dfe8e3;
+  --ui-surface: #f9fcfa;
+  --ui-surface-subtle: #ebf2ee;
+  --ui-header: #124734;
+  --ui-header-ink: #f2f8f5;
+  --ui-header-border: #0b3022;
+  --ui-ink: #13241d;
+  --ui-ink-secondary: #2b4239;
+  --ui-muted: #465e54;
+  --ui-line: #b4c9bf;
+  --ui-line-strong: #124734;
+  --ui-action: #124734;
+  --ui-action-hover: #0c3325;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #157d4b;
+  --ui-warn-bg: #fceed0;
+  --ui-warn-ink: #6b3d00;
+  --ui-warn-border: #d6b05c;
+  --ui-alert-bg: #fce2e4;
+  --ui-alert-ink: #8f1923;
+  --ui-alert-border: #d9969c;
+  --ui-radius: 7px;
+  --ui-radius-sm: 4px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.01em;
+  --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   09. 游標卡尺 mitutoyo-caliper (Light · Stainless Scale & Positive Grey LCD)
+   ========================================================================== */
+[data-ui-style="mitutoyo-caliper"] {
+  --ui-canvas: #cfd6dc;
+  --ui-surface: #f2f5f7;
+  --ui-surface-subtle: #e3e8ec;
+  --ui-header: #dce2e7;
+  --ui-header-ink: #151c22;
+  --ui-header-border: #96a3ae;
+  --ui-ink: #151c22;
+  --ui-ink-secondary: #313c46;
+  --ui-muted: #495662;
+  --ui-line: #acb8c2;
+  --ui-line-strong: #212830;
+  --ui-action: #8f5100;
+  --ui-action-hover: #703f00;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #127d4a;
+  --ui-warn-bg: #fceec7;
+  --ui-warn-ink: #693b00;
+  --ui-warn-border: #d4ad53;
+  --ui-alert-bg: #fde1e1;
+  --ui-alert-ink: #911818;
+  --ui-alert-border: #db9595;
+  --ui-lcd-bg: #cad4c8;
+  --ui-lcd-ink: #141c15;
+  --ui-lcd-muted: #3a473c;
+  --ui-radius: 5px;
+  --ui-radius-sm: 3px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.015em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   10. 真空螢光 vfd-deck (Light/Dark Hybrid · Champagne Aluminum & Smoked VFD)
+   ========================================================================== */
+[data-ui-style="vfd-deck"] {
+  --ui-canvas: #d8d3c8;
+  --ui-surface: #efeae0;
+  --ui-surface-subtle: #e3ddd1;
+  --ui-header: #0e161a;
+  --ui-header-ink: #e6f4f1;
+  --ui-header-border: #2c3d44;
+  --ui-ink: #1b1916;
+  --ui-ink-secondary: #3b3730;
+  --ui-muted: #575147;
+  --ui-line: #bfb8a8;
+  --ui-line-strong: #115566;
+  --ui-action: #115566;
+  --ui-action-hover: #0b3c49;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #127d52;
+  --ui-warn-bg: #faecc7;
+  --ui-warn-ink: #6b3c00;
+  --ui-warn-border: #d4ad55;
+  --ui-alert-bg: #fde0de;
+  --ui-alert-ink: #8f1a16;
+  --ui-alert-border: #d99490;
+  --ui-lcd-bg: #0b1317;
+  --ui-lcd-ink: #7ef2e0;
+  --ui-lcd-muted: #8db5be;
+  --ui-radius: 6px;
+  --ui-radius-sm: 2px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.015em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   11. 製圖藍晒 diazo-drafting (Light · ISO Blueprint Title-Block & T-Square)
+   ========================================================================== */
+[data-ui-style="diazo-drafting"] {
+  --ui-canvas: #d7e2ea;
+  --ui-surface: #f6f9fc;
+  --ui-surface-subtle: #e7eff5;
+  --ui-header: #123d5a;
+  --ui-header-ink: #f0f6fa;
+  --ui-header-border: #0b293d;
+  --ui-ink: #102536;
+  --ui-ink-secondary: #294459;
+  --ui-muted: #446075;
+  --ui-line: #abc1d1;
+  --ui-line-strong: #123d5a;
+  --ui-action: #992424;
+  --ui-action-hover: #781a1a;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #147a4d;
+  --ui-warn-bg: #fceed0;
+  --ui-warn-ink: #6b3d00;
+  --ui-warn-border: #d6af5c;
+  --ui-alert-bg: #fce2e2;
+  --ui-alert-ink: #8e1818;
+  --ui-alert-border: #da9696;
+  --ui-radius: 3px;
+  --ui-radius-sm: 2px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.01em;
+  --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "Plus Jakarta Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   12. 深海耐壓艙 bathysphere-brass (Dark · Engine Telegraph & Enamel Dial)
+   ========================================================================== */
+[data-ui-style="bathysphere-brass"] {
+  --ui-canvas: #101619;
+  --ui-surface: #182126;
+  --ui-surface-subtle: #131b1f;
+  --ui-header: #12191d;
+  --ui-header-ink: #ecf2f0;
+  --ui-header-border: #3a4c54;
+  --ui-ink: #ecf2f0;
+  --ui-ink-secondary: #bfd0cc;
+  --ui-muted: #8da39e;
+  --ui-line: #2f3f46;
+  --ui-line-strong: #df8c2e;
+  --ui-action: #df8c2e;
+  --ui-action-hover: #eca046;
+  --ui-action-ink: #181005;
+  --ui-ok-dot: #42cf8a;
+  --ui-warn-bg: #392b10;
+  --ui-warn-ink: #f7c96f;
+  --ui-warn-border: #805f22;
+  --ui-alert-bg: #421a18;
+  --ui-alert-ink: #ffa29c;
+  --ui-alert-border: #913a35;
+  --ui-lcd-bg: #0a1013;
+  --ui-lcd-ink: #8ce8c2;
+  --ui-lcd-muted: #88a69d;
+  --ui-radius: 11px;
+  --ui-radius-sm: 5px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.01em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   13. 博朗計算器 braun-et66 (Light · Dieter Rams Matte Polymer & Dome Keycaps)
+   ========================================================================== */
+[data-ui-style="braun-et66"] {
+  --ui-canvas: #cfd3d6;
+  --ui-surface: #e9ecef;
+  --ui-surface-subtle: #dce0e4;
+  --ui-header: #222528;
+  --ui-header-ink: #eef1f2;
+  --ui-header-border: #111315;
+  --ui-ink: #1a1d20;
+  --ui-ink-secondary: #33383d;
+  --ui-muted: #4c535a;
+  --ui-line: #adb4bc;
+  --ui-line-strong: #222528;
+  --ui-action: #b5400e;
+  --ui-action-hover: #913209;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #1f7a44;
+  --ui-warn-bg: #faecc3;
+  --ui-warn-ink: #6a3d00;
+  --ui-warn-border: #cfa442;
+  --ui-alert-bg: #fce1e0;
+  --ui-alert-ink: #8f1a16;
+  --ui-alert-border: #d9918e;
+  --ui-lcd-bg: #243025;
+  --ui-lcd-ink: #d6ead3;
+  --ui-lcd-muted: #97b59a;
+  --ui-radius: 10px;
+  --ui-radius-sm: 4px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.015em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   14. 孔版油印 risograph-press (Light · 2-Color Cobalt & Vermilion Overprint)
+   ========================================================================== */
+[data-ui-style="risograph-press"] {
+  --ui-canvas: #e2e5e0;
+  --ui-surface: #f3f4ef;
+  --ui-surface-subtle: #e7eae4;
+  --ui-header: #15468c;
+  --ui-header-ink: #f5f7fa;
+  --ui-header-border: #0d2f61;
+  --ui-ink: #12233b;
+  --ui-ink-secondary: #273e5c;
+  --ui-muted: #435770;
+  --ui-line: #a7b8cc;
+  --ui-line-strong: #15468c;
+  --ui-action: #bf2618;
+  --ui-action-hover: #991c11;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #156e4b;
+  --ui-warn-bg: #fbecc2;
+  --ui-warn-ink: #693c00;
+  --ui-warn-border: #d4a84c;
+  --ui-alert-bg: #fcdedf;
+  --ui-alert-ink: #8f1717;
+  --ui-alert-border: #dc8f93;
+  --ui-radius: 2px;
+  --ui-radius-sm: 2px;
+  --ui-stroke: 1.5px;
+  --ui-space: 16px;
+  --ui-title-track: -0.02em;
+  --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   15. 電子紙書 eink-folio (Light · Glare-Free Electrophoretic Monograph)
+   ========================================================================== */
+[data-ui-style="eink-folio"] {
+  --ui-canvas: #dfe2e4;
+  --ui-surface: #f2f3f1;
+  --ui-surface-subtle: #e6e8e8;
+  --ui-header: #f2f3f1;
+  --ui-header-ink: #141618;
+  --ui-header-border: #141618;
+  --ui-ink: #141618;
+  --ui-ink-secondary: #2f3438;
+  --ui-muted: #4c5258;
+  --ui-line: #b4b9be;
+  --ui-line-strong: #141618;
+  --ui-action: #141618;
+  --ui-action-hover: #2d3238;
+  --ui-action-ink: #f5f6f4;
+  --ui-ok-dot: #1c6b42;
+  --ui-warn-bg: #f5ebd1;
+  --ui-warn-ink: #5e3800;
+  --ui-warn-border: #b89855;
+  --ui-alert-bg: #f6dfdf;
+  --ui-alert-ink: #861818;
+  --ui-alert-border: #c28080;
+  --ui-radius: 2px;
+  --ui-radius-sm: 2px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.02em;
+  --ui-font: "Atkinson Hyperlegible Next", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Atkinson Hyperlegible Next", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   16. 輝光管台 nixie-bench (Dark · Phenolic Bakelite & IN-14 Nixie Cathodes)
+   ========================================================================== */
+[data-ui-style="nixie-bench"] {
+  --ui-canvas: #120f0d;
+  --ui-surface: #1d1815;
+  --ui-surface-subtle: #16120f;
+  --ui-header: #14100d;
+  --ui-header-ink: #f5e6d3;
+  --ui-header-border: #4a3726;
+  --ui-ink: #f5e6d3;
+  --ui-ink-secondary: #d4bea6;
+  --ui-muted: #aa9580;
+  --ui-line: #3c2f25;
+  --ui-line-strong: #e08222;
+  --ui-action: #e08222;
+  --ui-action-hover: #ee9436;
+  --ui-action-ink: #170e04;
+  --ui-ok-dot: #56c278;
+  --ui-warn-bg: #38260e;
+  --ui-warn-ink: #f7ca74;
+  --ui-warn-border: #825d22;
+  --ui-alert-bg: #401815;
+  --ui-alert-ink: #ffa49c;
+  --ui-alert-border: #8c3730;
+  --ui-lcd-bg: #110b06;
+  --ui-lcd-ink: #ffad42;
+  --ui-lcd-muted: #c98846;
+  --ui-radius: 8px;
+  --ui-radius-sm: 4px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.015em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   17. 示波器座 tek-oscilloscope (Dark · Tektronix Enamel & Phosphor Graticule)
+   ========================================================================== */
+[data-ui-style="tek-oscilloscope"] {
+  --ui-canvas: #17212b;
+  --ui-surface: #202e3b;
+  --ui-surface-subtle: #192530;
+  --ui-header: #16202a;
+  --ui-header-ink: #e6f0f7;
+  --ui-header-border: #3a5063;
+  --ui-ink: #e6f0f7;
+  --ui-ink-secondary: #b8cddc;
+  --ui-muted: #90a8ba;
+  --ui-line: #34495c;
+  --ui-line-strong: #7cf2b8;
+  --ui-action: #299e6b;
+  --ui-action-hover: #35b57d;
+  --ui-action-ink: #071c12;
+  --ui-ok-dot: #4de09c;
+  --ui-warn-bg: #362912;
+  --ui-warn-ink: #f5cb75;
+  --ui-warn-border: #7d5f26;
+  --ui-alert-bg: #3f1b1d;
+  --ui-alert-ink: #ffa3a6;
+  --ui-alert-border: #8c393e;
+  --ui-lcd-bg: #0c1e18;
+  --ui-lcd-ink: #7cf2b8;
+  --ui-lcd-muted: #69b892;
+  --ui-radius: 7px;
+  --ui-radius-sm: 3px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.01em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   18. 模組合成 eurorack-patch (Dark · 3U Brushed Aluminum & Copper Patch Jacks)
+   ========================================================================== */
+[data-ui-style="eurorack-patch"] {
+  --ui-canvas: #121417;
+  --ui-surface: #1c2024;
+  --ui-surface-subtle: #15181c;
+  --ui-header: #13161a;
+  --ui-header-ink: #eef1f4;
+  --ui-header-border: #343b42;
+  --ui-ink: #eef1f4;
+  --ui-ink-secondary: #c1c8cf;
+  --ui-muted: #959ea8;
+  --ui-line: #323840;
+  --ui-line-strong: #d97724;
+  --ui-action: #d97724;
+  --ui-action-hover: #ea8834;
+  --ui-action-ink: #160d04;
+  --ui-ok-dot: #3ec481;
+  --ui-warn-bg: #362810;
+  --ui-warn-ink: #f5c870;
+  --ui-warn-border: #7d5b20;
+  --ui-alert-bg: #3f1a1a;
+  --ui-alert-ink: #ffa3a3;
+  --ui-alert-border: #8c3737;
+  --ui-lcd-bg: #0d1013;
+  --ui-lcd-ink: #e4edf5;
+  --ui-lcd-muted: #8e9ca8;
+  --ui-radius: 4px;
+  --ui-radius-sm: 3px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.02em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   19. 瑞士海報 swiss-grid (Light · Zurich International Grid & Red Accent)
+   ========================================================================== */
+[data-ui-style="swiss-grid"] {
+  --ui-canvas: #e6e7e4;
+  --ui-surface: #f8f9f7;
+  --ui-surface-subtle: #eceee9;
+  --ui-header: #111213;
+  --ui-header-ink: #f8f9f7;
+  --ui-header-border: #111213;
+  --ui-ink: #111213;
+  --ui-ink-secondary: #2e3134;
+  --ui-muted: #4c5156;
+  --ui-line: #bfc2bd;
+  --ui-line-strong: #111213;
+  --ui-action: #c41e14;
+  --ui-action-hover: #9e150d;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #147344;
+  --ui-warn-bg: #faeec5;
+  --ui-warn-ink: #693c00;
+  --ui-warn-border: #d1a749;
+  --ui-alert-bg: #fcdedf;
+  --ui-alert-ink: #8f1717;
+  --ui-alert-border: #d98b90;
+  --ui-radius: 0px;
+  --ui-radius-sm: 0px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: -0.025em;
+  --ui-font: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Plus Jakarta Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   20. 和紙印章 washi-hanko (Light · Indigo Sumi Ledger & Carved Vermilion Seal)
+   ========================================================================== */
+[data-ui-style="washi-hanko"] {
+  --ui-canvas: #dfe3dc;
+  --ui-surface: #f0f2ed;
+  --ui-surface-subtle: #e5e8e1;
+  --ui-header: #1e2d3b;
+  --ui-header-ink: #f2f4ef;
+  --ui-header-border: #131e28;
+  --ui-ink: #1a2530;
+  --ui-ink-secondary: #31404f;
+  --ui-muted: #495866;
+  --ui-line: #b8c1b8;
+  --ui-line-strong: #1e2d3b;
+  --ui-action: #b5281c;
+  --ui-action-hover: #911d13;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #1a724a;
+  --ui-warn-bg: #f8ebc2;
+  --ui-warn-ink: #663b00;
+  --ui-warn-border: #cca44d;
+  --ui-alert-bg: #fbdede;
+  --ui-alert-ink: #8b1818;
+  --ui-alert-border: #d48c8c;
+  --ui-radius: 3px;
+  --ui-radius-sm: 2px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.01em;
+  --ui-font: "Atkinson Hyperlegible Next", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Atkinson Hyperlegible Next", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   21. 等高測繪 topo-survey (Light · USGS Field Survey & Burnt Sienna Contours)
+   ========================================================================== */
+[data-ui-style="topo-survey"] {
+  --ui-canvas: #d8e0d6;
+  --ui-surface: #eff3ed;
+  --ui-surface-subtle: #e2e9df;
+  --ui-header: #1b4734;
+  --ui-header-ink: #f2f6f0;
+  --ui-header-border: #102e21;
+  --ui-ink: #162920;
+  --ui-ink-secondary: #2b4437;
+  --ui-muted: #425b4d;
+  --ui-line: #acc0b2;
+  --ui-line-strong: #1b4734;
+  --ui-action: #a64214;
+  --ui-action-hover: #85330e;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #1c7a4e;
+  --ui-warn-bg: #f9ecc2;
+  --ui-warn-ink: #663c00;
+  --ui-warn-border: #cfa44b;
+  --ui-alert-bg: #fbe0df;
+  --ui-alert-ink: #8c1a16;
+  --ui-alert-border: #d68e8b;
+  --ui-radius: 4px;
+  --ui-radius-sm: 2px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.01em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   22. 機械計時 chrono-dial (Dark · Slate Navy Watch Dial & Lume Sub-Registers)
+   ========================================================================== */
+[data-ui-style="chrono-dial"] {
+  --ui-canvas: #0d131c;
+  --ui-surface: #151f2d;
+  --ui-surface-subtle: #101824;
+  --ui-header: #0c121b;
+  --ui-header-ink: #edf3f8;
+  --ui-header-border: #2c3d54;
+  --ui-ink: #edf3f8;
+  --ui-ink-secondary: #becbd8;
+  --ui-muted: #92a4b8;
+  --ui-line: #2a3a50;
+  --ui-line-strong: #c73626;
+  --ui-action: #c73626;
+  --ui-action-hover: #e04433;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #44cf8c;
+  --ui-warn-bg: #362910;
+  --ui-warn-ink: #f5ca72;
+  --ui-warn-border: #7d5d22;
+  --ui-alert-bg: #3f1919;
+  --ui-alert-ink: #ffa49e;
+  --ui-alert-border: #8c3733;
+  --ui-lcd-bg: #090e15;
+  --ui-lcd-ink: #dff5e6;
+  --ui-lcd-muted: #8ab5a0;
+  --ui-radius: 10px;
+  --ui-radius-sm: 4px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.015em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   23. 臨床監護 vital-monitor (Dark · ICU Multi-Channel Telemetry Console)
+   ========================================================================== */
+[data-ui-style="vital-monitor"] {
+  --ui-canvas: #0b1013;
+  --ui-surface: #131b20;
+  --ui-surface-subtle: #0e151a;
+  --ui-header: #0c1216;
+  --ui-header-ink: #e8f2f5;
+  --ui-header-border: #273842;
+  --ui-ink: #e8f2f5;
+  --ui-ink-secondary: #b7cad1;
+  --ui-muted: #8aa2ab;
+  --ui-line: #24353f;
+  --ui-line-strong: #4be096;
+  --ui-action: #167358;
+  --ui-action-hover: #1e8f6e;
+  --ui-action-ink: #ffffff;
+  --ui-ok-dot: #4be096;
+  --ui-warn-bg: #36280d;
+  --ui-warn-ink: #f5cb6e;
+  --ui-warn-border: #7c5c1f;
+  --ui-alert-bg: #401718;
+  --ui-alert-ink: #ffa3a3;
+  --ui-alert-border: #8f3638;
+  --ui-lcd-bg: #080d10;
+  --ui-lcd-ink: #4be096;
+  --ui-lcd-muted: #69b394;
+  --ui-radius: 6px;
+  --ui-radius-sm: 3px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.01em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "JetBrains Mono", "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   24. 暗房底片 film-contact (Dark · 35mm Sprocket Strip & Amber Frame Marks)
+   ========================================================================== */
+[data-ui-style="film-contact"] {
+  --ui-canvas: #101011;
+  --ui-surface: #1a1a1c;
+  --ui-surface-subtle: #141416;
+  --ui-header: #111112;
+  --ui-header-ink: #f2f0ec;
+  --ui-header-border: #333230;
+  --ui-ink: #f2f0ec;
+  --ui-ink-secondary: #c7c4be;
+  --ui-muted: #9d9991;
+  --ui-line: #32312e;
+  --ui-line-strong: #d98a24;
+  --ui-action: #d98a24;
+  --ui-action-hover: #eb9c36;
+  --ui-action-ink: #171005;
+  --ui-ok-dot: #4bc27f;
+  --ui-warn-bg: #38290e;
+  --ui-warn-ink: #f7cb72;
+  --ui-warn-border: #805f22;
+  --ui-alert-bg: #401818;
+  --ui-alert-ink: #ffa3a0;
+  --ui-alert-border: #8f3734;
+  --ui-lcd-bg: #0b0b0c;
+  --ui-lcd-ink: #f5ba5b;
+  --ui-lcd-muted: #bd965e;
+  --ui-radius: 3px;
+  --ui-radius-sm: 2px;
+  --ui-stroke: 1px;
+  --ui-space: 16px;
+  --ui-title-track: 0.02em;
+  --ui-font: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --ui-display: "Barlow Condensed", "DM Sans", "Noto Sans TC", sans-serif;
+  --ui-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   Shared Base Primitives (.ui-*) & Universal Transitions
+   ========================================================================== */
+
+[data-ui-style] {
+  background-color: var(--ui-canvas);
+  color: var(--ui-ink);
+  font-family: var(--ui-font);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-ui-style] .ui-sheet {
+  background: var(--ui-surface);
+  border: var(--ui-stroke) solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  position: relative;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+[data-ui-style] .ui-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: calc(var(--ui-space) * 0.78) var(--ui-space);
+  background: var(--ui-header);
+  color: var(--ui-header-ink);
+  border-bottom: var(--ui-stroke) solid var(--ui-header-border);
+  transition: background-color 0.18s ease;
+}
+
+[data-ui-style] .ui-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+[data-ui-style] .ui-code {
+  font-family: var(--ui-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.16rem 0.46rem;
+  border: 1px solid currentColor;
+  border-radius: var(--ui-radius-sm);
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+[data-ui-style] .ui-head h3 {
+  margin: 0;
+  font: 700 1.06rem/1.28 var(--ui-display);
+  letter-spacing: var(--ui-title-track);
+}
+
+[data-ui-style] .ui-date {
+  font-family: var(--ui-mono);
+  font-size: 0.75rem;
+  opacity: 0.88;
+}
+
+[data-ui-style] .ui-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--ui-line);
+  border-bottom: var(--ui-stroke) solid var(--ui-line);
+}
+
+[data-ui-style] .ui-telemetry-cell {
+  background: var(--ui-surface-subtle);
+  padding: 0.55rem var(--ui-space);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+[data-ui-style] .ui-telemetry-label {
+  font-size: 0.75rem;
+  color: var(--ui-muted);
+}
+
+[data-ui-style] .ui-telemetry-val {
+  font-family: var(--ui-mono);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ui-ink);
+  display: inline-block;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease, box-shadow 0.16s ease;
+}
+
+[data-ui-style] .ui-records {
+  padding: var(--ui-space);
+  display: grid;
+  gap: calc(var(--ui-space) * 0.75);
+}
+
+[data-ui-style] .ui-record-primary {
+  padding: calc(var(--ui-space) * 0.82);
+  border: var(--ui-stroke) solid var(--ui-line);
+  border-left: 3px solid var(--ui-line-strong);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-surface);
+  position: relative;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+[data-ui-style] .ui-record-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+[data-ui-style] .ui-record-top b {
+  font: 700 0.97rem/1.35 var(--ui-display);
+  color: var(--ui-ink);
+}
+
+[data-ui-style] .ui-badge-warn,
+[data-ui-style] .ui-badge-alert {
+  border-radius: var(--ui-radius-sm);
+  padding: 0.12rem 0.48rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-block;
+  transition: transform 0.15s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+[data-ui-style] .ui-badge-warn {
+  background: var(--ui-warn-bg);
+  color: var(--ui-warn-ink);
+  border: 1px solid var(--ui-warn-border);
+}
+
+[data-ui-style] .ui-badge-alert {
+  background: var(--ui-alert-bg);
+  color: var(--ui-alert-ink);
+  border: 1px solid var(--ui-alert-border);
+}
+
+[data-ui-style] .ui-progress-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin: 0.62rem 0 0.38rem;
+  color: var(--ui-muted);
+  font-family: var(--ui-mono);
+  font-size: 0.77rem;
+}
+
+[data-ui-style] .ui-progress {
+  position: relative;
+  height: 0.56rem;
+  background: var(--ui-surface-subtle);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius-sm);
+  overflow: hidden;
+}
+
+[data-ui-style] .ui-progress-bar {
+  display: block;
+  height: 100%;
+  background: var(--ui-action);
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease;
+}
+
+[data-ui-style] .ui-drawer {
+  margin-top: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-surface-subtle);
+  border: 1px dashed var(--ui-line);
+  font-family: var(--ui-mono);
+  font-size: 0.74rem;
+  color: var(--ui-ink-secondary);
+  display: grid;
+  gap: 0.28rem;
+}
+
+[data-ui-style] .ui-drawer[hidden] {
+  display: none;
+}
+
+[data-ui-style] .ui-record-quiet {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.58rem;
+  border-top: var(--ui-stroke) solid var(--ui-line);
+  font-size: 0.82rem;
+  color: var(--ui-ink-secondary);
+}
+
+[data-ui-style] .ui-quiet-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.76rem;
+  color: var(--ui-muted);
+}
+
+[data-ui-style] .ui-ok-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ui-ok-dot);
+  display: inline-block;
+}
+
+[data-ui-style] .ui-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: calc(var(--ui-space) * 0.7) var(--ui-space);
+  border-top: var(--ui-stroke) solid var(--ui-line);
+  background: var(--ui-surface-subtle);
+  font-size: 0.78rem;
+  color: var(--ui-muted);
+  position: relative;
+}
+
+[data-ui-style] .ui-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+[data-ui-style] .ui-btn-ghost,
+[data-ui-style] .ui-btn-primary {
+  border-radius: var(--ui-radius-sm);
+  padding: 0.36rem 0.74rem;
+  font: 700 0.79rem/1.2 var(--ui-font);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease, background-color 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
+}
+
+[data-ui-style] .ui-btn-ghost {
+  border: 1px solid var(--ui-line-strong);
+  background: transparent;
+  color: var(--ui-ink);
+  font-weight: 600;
+}
+
+[data-ui-style] .ui-btn-primary {
+  border: 1px solid var(--ui-action);
+  background: var(--ui-action);
+  color: var(--ui-action-ink);
+}
+
+[data-ui-style] .ui-btn-ghost:focus-visible,
+[data-ui-style] .ui-btn-primary:focus-visible {
+  outline: 2px solid var(--ui-action);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   01. cassette-console — Physical Keycap Travel & Sunken LCD Backlight
+   ========================================================================== */
+[data-ui-style="cassette-console"] .ui-sheet {
+  border: 1px solid #9aa4b0;
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 0 #939da9, 0 12px 20px -8px rgba(24, 29, 35, 0.25);
+  overflow: hidden;
+}
+[data-ui-style="cassette-console"] .ui-head {
+  background: linear-gradient(180deg, #eaedf1 0%, #dce2e8 100%);
+  border-bottom: 1px solid #a4aeb9;
+}
+[data-ui-style="cassette-console"] .ui-code {
+  background: #181d23;
+  color: #eef1f4;
+  border-color: #181d23;
+}
+[data-ui-style="cassette-console"] .ui-telemetry {
+  margin: 0.75rem var(--ui-space) 0;
+  border-radius: 6px;
+  background: #0d1412;
+  border: 2px solid #9aa4b0;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+[data-ui-style="cassette-console"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  padding: 0.5rem 0.75rem;
+}
+[data-ui-style="cassette-console"] .ui-telemetry-cell:hover {
+  background: #1d2c28;
+}
+[data-ui-style="cassette-console"] .ui-telemetry-cell:hover .ui-telemetry-val {
+  transform: translateY(-1px) scale(1.05);
+  color: #ffffff;
+}
+[data-ui-style="cassette-console"] .ui-telemetry-label {
+  color: var(--ui-lcd-muted);
+  font-family: var(--ui-mono);
+  font-size: 0.7rem;
+}
+[data-ui-style="cassette-console"] .ui-telemetry-val {
+  color: var(--ui-lcd-ink);
+  font-size: 1rem;
+}
+[data-ui-style="cassette-console"] .ui-record-primary {
+  background: #f7f9fb;
+  border: 1px solid #b5bec9;
+  border-radius: 7px;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+[data-ui-style="cassette-console"] .ui-record-primary:hover {
+  border-color: #8b96a4;
+  box-shadow: inset 0 1px 0 #ffffff, 0 3px 8px -3px rgba(24, 29, 35, 0.14);
+}
+[data-ui-style="cassette-console"] .ui-progress {
+  height: 0.62rem;
+  background: #cfd6de;
+  border: 1px solid #9aa4b0;
+  border-radius: 3px;
+}
+[data-ui-style="cassette-console"] .ui-progress-bar {
+  background: repeating-linear-gradient(90deg, var(--ui-action) 0px, var(--ui-action) 10px, #cfd6de 10px, #cfd6de 12px);
+}
+[data-ui-style="cassette-console"] .ui-btn-ghost {
+  background: #f8fafb;
+  border: 1px solid #8c96a3;
+  box-shadow: 0 3px 0 #8c96a3;
+  transform: translateY(-1px);
+}
+[data-ui-style="cassette-console"] .ui-btn-primary {
+  border: 1px solid #7d2009;
+  box-shadow: 0 3px 0 #7d2009;
+  transform: translateY(-1px);
+}
+[data-ui-style="cassette-console"] .ui-btn-ghost:hover {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #6c7683;
+  background: #ffffff;
+}
+[data-ui-style="cassette-console"] .ui-btn-primary:hover {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #5e1605;
+  background: var(--ui-action-hover);
+}
+[data-ui-style="cassette-console"] .ui-btn-ghost:active,
+[data-ui-style="cassette-console"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 transparent;
+}
+
+/* ==========================================================================
+   02. solari-board — Mechanical Split-Flap Flip & SBB Baton Glide
+   ========================================================================== */
+[data-ui-style="solari-board"] .ui-sheet {
+  border: 1px solid #9ea39a;
+  box-shadow: 0 3px 0 #b8bdb3, 0 10px 18px -8px rgba(22, 24, 27, 0.22);
+  overflow: hidden;
+}
+[data-ui-style="solari-board"] .ui-head {
+  background: #16181b;
+  border-bottom: 1px solid #2a2e34;
+}
+[data-ui-style="solari-board"] .ui-code {
+  background: #b81d1d;
+  color: #ffffff;
+  border: 1px solid #e06c6c;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+[data-ui-style="solari-board"] .ui-telemetry {
+  background: #16181b;
+  gap: 0.55rem;
+  padding: 0.55rem var(--ui-space) 0.72rem;
+  border-bottom: 3px solid #b81d1d;
+}
+[data-ui-style="solari-board"] .ui-telemetry-cell {
+  background: #111316;
+  border: 1px solid #2b3036;
+  border-radius: 4px;
+  padding: 0.38rem 0.58rem;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
+  perspective: 200px;
+}
+[data-ui-style="solari-board"] .ui-telemetry-label {
+  color: var(--ui-lcd-muted);
+  font-size: 0.7rem;
+}
+[data-ui-style="solari-board"] .ui-telemetry-val {
+  color: var(--ui-lcd-ink);
+  padding: 0.16rem 0.44rem;
+  border-radius: 3px;
+  border: 1px solid #08090b;
+  background: linear-gradient(180deg, #2a2f35 0%, #22262b 47%, #08090b 47%, #08090b 53%, #1d2126 53%, #171a1e 100%);
+  box-shadow: 0 2px 0 #08090b, inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  font-size: 0.98rem;
+  transform-origin: center center;
+}
+[data-ui-style="solari-board"] .ui-telemetry-cell:hover .ui-telemetry-val {
+  transform: rotateX(-22deg) scale(1.04);
+  box-shadow: 0 4px 0 #08090b, inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+[data-ui-style="solari-board"] .ui-record-primary {
+  background: #ffffff;
+  border: 1px solid #c4c8bf;
+  border-left: 4px solid #16181b;
+}
+[data-ui-style="solari-board"] .ui-record-primary:hover {
+  border-left-color: #b81d1d;
+}
+[data-ui-style="solari-board"] .ui-progress {
+  height: 0.44rem;
+  background: #dadcd6;
+  border: 1px solid #aeb3a9;
+  overflow: visible;
+}
+[data-ui-style="solari-board"] .ui-progress-bar {
+  background: #16181b;
+}
+[data-ui-style="solari-board"] .ui-progress::after {
+  content: "";
+  position: absolute;
+  left: 70%;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #b81d1d;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: transform 0.18s ease;
+}
+[data-ui-style="solari-board"] .ui-record-primary:hover .ui-progress::after {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+[data-ui-style="solari-board"] .ui-btn-ghost {
+  background: #ffffff;
+  border: 1px solid #8f968b;
+  box-shadow: inset 0 1px 0 #ffffff, 0 3px 0 #9ea49a;
+  transform: translateY(-1px);
+}
+[data-ui-style="solari-board"] .ui-btn-primary {
+  border: 1px solid #7d1111;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 3px 0 #6e0e0e;
+  transform: translateY(-1px);
+}
+[data-ui-style="solari-board"] .ui-btn-ghost:hover {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 0 #8a9086;
+}
+[data-ui-style="solari-board"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 0 #570a0a;
+}
+[data-ui-style="solari-board"] .ui-btn-ghost:active,
+[data-ui-style="solari-board"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   03. index-binder — Die-Cut Tab Lift, Binder Sheet Shift & Spring-Clip Keys
+   ========================================================================== */
+[data-ui-style="index-binder"] .ui-sheet {
+  background: transparent;
+  border: 0;
+  filter: drop-shadow(0 6px 12px rgba(23, 36, 48, 0.12));
+}
+[data-ui-style="index-binder"] .ui-head {
+  background:
+    linear-gradient(90deg, #14533f 0%, #14533f 64%, transparent 64%) top / 100% 4px no-repeat,
+    linear-gradient(108deg, #fbfcfa 0%, #fbfcfa 64%, #bac7d2 64.2%, #bac7d2 100%);
+  border: 1px solid #9fb0be;
+  border-bottom: 1px solid #bfd0dc;
+  border-radius: 7px 7px 0 0;
+  padding-top: calc(var(--ui-space) * 0.78 + 3px);
+}
+[data-ui-style="index-binder"] .ui-sheet:hover .ui-code {
+  transform: translateY(-1px);
+}
+[data-ui-style="index-binder"] .ui-code {
+  background: #e3efe9;
+  color: #14533f;
+  border-color: #96bfae;
+}
+[data-ui-style="index-binder"] .ui-date {
+  color: #1c2c3b;
+  font-weight: 700;
+}
+[data-ui-style="index-binder"] .ui-telemetry {
+  border-inline: 1px solid #9fb0be;
+  padding-left: 2.1rem;
+  background:
+    radial-gradient(circle, #b8c6d1 4px, #8fa1b0 5px, transparent 5.5px) 0.7rem center / 2.1rem 100% no-repeat,
+    #edf2f5;
+}
+[data-ui-style="index-binder"] .ui-telemetry-cell {
+  border-left: 1px solid #cbd8e2;
+  background: #f4f7f9;
+}
+[data-ui-style="index-binder"] .ui-telemetry-cell:hover {
+  background: #ffffff;
+  box-shadow: inset 0 -2px 0 #14533f;
+}
+[data-ui-style="index-binder"] .ui-telemetry-cell:hover .ui-telemetry-val {
+  transform: translateY(-1px);
+  color: #14533f;
+}
+[data-ui-style="index-binder"] .ui-records {
+  background:
+    radial-gradient(circle, #bcc9d4 4.5px, #92a4b3 5.5px, transparent 6px) 0.7rem 1.3rem / 2.1rem 2.6rem repeat-y,
+    linear-gradient(90deg, #eef3f6 0, #eef3f6 2.05rem, #9eb6c8 2.05rem, #9eb6c8 2.12rem, transparent 2.12rem, transparent 2.25rem, #9eb6c8 2.25rem, #9eb6c8 2.3rem, #fbfcfa 2.3rem),
+    #fbfcfa;
+  border-inline: 1px solid #9fb0be;
+  padding-left: 3.05rem;
+}
+[data-ui-style="index-binder"] .ui-record-primary {
+  background-color: #ffffff;
+  background-image: linear-gradient(#edf3f7 1px, transparent 1px), linear-gradient(90deg, #edf3f7 1px, transparent 1px);
+  background-size: 12px 12px;
+  border: 1px solid #aec1cf;
+  border-left: 3px solid #14533f;
+}
+[data-ui-style="index-binder"] .ui-record-primary:hover {
+  transform: translateX(3px);
+  box-shadow: -3px 3px 0 #d5e0e8;
+}
+[data-ui-style="index-binder"] .ui-progress {
+  height: 0.68rem;
+  background: repeating-linear-gradient(90deg, #7f95a6 0 1px, transparent 1px 6px) top / 100% 4px no-repeat, #e8eff4;
+  border: 1px solid #90a5b5;
+}
+[data-ui-style="index-binder"] .ui-foot {
+  border: 1px solid #9fb0be;
+  border-top: 1px solid #cbd8e2;
+  border-radius: 0 0 6px 6px;
+  padding-left: 3.05rem;
+  background: linear-gradient(90deg, #e5edf2 0, #e5edf2 2.05rem, #9eb6c8 2.05rem, #9eb6c8 2.12rem, #edf2f5 2.12rem);
+}
+[data-ui-style="index-binder"] .ui-btn-ghost {
+  background: #ffffff;
+  border: 1px solid #8ea3b4;
+  box-shadow: 0 3px 0 #b3c3cf;
+  transform: translateY(-1px);
+}
+[data-ui-style="index-binder"] .ui-btn-primary {
+  border: 1px solid #0b3628;
+  box-shadow: 0 3px 0 #0b3628;
+  transform: translateY(-1px);
+}
+[data-ui-style="index-binder"] .ui-btn-ghost:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 #9db1c0;
+}
+[data-ui-style="index-binder"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 #07241a;
+}
+[data-ui-style="index-binder"] .ui-btn-ghost:active,
+[data-ui-style="index-binder"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 transparent;
+}
+
+/* ==========================================================================
+   04. ceramic-lab — Sensor Capsule Lock, Meniscus Surge & Membrane Dome Snap
+   ========================================================================== */
+[data-ui-style="ceramic-lab"] .ui-sheet {
+  display: grid;
+  grid-template-columns: 9.8rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  border: 1px solid #9eb5be;
+  box-shadow: inset 0 2px 0 #ffffff, 0 3px 0 #acc1c9, 0 12px 22px -10px rgba(18, 35, 43, 0.2);
+  overflow: hidden;
+}
+[data-ui-style="ceramic-lab"] .ui-head {
+  grid-column: 1;
+  grid-row: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  background: #dfeaee;
+  border-right: 1px solid #b6cad2;
+  border-bottom: 1px solid #c5d6dd;
+  padding: 0.9rem 0.85rem 0.7rem;
+}
+[data-ui-style="ceramic-lab"] .ui-title-group {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+[data-ui-style="ceramic-lab"] .ui-code {
+  background: #ffffff;
+  color: #0c556a;
+  border: 1px solid #9eb8c2;
+  box-shadow: 0 1px 2px rgba(18, 35, 43, 0.08);
+}
+[data-ui-style="ceramic-lab"] .ui-head h3 {
+  font-size: 0.98rem;
+}
+[data-ui-style="ceramic-lab"] .ui-telemetry {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.48rem;
+  padding: 0.7rem 0.75rem 0.9rem;
+  background: #dfeaee;
+  border-right: 1px solid #b6cad2;
+  border-bottom: 0;
+  align-content: start;
+}
+[data-ui-style="ceramic-lab"] .ui-telemetry-cell {
+  background: #ffffff;
+  border: 1px solid #b8ccd4;
+  border-radius: 8px;
+  padding: 0.42rem 0.62rem;
+  box-shadow: inset 0 2px 3px rgba(18, 35, 43, 0.08), 0 1px 0 #ffffff;
+}
+[data-ui-style="ceramic-lab"] .ui-telemetry-cell:hover {
+  border-color: #0c556a;
+  transform: translateX(3px);
+  box-shadow: inset 0 0 0 1px #0c556a, 0 2px 6px rgba(12, 85, 106, 0.14);
+}
+[data-ui-style="ceramic-lab"] .ui-records {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+[data-ui-style="ceramic-lab"] .ui-record-primary {
+  background: #f6fafb;
+  border: 1px solid #c2d4db;
+  border-left: 4px solid #0c556a;
+  border-radius: 9px;
+}
+[data-ui-style="ceramic-lab"] .ui-record-primary:hover {
+  background: #ffffff;
+  border-color: #8ab0be;
+  border-left-color: #0c556a;
+}
+[data-ui-style="ceramic-lab"] .ui-progress {
+  height: 0.66rem;
+  border-radius: 7px;
+  background: #dde8ec;
+  border: 1px solid #9fb6bf;
+  box-shadow: inset 0 2px 3px rgba(18, 35, 43, 0.18);
+}
+[data-ui-style="ceramic-lab"] .ui-progress-bar {
+  border-radius: 6px;
+  background: linear-gradient(180deg, #27849e 0%, #0c556a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+[data-ui-style="ceramic-lab"] .ui-record-primary:hover .ui-progress-bar {
+  filter: brightness(1.12);
+}
+[data-ui-style="ceramic-lab"] .ui-foot {
+  grid-column: 2;
+  grid-row: 3;
+  background: #f2f7f9;
+}
+[data-ui-style="ceramic-lab"] .ui-btn-ghost {
+  background: #ffffff;
+  border: 1px solid #96b0ba;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 #aac0c9;
+}
+[data-ui-style="ceramic-lab"] .ui-btn-primary {
+  border: 1px solid #073847;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 2px 0 #073847;
+}
+[data-ui-style="ceramic-lab"] .ui-btn-ghost:hover {
+  border-color: #0c556a;
+  background: #f0f8fa;
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 3px rgba(12, 85, 106, 0.12);
+}
+[data-ui-style="ceramic-lab"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+[data-ui-style="ceramic-lab"] .ui-btn-ghost:active,
+[data-ui-style="ceramic-lab"] .ui-btn-primary:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+/* ==========================================================================
+   05. leica-optical — Two-Stage Shutter Detent & Vernier Focus Needle
+   ========================================================================== */
+[data-ui-style="leica-optical"] .ui-sheet {
+  border: 1px solid #353940;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 4px 0 #08090a, 0 14px 24px -10px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+[data-ui-style="leica-optical"] .ui-head {
+  position: relative;
+  padding-top: calc(var(--ui-space) * 0.78 + 8px);
+  background: linear-gradient(180deg, #1d2024 0%, #141619 100%);
+  border-bottom: 1px solid #2e3238;
+}
+[data-ui-style="leica-optical"] .ui-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, #2a2e34 0px, #2a2e34 2px, #0d0e10 2px, #0d0e10 4px);
+  border-bottom: 1px solid #383d45;
+  transition: background-position 0.25s ease;
+}
+[data-ui-style="leica-optical"] .ui-sheet:hover .ui-head::before {
+  background-position: 6px 0;
+}
+[data-ui-style="leica-optical"] .ui-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: #0e1012;
+  border-color: #383d45;
+  color: #f0f2f4;
+}
+[data-ui-style="leica-optical"] .ui-code::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d93829;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+[data-ui-style="leica-optical"] .ui-head h3 {
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+[data-ui-style="leica-optical"] .ui-telemetry {
+  background: #2a2e34;
+  border-bottom: 1px solid #32363d;
+}
+[data-ui-style="leica-optical"] .ui-telemetry-cell {
+  background: #111315;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+[data-ui-style="leica-optical"] .ui-telemetry-cell:hover {
+  background: #181b1f;
+  box-shadow: inset 0 -2px 0 #e09f36;
+}
+[data-ui-style="leica-optical"] .ui-telemetry-val {
+  color: #e09f36;
+}
+[data-ui-style="leica-optical"] .ui-telemetry-cell:hover .ui-telemetry-val {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+[data-ui-style="leica-optical"] .ui-record-primary {
+  background: #15171a;
+  border: 1px solid #2f333a;
+  border-left: 3px solid #e09f36;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+[data-ui-style="leica-optical"] .ui-progress {
+  height: 0.72rem;
+  background: repeating-linear-gradient(90deg, #565d68 0 1px, transparent 1px 8px) bottom / 100% 5px no-repeat, #0d0e10;
+  border: 1px solid #343941;
+  overflow: visible;
+}
+[data-ui-style="leica-optical"] .ui-progress-bar {
+  height: 4px;
+  background: #e09f36;
+}
+[data-ui-style="leica-optical"] .ui-progress::after {
+  content: "";
+  position: absolute;
+  left: 70%;
+  top: -5px;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #f0f2f4;
+  transition: transform 0.18s ease, border-top-color 0.18s ease;
+}
+[data-ui-style="leica-optical"] .ui-record-primary:hover .ui-progress::after {
+  border-top-color: #e09f36;
+  transform: translateX(-50%) translateY(1px) scale(1.2);
+}
+[data-ui-style="leica-optical"] .ui-btn-ghost {
+  background: linear-gradient(180deg, #26292e 0%, #1b1e22 100%);
+  border: 1px solid #3c4149;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 0 #090a0c;
+  transform: translateY(-1px);
+}
+[data-ui-style="leica-optical"] .ui-btn-primary {
+  border: 1px solid #966414;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 0 #5e3d08;
+  transform: translateY(-1px);
+}
+[data-ui-style="leica-optical"] .ui-btn-ghost:hover {
+  border-color: #e09f36;
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 0 #090a0c;
+}
+[data-ui-style="leica-optical"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 0 #5e3d08;
+}
+[data-ui-style="leica-optical"] .ui-btn-ghost:active,
+[data-ui-style="leica-optical"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   06. studio-fader — Backlit Broadcast Switcher Lamp & VU Peak Hold
+   ========================================================================== */
+[data-ui-style="studio-fader"] .ui-sheet {
+  border-top: 1px solid #3d4754;
+  border-bottom: 4px solid #0d1014;
+  border-left: 8px solid #12161b;
+  border-right: 8px solid #12161b;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 22px -8px rgba(0, 0, 0, 0.62);
+  overflow: hidden;
+}
+[data-ui-style="studio-fader"] .ui-head {
+  background: linear-gradient(180deg, #252c35 0%, #1a2027 100%);
+  border-bottom: 1px solid #101419;
+}
+[data-ui-style="studio-fader"] .ui-code {
+  background: #e8e3d5;
+  color: #16191d;
+  border: 1px solid #c2bba8;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+[data-ui-style="studio-fader"] .ui-telemetry {
+  margin: 0.7rem var(--ui-space) 0;
+  background: #090c0f;
+  border: 2px solid #11151a;
+  border-radius: 5px;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+[data-ui-style="studio-fader"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  padding: 0.48rem 0.72rem;
+}
+[data-ui-style="studio-fader"] .ui-telemetry-cell:hover {
+  background: #151c22;
+}
+[data-ui-style="studio-fader"] .ui-telemetry-cell:hover .ui-telemetry-val {
+  color: #b5f8d0;
+  transform: scale(1.06);
+}
+[data-ui-style="studio-fader"] .ui-telemetry-label {
+  color: var(--ui-lcd-muted);
+  font-family: var(--ui-mono);
+  font-size: 0.7rem;
+}
+[data-ui-style="studio-fader"] .ui-telemetry-val {
+  color: var(--ui-lcd-ink);
+}
+[data-ui-style="studio-fader"] .ui-record-primary {
+  background: #1b2027;
+  border: 1px solid #323b46;
+  border-left: 4px solid #e26236;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+[data-ui-style="studio-fader"] .ui-progress {
+  height: 0.68rem;
+  background: #0d1014;
+  border: 1px solid #101419;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.75);
+  padding: 2px;
+}
+[data-ui-style="studio-fader"] .ui-progress-bar {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, #0d1014 6px 8px),
+    linear-gradient(90deg, #35c477 0%, #35c477 62%, #eab338 62%, #eab338 86%, #e25336 86%, #e25336 100%);
+}
+[data-ui-style="studio-fader"] .ui-record-primary:hover .ui-progress-bar {
+  filter: brightness(1.22);
+}
+[data-ui-style="studio-fader"] .ui-btn-ghost {
+  background: linear-gradient(180deg, #303843 0%, #242b34 100%);
+  border: 2px solid #101419;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -2px 0 rgba(0, 0, 0, 0.35), 0 2px 0 #0d1014;
+  transform: translateY(-1px);
+}
+[data-ui-style="studio-fader"] .ui-btn-primary {
+  background: linear-gradient(180deg, #ee7248 0%, #d9562b 100%);
+  border: 2px solid #101419;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -2px 0 rgba(0, 0, 0, 0.28), 0 2px 0 #0d1014;
+  transform: translateY(-1px);
+}
+[data-ui-style="studio-fader"] .ui-btn-ghost:hover {
+  background: linear-gradient(180deg, #3d4857 0%, #2c3540 100%);
+  color: #ffffff;
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 transparent;
+}
+[data-ui-style="studio-fader"] .ui-btn-primary:hover {
+  background: linear-gradient(180deg, #ff865c 0%, #e56135 100%);
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), 0 0 0 transparent;
+}
+[data-ui-style="studio-fader"] .ui-btn-ghost:active,
+[data-ui-style="studio-fader"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   07. avionics-cockpit — Airbus/Boeing Silkscreen Panel & Guarded Korry Switch
+   ========================================================================== */
+[data-ui-style="avionics-cockpit"] .ui-sheet {
+  border: 2px solid #485b6e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 5px 0 #12181e, 0 14px 24px -10px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+/* DZUS cockpit corner fasteners + MIL-spec silkscreen panel header */
+[data-ui-style="avionics-cockpit"] .ui-head {
+  background:
+    radial-gradient(circle, #5b7084 3px, #12181e 4px, transparent 4.5px) 8px 8px / calc(100% - 16px) calc(100% - 16px) no-repeat,
+    #1a222a;
+  border-bottom: 2px solid #556b80;
+  padding-inline: 1.4rem;
+}
+[data-ui-style="avionics-cockpit"] .ui-head h3 {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 1.14rem;
+}
+[data-ui-style="avionics-cockpit"] .ui-code {
+  background: #27323d;
+  border: 1.5px solid #d8e4ef;
+  color: #eaf1f7;
+}
+/* Korry Split-Legend Illuminated Annunciators */
+[data-ui-style="avionics-cockpit"] .ui-telemetry {
+  gap: 0.5rem;
+  padding: 0.65rem var(--ui-space);
+  background: #202a34;
+  border-bottom: 1px solid #465869;
+}
+[data-ui-style="avionics-cockpit"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  border: 2px solid #3c4d5c;
+  border-radius: 4px;
+  padding: 0.36rem 0.58rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.75);
+}
+[data-ui-style="avionics-cockpit"] .ui-telemetry-label {
+  color: var(--ui-lcd-muted);
+  font-family: var(--ui-mono);
+  font-size: 0.66rem;
+  border-bottom: 1px solid #23303b;
+  width: 100%;
+  text-align: center;
+  padding-bottom: 0.1rem;
+}
+[data-ui-style="avionics-cockpit"] .ui-telemetry-val {
+  color: var(--ui-lcd-ink);
+  font-size: 0.98rem;
+}
+[data-ui-style="avionics-cockpit"] .ui-telemetry-cell:hover {
+  border-color: #8ef0b8;
+  transform: translateY(-1px);
+}
+/* White cockpit instrument grouping frame */
+[data-ui-style="avionics-cockpit"] .ui-record-primary {
+  background: #222c36;
+  border: 1.5px solid rgba(216, 228, 239, 0.55);
+  border-radius: 6px;
+}
+[data-ui-style="avionics-cockpit"] .ui-record-primary:hover {
+  border-color: #eaf1f7;
+}
+/* Flap-detent notched scale */
+[data-ui-style="avionics-cockpit"] .ui-progress {
+  height: 0.66rem;
+  background:
+    repeating-linear-gradient(90deg, #6b8196 0 2px, transparent 2px 25%) center / 100% 100% no-repeat,
+    #0d1217;
+  border: 1px solid #556b80;
+}
+/* Guarded Korry Safety Switch: top amber guard flips open on hover! */
+[data-ui-style="avionics-cockpit"] .ui-btn-ghost {
+  background: #1a222a;
+  border: 1.5px solid #6c8296;
+  box-shadow: 0 3px 0 #0f1419;
+  transform: translateY(-1px);
+}
+[data-ui-style="avionics-cockpit"] .ui-btn-primary {
+  border: 1.5px solid #0f1419;
+  border-top: 4px solid #b8291e;
+  box-shadow: 0 3px 0 #0f1419;
+  transform: translateY(-1px);
+}
+[data-ui-style="avionics-cockpit"] .ui-btn-ghost:hover {
+  border-color: #eaf1f7;
+  background: #2c3946;
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #0f1419;
+}
+[data-ui-style="avionics-cockpit"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  border-top-color: #ffcf70;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 #0f1419;
+}
+[data-ui-style="avionics-cockpit"] .ui-btn-ghost:active,
+[data-ui-style="avionics-cockpit"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   08. passbook-ledger — Intaglio Banknote Band, Odometer Roll & Teller Keys
+   ========================================================================== */
+[data-ui-style="passbook-ledger"] .ui-sheet {
+  border: 1px solid #8fa99c;
+  box-shadow: inset 0 0 0 3px #f9fcfa, inset 0 0 0 4px #bfd2c8, 0 8px 18px -8px rgba(19, 36, 29, 0.2);
+  overflow: hidden;
+}
+[data-ui-style="passbook-ledger"] .ui-head {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 6px),
+    #124734;
+  outline: 1px solid rgba(242, 248, 245, 0.35);
+  outline-offset: -5px;
+}
+[data-ui-style="passbook-ledger"] .ui-code {
+  background: #f2f8f5;
+  color: #124734;
+  border-color: #f2f8f5;
+}
+/* Mechanical teller odometer windows */
+[data-ui-style="passbook-ledger"] .ui-telemetry {
+  background: #b4c9bf;
+}
+[data-ui-style="passbook-ledger"] .ui-telemetry-cell {
+  background: linear-gradient(180deg, #e2ece7 0%, #f4f9f6 50%, #dce7e1 100%);
+  box-shadow: inset 0 1px 2px rgba(19, 36, 29, 0.12);
+}
+[data-ui-style="passbook-ledger"] .ui-telemetry-cell:hover .ui-telemetry-val {
+  transform: translateY(-3px);
+  color: #124734;
+}
+/* Passbook horizontal zebra print lines */
+[data-ui-style="passbook-ledger"] .ui-records {
+  background: repeating-linear-gradient(180deg, #f9fcfa 0px, #f9fcfa 26px, #eef5f1 26px, #eef5f1 52px);
+}
+[data-ui-style="passbook-ledger"] .ui-record-primary {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #9cb8aa;
+  border-left: 4px solid #124734;
+}
+[data-ui-style="passbook-ledger"] .ui-record-primary:hover {
+  border-color: #124734;
+  box-shadow: 0 3px 8px -3px rgba(18, 71, 52, 0.18);
+}
+/* Nickel-rimmed dished teller typewriter keys */
+[data-ui-style="passbook-ledger"] .ui-btn-ghost {
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e4eee9 100%);
+  border: 2px solid #738f82;
+  border-radius: 9px;
+  box-shadow: inset 0 1px 2px #ffffff, 0 3px 0 #567064;
+  transform: translateY(-1px);
+}
+[data-ui-style="passbook-ledger"] .ui-btn-primary {
+  border: 2px solid #8eb5a4;
+  border-radius: 9px;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 3px 0 #09261b;
+  transform: translateY(-1px);
+}
+[data-ui-style="passbook-ledger"] .ui-btn-ghost:hover {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px #ffffff, 0 1px 0 #567064;
+}
+[data-ui-style="passbook-ledger"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25), 0 1px 0 #09261b;
+}
+[data-ui-style="passbook-ledger"] .ui-btn-ghost:active,
+[data-ui-style="passbook-ledger"] .ui-btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   09. mitutoyo-caliper — Stainless Scale Beam, Positive Grey LCD & Sliding Jaw
+   ========================================================================== */
+[data-ui-style="mitutoyo-caliper"] .ui-sheet {
+  border: 1px solid #8a97a3;
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 0 #8a97a3, 0 12px 20px -8px rgba(21, 28, 34, 0.24);
+  overflow: hidden;
+}
+/* Brushed stainless steel main caliper scale beam with engraved mm ticks */
+[data-ui-style="mitutoyo-caliper"] .ui-head {
+  background:
+    repeating-linear-gradient(90deg, #5c6873 0 1px, transparent 1px 6px) bottom / 100% 6px no-repeat,
+    linear-gradient(180deg, #eaedf0 0%, #cfd6dc 55%, #e2e7eb 100%);
+  border-bottom: 1px solid #85929e;
+  padding-bottom: calc(var(--ui-space) * 0.78 + 5px);
+}
+[data-ui-style="mitutoyo-caliper"] .ui-code {
+  background: #212830;
+  color: #f2f5f7;
+  border-color: #212830;
+}
+/* Dark ABS digital caliper slider carriage + reflective silver-green LCD */
+[data-ui-style="mitutoyo-caliper"] .ui-telemetry {
+  margin: 0.7rem var(--ui-space) 0;
+  padding: 0.45rem;
+  gap: 0.4rem;
+  background: #212830;
+  border-radius: 5px;
+  border: 2px solid #151c22;
+  box-shadow: 0 3px 0 #9aa6b1;
+}
+[data-ui-style="mitutoyo-caliper"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  border: 1px solid #859183;
+  border-radius: 2px;
+  padding: 0.38rem 0.56rem;
+  box-shadow: inset 0 2px 3px rgba(20, 28, 21, 0.22);
+}
+[data-ui-style="mitutoyo-caliper"] .ui-telemetry-label {
+  color: var(--ui-lcd-muted);
+  font-family: var(--ui-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+[data-ui-style="mitutoyo-caliper"] .ui-telemetry-val {
+  color: var(--ui-lcd-ink);
+  font-size: 1.02rem;
+}
+[data-ui-style="mitutoyo-caliper"] .ui-telemetry-cell:hover {
+  background: #d7e0d5;
+  transform: translateX(2px);
+}
+[data-ui-style="mitutoyo-caliper"] .ui-record-primary {
+  background: #ffffff;
+  border: 1px solid #9eabba;
+  border-left: 5px solid #212830;
+}
+/* Sliding caliper measurement jaw indicator */
+[data-ui-style="mitutoyo-caliper"] .ui-progress {
+  height: 0.66rem;
+  background: repeating-linear-gradient(90deg, #9aa7b3 0 1px, transparent 1px 5px) top / 100% 4px no-repeat, #dfe5ea;
+  border: 1px solid #83919e;
+  overflow: visible;
+}
+[data-ui-style="mitutoyo-caliper"] .ui-progress::after {
+  content: "";
+  position: absolute;
+  left: 65%;
+  top: -4px;
+  width: 6px;
+  height: 18px;
+  background: #212830;
+  border-radius: 1px;
+  transition: left 0.25s ease, background-color 0.16s ease;
+}
+[data-ui-style="mitutoyo-caliper"] .ui-record-primary:hover .ui-progress::after {
+  left: 70%;
+  background: var(--ui-action);
+}
+/* Elastomer ORIGIN / ZERO rubber dome buttons */
+[data-ui-style="mitutoyo-caliper"] .ui-btn-ghost {
+  background: #28303a;
+  color: #f2f5f7;
+  border: 1px solid #151c22;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #151c22;
+  transform: translateY(-1px);
+}
+[data-ui-style="mitutoyo-caliper"] .ui-btn-primary {
+  border: 1px solid #593200;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #593200;
+  transform: translateY(-1px);
+}
+[data-ui-style="mitutoyo-caliper"] .ui-btn-ghost:hover {
+  background: #35404d;
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #151c22;
+}
+[data-ui-style="mitutoyo-caliper"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #593200;
+}
+[data-ui-style="mitutoyo-caliper"] .ui-btn-ghost:active,
+[data-ui-style="mitutoyo-caliper"] .ui-btn-primary:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   10. vfd-deck — Champagne-Titanium Faceplate, Smoked VFD & 3D Paddle Bars
+   ========================================================================== */
+[data-ui-style="vfd-deck"] .ui-sheet {
+  background: linear-gradient(180deg, #f3efe6 0%, #e7e1d4 100%);
+  border: 1px solid #a69f90;
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 0 #999182, 0 12px 20px -8px rgba(27, 25, 22, 0.28);
+  overflow: hidden;
+}
+/* Smoked acrylic VFD upper window */
+[data-ui-style="vfd-deck"] .ui-head {
+  background: linear-gradient(165deg, #17242b 0%, #0b1216 55%, #0e171c 100%);
+  border-bottom: 1px solid #203138;
+}
+[data-ui-style="vfd-deck"] .ui-code {
+  color: #7ef2e0;
+  border-color: #2f5b61;
+  background: rgba(126, 242, 224, 0.08);
+}
+[data-ui-style="vfd-deck"] .ui-telemetry {
+  background: #1a2a30;
+  border-bottom: 3px solid #9e9686;
+}
+[data-ui-style="vfd-deck"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  padding: 0.52rem var(--ui-space);
+}
+[data-ui-style="vfd-deck"] .ui-telemetry-label {
+  color: var(--ui-lcd-muted);
+  font-family: var(--ui-mono);
+  font-size: 0.7rem;
+}
+[data-ui-style="vfd-deck"] .ui-telemetry-val {
+  color: var(--ui-lcd-ink);
+  font-size: 1rem;
+}
+[data-ui-style="vfd-deck"] .ui-telemetry-cell:hover {
+  background: #111e24;
+}
+[data-ui-style="vfd-deck"] .ui-telemetry-cell:hover .ui-telemetry-val {
+  color: #b8fff3;
+  transform: scale(1.06);
+}
+[data-ui-style="vfd-deck"] .ui-record-primary {
+  background: #f8f5ee;
+  border: 1px solid #c2bba9;
+  border-left: 4px solid #115566;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+[data-ui-style="vfd-deck"] .ui-progress {
+  height: 0.62rem;
+  background: #0b1317;
+  border: 1px solid #8c8576;
+  padding: 1px;
+}
+[data-ui-style="vfd-deck"] .ui-progress-bar {
+  background: repeating-linear-gradient(90deg, #7ef2e0 0 7px, #0b1317 7px 9px);
+}
+/* Hi-Fi Brushed Metal Pivot Paddle Bar Switches */
+[data-ui-style="vfd-deck"] .ui-btn-ghost {
+  background: linear-gradient(180deg, #faf8f3 0%, #ded8ca 100%);
+  border: 1px solid #8c8576;
+  border-bottom: 3px solid #756e60;
+  transform-origin: top center;
+}
+[data-ui-style="vfd-deck"] .ui-btn-primary {
+  background: linear-gradient(180deg, #196b80 0%, #0f4b5a 100%);
+  border: 1px solid #09323d;
+  border-bottom: 3px solid #07252e;
+  transform-origin: top center;
+}
+[data-ui-style="vfd-deck"] .ui-btn-ghost:hover {
+  transform: perspective(180px) rotateX(-12deg);
+  background: #ffffff;
+}
+[data-ui-style="vfd-deck"] .ui-btn-primary:hover {
+  transform: perspective(180px) rotateX(-12deg);
+  filter: brightness(1.1);
+}
+[data-ui-style="vfd-deck"] .ui-btn-ghost:active,
+[data-ui-style="vfd-deck"] .ui-btn-primary:active {
+  transform: perspective(180px) rotateX(-22deg) translateY(1px);
+}
+
+/* ==========================================================================
+   11. diazo-drafting — ISO Title-Block, Sliding T-Square & Rotring Pen Keys
+   ========================================================================== */
+[data-ui-style="diazo-drafting"] .ui-sheet {
+  border: 2px solid #123d5a;
+  box-shadow: 0 6px 16px -8px rgba(16, 37, 54, 0.25);
+  background-image:
+    linear-gradient(rgba(18, 61, 90, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 61, 90, 0.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+[data-ui-style="diazo-drafting"] .ui-head {
+  border-bottom: 2px solid #123d5a;
+}
+[data-ui-style="diazo-drafting"] .ui-code {
+  background: #f6f9fc;
+  color: #123d5a;
+  border: 1px solid #f6f9fc;
+}
+/* ISO Blueprint compartmentalized title-block cells */
+[data-ui-style="diazo-drafting"] .ui-telemetry {
+  background: #123d5a;
+  gap: 1.5px;
+  border-bottom: 2px solid #123d5a;
+}
+[data-ui-style="diazo-drafting"] .ui-telemetry-cell {
+  background: #edf4f9;
+}
+[data-ui-style="diazo-drafting"] .ui-telemetry-cell:hover {
+  background: #ffffff;
+  box-shadow: inset 0 -3px 0 #992424;
+}
+/* Parallel T-square guide rail slides on hover */
+[data-ui-style="diazo-drafting"] .ui-record-primary {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid #123d5a;
+  border-left: 5px solid #123d5a;
+}
+[data-ui-style="diazo-drafting"] .ui-record-primary:hover {
+  border-left-color: #992424;
+  transform: translateX(3px);
+}
+[data-ui-style="diazo-drafting"] .ui-progress {
+  height: 0.56rem;
+  background: #e1ecf4;
+  border: 1px solid #123d5a;
+}
+[data-ui-style="diazo-drafting"] .ui-progress-bar {
+  background: #123d5a;
+}
+/* Rotring technical pen collar buttons */
+[data-ui-style="diazo-drafting"] .ui-btn-ghost {
+  background: #ffffff;
+  border: 1.5px solid #123d5a;
+  border-left: 5px solid #123d5a;
+}
+[data-ui-style="diazo-drafting"] .ui-btn-primary {
+  border: 1.5px solid #6e1515;
+  border-left: 5px solid #f0c27b;
+}
+[data-ui-style="diazo-drafting"] .ui-btn-ghost:hover {
+  transform: translateX(2px);
+  background: #e8f1f8;
+}
+[data-ui-style="diazo-drafting"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateX(2px);
+}
+[data-ui-style="diazo-drafting"] .ui-btn-ghost:active,
+[data-ui-style="diazo-drafting"] .ui-btn-primary:active {
+  transform: translateX(4px) scale(0.98);
+}
+
+/* ==========================================================================
+   12. bathysphere-brass — Engine-Room Telegraph Dial & Spring Plunger Keys
+   ========================================================================== */
+[data-ui-style="bathysphere-brass"] .ui-sheet {
+  border: 2px solid #3c4f57;
+  box-shadow: inset 0 0 0 2px #0d1316, inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 22px -8px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+[data-ui-style="bathysphere-brass"] .ui-head {
+  background: linear-gradient(180deg, #1b252b 0%, #11181c 100%);
+  border-bottom: 2px solid #4d3d26;
+}
+[data-ui-style="bathysphere-brass"] .ui-code {
+  background: #292114;
+  color: #f5ba67;
+  border: 1px solid #8c6528;
+}
+/* Sunken porcelain-enamel marine gauge wells */
+[data-ui-style="bathysphere-brass"] .ui-telemetry {
+  gap: 0.55rem;
+  padding: 0.65rem var(--ui-space);
+  background: #141c20;
+  border-bottom: 1px solid #2f3f46;
+}
+[data-ui-style="bathysphere-brass"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  border: 2px solid #374952;
+  border-radius: 20px;
+  padding: 0.36rem 0.72rem;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+[data-ui-style="bathysphere-brass"] .ui-telemetry-label {
+  color: var(--ui-lcd-muted);
+  font-size: 0.7rem;
+}
+[data-ui-style="bathysphere-brass"] .ui-telemetry-val {
+  color: var(--ui-lcd-ink);
+}
+[data-ui-style="bathysphere-brass"] .ui-telemetry-cell:hover {
+  border-color: #df8c2e;
+  transform: scale(1.03);
+}
+[data-ui-style="bathysphere-brass"] .ui-record-primary {
+  background: #131b1f;
+  border: 1px solid #33454d;
+  border-left: 4px solid #df8c2e;
+}
+/* Telegraph sector zone scale */
+[data-ui-style="bathysphere-brass"] .ui-progress {
+  height: 0.68rem;
+  border-radius: 8px;
+  background: repeating-linear-gradient(90deg, transparent 0 24%, #374952 24% 25%), #0a1013;
+  border: 1px solid #485d66;
+}
+[data-ui-style="bathysphere-brass"] .ui-progress-bar {
+  background: linear-gradient(90deg, #3bbf8c 0%, #df8c2e 100%);
+}
+/* Spring-loaded brass-ring plunger switches */
+[data-ui-style="bathysphere-brass"] .ui-btn-ghost {
+  background: #1f2a30;
+  border: 2px solid #4a6069;
+  border-radius: 16px;
+  box-shadow: 0 3px 0 #0a1013;
+  transform: translateY(-1px);
+}
+[data-ui-style="bathysphere-brass"] .ui-btn-primary {
+  border: 2px solid #f7c96f;
+  border-radius: 16px;
+  box-shadow: 0 3px 0 #593508;
+  transform: translateY(-1px);
+}
+[data-ui-style="bathysphere-brass"] .ui-btn-ghost:hover {
+  border-color: #8ce8c2;
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #0a1013;
+}
+[data-ui-style="bathysphere-brass"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #593508;
+}
+[data-ui-style="bathysphere-brass"] .ui-btn-ghost:active,
+[data-ui-style="bathysphere-brass"] .ui-btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   13. braun-et66 — Dieter Rams Matte Bezel, Green LCD & Color-Dot Dome Keys
+   ========================================================================== */
+[data-ui-style="braun-et66"] .ui-sheet {
+  border: 2px solid #222528;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 18px -10px rgba(20, 24, 28, 0.35);
+  overflow: hidden;
+}
+[data-ui-style="braun-et66"] .ui-head {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 6px 6px, #222528;
+  border-bottom: 3px solid #141618;
+}
+[data-ui-style="braun-et66"] .ui-code {
+  background: #d9a01c;
+  color: #1a1d20;
+  border-color: #d9a01c;
+  border-radius: 50%;
+  padding: 0.16rem 0.44rem;
+}
+/* Recessed ET66 sage-green calculator LCD readout window */
+[data-ui-style="braun-et66"] .ui-telemetry {
+  gap: 0.45rem;
+  padding: 0.6rem var(--ui-space);
+  background: #2c3136;
+  border-bottom: 2px solid #1c2024;
+}
+[data-ui-style="braun-et66"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  border: 1px solid #141c15;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+[data-ui-style="braun-et66"] .ui-telemetry-label { color: var(--ui-lcd-muted); }
+[data-ui-style="braun-et66"] .ui-telemetry-val { color: var(--ui-lcd-ink); }
+[data-ui-style="braun-et66"] .ui-telemetry-cell:hover {
+  background: #2f3f30;
+  border-color: #d9a01c;
+}
+[data-ui-style="braun-et66"] .ui-record-primary {
+  background: #f5f7f8;
+  border: 1px solid #adb4bc;
+  border-left: 4px solid #1f7a44;
+}
+[data-ui-style="braun-et66"] .ui-progress {
+  height: 0.52rem;
+  background: #cdd3d9;
+  border: 1px solid #7e8790;
+  border-radius: 3px;
+}
+[data-ui-style="braun-et66"] .ui-progress-bar {
+  background: #1f7a44;
+}
+/* Tactile dome keycaps with Braun color-coded dot indicators */
+[data-ui-style="braun-et66"] .ui-btn-ghost {
+  background: #3a4046;
+  color: #f2f4f6;
+  border: 1px solid #1c2024;
+  border-radius: 8px;
+  box-shadow: 0 3px 0 #181b1e, inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+[data-ui-style="braun-et66"] .ui-btn-primary {
+  border: 1px solid #6e2405;
+  border-radius: 8px;
+  box-shadow: 0 3px 0 #5e1f04, inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+[data-ui-style="braun-et66"] .ui-btn-ghost:hover {
+  background: #474e55;
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #181b1e;
+}
+[data-ui-style="braun-et66"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #5e1f04;
+}
+[data-ui-style="braun-et66"] .ui-btn-ghost:active,
+[data-ui-style="braun-et66"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #181b1e;
+}
+
+/* ==========================================================================
+   14. risograph-press — Cobalt & Vermilion 2-Color Plate Registration Sheet
+   ========================================================================== */
+[data-ui-style="risograph-press"] .ui-sheet {
+  border: 2px solid #15468c;
+  box-shadow: 3px 3px 0 rgba(191, 38, 24, 0.24);
+  background: radial-gradient(circle, rgba(21, 70, 140, 0.05) 1px, transparent 1px) 0 0 / 8px 8px, var(--ui-surface);
+}
+[data-ui-style="risograph-press"] .ui-head {
+  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 0 4px, transparent 4px 8px), #15468c;
+  border-bottom: 2px solid #bf2618;
+}
+[data-ui-style="risograph-press"] .ui-code {
+  background: #f3f4ef;
+  color: #15468c;
+  border: 1.5px solid #f3f4ef;
+}
+/* 2-color overprint registration cells */
+[data-ui-style="risograph-press"] .ui-telemetry {
+  background: #15468c;
+  gap: 1.5px;
+  border-bottom: 2px solid #15468c;
+}
+[data-ui-style="risograph-press"] .ui-telemetry-cell {
+  background: #f3f4ef;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+[data-ui-style="risograph-press"] .ui-telemetry-cell:hover {
+  background: #ffffff;
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 2px 2px 0 rgba(191, 38, 24, 0.35);
+}
+[data-ui-style="risograph-press"] .ui-record-primary {
+  background: #ffffff;
+  border: 1.5px solid #15468c;
+  border-left: 5px solid #bf2618;
+}
+[data-ui-style="risograph-press"] .ui-record-primary:hover {
+  transform: translate(-2px, -1px);
+  box-shadow: 2px 2px 0 rgba(21, 70, 140, 0.28);
+}
+[data-ui-style="risograph-press"] .ui-progress {
+  height: 0.56rem;
+  background: #e4e8e2;
+  border: 1.5px solid #15468c;
+}
+[data-ui-style="risograph-press"] .ui-progress-bar {
+  background: repeating-linear-gradient(90deg, #bf2618 0 10px, #d93c2e 10px 12px);
+}
+[data-ui-style="risograph-press"] .ui-btn-ghost {
+  background: #f3f4ef;
+  color: #15468c;
+  border: 1.5px solid #15468c;
+  box-shadow: 2px 2px 0 rgba(21, 70, 140, 0.26);
+}
+[data-ui-style="risograph-press"] .ui-btn-primary {
+  border: 1.5px solid #8a160c;
+  box-shadow: 2px 2px 0 rgba(21, 70, 140, 0.42);
+}
+[data-ui-style="risograph-press"] .ui-btn-ghost:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 rgba(191, 38, 24, 0.32);
+}
+[data-ui-style="risograph-press"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 rgba(21, 70, 140, 0.5);
+}
+[data-ui-style="risograph-press"] .ui-btn-ghost:active,
+[data-ui-style="risograph-press"] .ui-btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   15. eink-folio — Electrophoretic Paper Flash Inversion & Stylus Rail
+   ========================================================================== */
+[data-ui-style="eink-folio"] .ui-sheet {
+  border: 1.5px solid #141618;
+  border-left: 7px solid #141618;
+  box-shadow: none;
+}
+[data-ui-style="eink-folio"] .ui-head {
+  border-bottom: 2px solid #141618;
+}
+[data-ui-style="eink-folio"] .ui-code {
+  background: #141618;
+  color: #f2f3f1;
+  border-color: #141618;
+}
+/* Instant high-contrast E-Ink polarity inversion on hover */
+[data-ui-style="eink-folio"] .ui-telemetry {
+  background: #141618;
+  gap: 1px;
+  border-bottom: 1.5px solid #141618;
+}
+[data-ui-style="eink-folio"] .ui-telemetry-cell {
+  background: #f2f3f1;
+  transition: background-color 0.08s steps(2), color 0.08s steps(2);
+}
+[data-ui-style="eink-folio"] .ui-telemetry-cell:hover {
+  background: #141618;
+  color: #f2f3f1;
+}
+[data-ui-style="eink-folio"] .ui-telemetry-cell:hover .ui-telemetry-label,
+[data-ui-style="eink-folio"] .ui-telemetry-cell:hover .ui-telemetry-val {
+  color: #f2f3f1;
+}
+[data-ui-style="eink-folio"] .ui-record-primary {
+  background: #f2f3f1;
+  border: 1px solid #141618;
+  border-left: 4px solid #141618;
+}
+[data-ui-style="eink-folio"] .ui-record-primary:hover {
+  background: #e6e8e8;
+}
+[data-ui-style="eink-folio"] .ui-progress {
+  height: 0.48rem;
+  background: #f2f3f1;
+  border: 1.5px solid #141618;
+}
+[data-ui-style="eink-folio"] .ui-progress-bar {
+  background: #141618;
+}
+[data-ui-style="eink-folio"] .ui-btn-ghost {
+  background: #f2f3f1;
+  color: #141618;
+  border: 1.5px solid #141618;
+  transition: background-color 0.08s steps(2), color 0.08s steps(2);
+}
+[data-ui-style="eink-folio"] .ui-btn-primary {
+  border: 1.5px solid #141618;
+  transition: background-color 0.08s steps(2), color 0.08s steps(2);
+}
+[data-ui-style="eink-folio"] .ui-btn-ghost:hover {
+  background: #141618;
+  color: #f2f3f1;
+}
+[data-ui-style="eink-folio"] .ui-btn-primary:hover {
+  background: #f2f3f1;
+  color: #141618;
+}
+[data-ui-style="eink-folio"] .ui-btn-ghost:active,
+[data-ui-style="eink-folio"] .ui-btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   16. nixie-bench — Phenolic Bakelite Chassis & IN-14 Mesh Cathode Tubes
+   ========================================================================== */
+[data-ui-style="nixie-bench"] .ui-sheet {
+  border: 2px solid #4a3726;
+  box-shadow: inset 0 1px 0 rgba(255, 210, 150, 0.1), 0 10px 22px -8px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+[data-ui-style="nixie-bench"] .ui-head {
+  background: linear-gradient(180deg, #241c17 0%, #14100d 100%);
+  border-bottom: 2px solid #63482e;
+}
+[data-ui-style="nixie-bench"] .ui-code {
+  background: #24170a;
+  color: #ffad42;
+  border: 1px solid #9e6528;
+}
+/* Glass Nixie tube readout windows with fine anode mesh overlay */
+[data-ui-style="nixie-bench"] .ui-telemetry {
+  gap: 0.55rem;
+  padding: 0.62rem var(--ui-space);
+  background: #15110e;
+  border-bottom: 1px solid #3c2f25;
+}
+[data-ui-style="nixie-bench"] .ui-telemetry-cell {
+  background:
+    repeating-linear-gradient(60deg, rgba(255, 173, 66, 0.06) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-60deg, rgba(255, 173, 66, 0.06) 0 1px, transparent 1px 5px),
+    var(--ui-lcd-bg);
+  border: 1.5px solid #593e24;
+  border-radius: 10px 10px 4px 4px;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85);
+}
+[data-ui-style="nixie-bench"] .ui-telemetry-label { color: var(--ui-lcd-muted); }
+[data-ui-style="nixie-bench"] .ui-telemetry-val { color: var(--ui-lcd-ink); }
+[data-ui-style="nixie-bench"] .ui-telemetry-cell:hover {
+  border-color: #e08222;
+  background-color: #1c1108;
+  transform: translateY(-1px);
+}
+[data-ui-style="nixie-bench"] .ui-record-primary {
+  background: #16110e;
+  border: 1px solid #3c2f25;
+  border-left: 4px solid #e08222;
+}
+[data-ui-style="nixie-bench"] .ui-progress {
+  height: 0.62rem;
+  background: #100b07;
+  border: 1px solid #5c432b;
+  border-radius: 3px;
+}
+[data-ui-style="nixie-bench"] .ui-progress-bar {
+  background: repeating-linear-gradient(90deg, #e08222 0 9px, #1a1008 9px 11px);
+}
+/* Bakelite skirted push buttons */
+[data-ui-style="nixie-bench"] .ui-btn-ghost {
+  background: #28201a;
+  border: 1.5px solid #5c4530;
+  box-shadow: 0 3px 0 #0d0907;
+  transform: translateY(-1px);
+}
+[data-ui-style="nixie-bench"] .ui-btn-primary {
+  border: 1.5px solid #ffca7a;
+  box-shadow: 0 3px 0 #593008;
+  transform: translateY(-1px);
+}
+[data-ui-style="nixie-bench"] .ui-btn-ghost:hover {
+  border-color: #e08222;
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #0d0907;
+}
+[data-ui-style="nixie-bench"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #593008;
+}
+[data-ui-style="nixie-bench"] .ui-btn-ghost:active,
+[data-ui-style="nixie-bench"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   17. tek-oscilloscope — Tektronix Enamel Steel & 10x8 Phosphor Graticule
+   ========================================================================== */
+[data-ui-style="tek-oscilloscope"] .ui-sheet {
+  border: 2px solid #445e75;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 22px -10px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+[data-ui-style="tek-oscilloscope"] .ui-head {
+  background: linear-gradient(180deg, #253647 0%, #192531 100%);
+  border-bottom: 2px solid #445e75;
+}
+[data-ui-style="tek-oscilloscope"] .ui-code {
+  background: #0c1e18;
+  color: #7cf2b8;
+  border: 1px solid #358a64;
+}
+/* CRT Graticule division-grid scope readouts */
+[data-ui-style="tek-oscilloscope"] .ui-telemetry {
+  gap: 0.5rem;
+  padding: 0.6rem var(--ui-space);
+  background: #18232e;
+  border-bottom: 1px solid #34495c;
+}
+[data-ui-style="tek-oscilloscope"] .ui-telemetry-cell {
+  background:
+    linear-gradient(90deg, rgba(124, 242, 184, 0.08) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(0deg, rgba(124, 242, 184, 0.08) 1px, transparent 1px) 0 0 / 16px 16px,
+    var(--ui-lcd-bg);
+  border: 1.5px solid #2b5446;
+  border-radius: 5px;
+  box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.78);
+}
+[data-ui-style="tek-oscilloscope"] .ui-telemetry-label { color: var(--ui-lcd-muted); }
+[data-ui-style="tek-oscilloscope"] .ui-telemetry-val { color: var(--ui-lcd-ink); }
+[data-ui-style="tek-oscilloscope"] .ui-telemetry-cell:hover {
+  border-color: #7cf2b8;
+  background-color: #102b22;
+}
+[data-ui-style="tek-oscilloscope"] .ui-record-primary {
+  background: #17232e;
+  border: 1px solid #3a5268;
+  border-left: 4px solid #299e6b;
+}
+[data-ui-style="tek-oscilloscope"] .ui-progress {
+  height: 0.62rem;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 19%, rgba(124, 242, 184, 0.22) 19% 20%),
+    #0c1e18;
+  border: 1px solid #2f6b53;
+}
+[data-ui-style="tek-oscilloscope"] .ui-progress-bar {
+  background: #4de09c;
+}
+/* Tektronix push-pull attenuation switch keys */
+[data-ui-style="tek-oscilloscope"] .ui-btn-ghost {
+  background: #273847;
+  border: 1.5px solid #53708a;
+  box-shadow: 0 3px 0 #101820;
+  transform: translateY(-1px);
+}
+[data-ui-style="tek-oscilloscope"] .ui-btn-primary {
+  border: 1.5px solid #7cf2b8;
+  box-shadow: 0 3px 0 #0a3623;
+  transform: translateY(-1px);
+}
+[data-ui-style="tek-oscilloscope"] .ui-btn-ghost:hover {
+  border-color: #7cf2b8;
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #101820;
+}
+[data-ui-style="tek-oscilloscope"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #0a3623;
+}
+[data-ui-style="tek-oscilloscope"] .ui-btn-ghost:active,
+[data-ui-style="tek-oscilloscope"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   18. eurorack-patch — 3U Brushed Matte Aluminum & Copper Patch Jack Matrix
+   ========================================================================== */
+[data-ui-style="eurorack-patch"] .ui-sheet {
+  border: 1.5px solid #3c444d;
+  border-top: 4px solid #343b42;
+  border-bottom: 4px solid #343b42;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 20px -10px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+[data-ui-style="eurorack-patch"] .ui-head {
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 5px), #13161a;
+  border-bottom: 1.5px solid #3c444d;
+}
+[data-ui-style="eurorack-patch"] .ui-code {
+  background: #d97724;
+  color: #160d04;
+  border-color: #d97724;
+  font-weight: 800;
+}
+/* Modular patch-bay telemetry slots with 3.5mm jack ring accent */
+[data-ui-style="eurorack-patch"] .ui-telemetry {
+  gap: 0.5rem;
+  padding: 0.62rem var(--ui-space);
+  background: #14171b;
+  border-bottom: 1px solid #323840;
+}
+[data-ui-style="eurorack-patch"] .ui-telemetry-cell {
+  position: relative;
+  background: var(--ui-lcd-bg);
+  border: 1.5px solid #3a424a;
+  border-radius: 3px;
+  padding-right: 1.7rem;
+}
+[data-ui-style="eurorack-patch"] .ui-telemetry-cell::after {
+  content: "";
+  position: absolute;
+  right: 0.55rem;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  border: 2px solid #7d8791;
+  background: #07090b;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+[data-ui-style="eurorack-patch"] .ui-telemetry-label { color: var(--ui-lcd-muted); }
+[data-ui-style="eurorack-patch"] .ui-telemetry-val { color: var(--ui-lcd-ink); }
+[data-ui-style="eurorack-patch"] .ui-telemetry-cell:hover {
+  border-color: #d97724;
+}
+[data-ui-style="eurorack-patch"] .ui-telemetry-cell:hover::after {
+  border-color: #d97724;
+  transform: scale(1.16);
+}
+[data-ui-style="eurorack-patch"] .ui-record-primary {
+  background: #15181c;
+  border: 1px solid #343b42;
+  border-left: 4px solid #d97724;
+}
+[data-ui-style="eurorack-patch"] .ui-progress {
+  height: 0.58rem;
+  background: #0d1013;
+  border: 1px solid #404852;
+}
+[data-ui-style="eurorack-patch"] .ui-progress-bar {
+  background: repeating-linear-gradient(90deg, #d97724 0 12px, #160d04 12px 14px);
+}
+/* Snap-action modular trigger keys */
+[data-ui-style="eurorack-patch"] .ui-btn-ghost {
+  background: #22272c;
+  border: 1.5px solid #535c66;
+  box-shadow: 0 3px 0 #0a0c0e;
+  transform: translateY(-1px);
+}
+[data-ui-style="eurorack-patch"] .ui-btn-primary {
+  border: 1.5px solid #f5a65b;
+  box-shadow: 0 3px 0 #592e08;
+  transform: translateY(-1px);
+}
+[data-ui-style="eurorack-patch"] .ui-btn-ghost:hover {
+  border-color: #d97724;
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #0a0c0e;
+}
+[data-ui-style="eurorack-patch"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #592e08;
+}
+[data-ui-style="eurorack-patch"] .ui-btn-ghost:active,
+[data-ui-style="eurorack-patch"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   19. swiss-grid — Zurich Mathematical Hairline Grid & Red Editorial Rule
+   ========================================================================== */
+[data-ui-style="swiss-grid"] .ui-sheet {
+  border: 2px solid #111213;
+  box-shadow: none;
+}
+[data-ui-style="swiss-grid"] .ui-head {
+  border-bottom: 4px solid #c41e14;
+}
+[data-ui-style="swiss-grid"] .ui-code {
+  background: #c41e14;
+  color: #ffffff;
+  border-color: #c41e14;
+}
+[data-ui-style="swiss-grid"] .ui-telemetry {
+  background: #111213;
+  gap: 1px;
+  border-bottom: 2px solid #111213;
+}
+[data-ui-style="swiss-grid"] .ui-telemetry-cell {
+  background: #f8f9f7;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+[data-ui-style="swiss-grid"] .ui-telemetry-cell:hover {
+  background: #ffffff;
+  box-shadow: inset 0 -4px 0 #c41e14;
+}
+[data-ui-style="swiss-grid"] .ui-record-primary {
+  background: #ffffff;
+  border: 1px solid #111213;
+  border-left: 5px solid #111213;
+}
+[data-ui-style="swiss-grid"] .ui-record-primary:hover {
+  border-left-color: #c41e14;
+}
+[data-ui-style="swiss-grid"] .ui-progress {
+  height: 0.45rem;
+  background: #e4e6e2;
+  border: 1px solid #111213;
+}
+[data-ui-style="swiss-grid"] .ui-progress-bar {
+  background: #c41e14;
+}
+[data-ui-style="swiss-grid"] .ui-btn-ghost {
+  background: #f8f9f7;
+  color: #111213;
+  border: 1.5px solid #111213;
+}
+[data-ui-style="swiss-grid"] .ui-btn-primary {
+  border: 1.5px solid #111213;
+}
+[data-ui-style="swiss-grid"] .ui-btn-ghost:hover {
+  background: #111213;
+  color: #f8f9f7;
+}
+[data-ui-style="swiss-grid"] .ui-btn-primary:hover {
+  background: #111213;
+  color: #ffffff;
+}
+[data-ui-style="swiss-grid"] .ui-btn-ghost:active,
+[data-ui-style="swiss-grid"] .ui-btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   20. washi-hanko — Indigo Sumi Seam-Bound Ledger & Carved Vermilion Seal
+   ========================================================================== */
+[data-ui-style="washi-hanko"] .ui-sheet {
+  border: 1.5px solid #1e2d3b;
+  border-right: 6px solid #1e2d3b;
+  box-shadow: 0 5px 14px -10px rgba(20, 32, 44, 0.35);
+}
+[data-ui-style="washi-hanko"] .ui-head {
+  border-bottom: 2px solid #b5281c;
+}
+[data-ui-style="washi-hanko"] .ui-code {
+  background: #b5281c;
+  color: #ffffff;
+  border: 1.5px solid #f2f4ef;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+[data-ui-style="washi-hanko"] .ui-telemetry {
+  background: #b8c1b8;
+  gap: 1px;
+  border-bottom: 1.5px solid #1e2d3b;
+}
+[data-ui-style="washi-hanko"] .ui-telemetry-cell {
+  background: #f0f2ed;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+[data-ui-style="washi-hanko"] .ui-telemetry-cell:hover {
+  background: #f7f9f5;
+  box-shadow: inset 3px 0 0 #b5281c;
+}
+[data-ui-style="washi-hanko"] .ui-record-primary {
+  background: #f7f9f5;
+  border: 1px solid #96a49d;
+  border-left: 4px solid #b5281c;
+}
+[data-ui-style="washi-hanko"] .ui-progress {
+  height: 0.5rem;
+  background: #dfe4dd;
+  border: 1px solid #1e2d3b;
+}
+[data-ui-style="washi-hanko"] .ui-progress-bar {
+  background: #1e2d3b;
+}
+[data-ui-style="washi-hanko"] .ui-btn-ghost {
+  background: #f0f2ed;
+  color: #1e2d3b;
+  border: 1.5px solid #1e2d3b;
+}
+[data-ui-style="washi-hanko"] .ui-btn-primary {
+  border: 1.5px solid #8a1a10;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 2px 0 #70140c;
+}
+[data-ui-style="washi-hanko"] .ui-btn-ghost:hover {
+  background: #e2e7e0;
+  transform: translateY(-1px);
+}
+[data-ui-style="washi-hanko"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(-1px);
+}
+[data-ui-style="washi-hanko"] .ui-btn-ghost:active,
+[data-ui-style="washi-hanko"] .ui-btn-primary:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   21. topo-survey — USGS Contour Field Sheet & Compass Bearing Scale
+   ========================================================================== */
+[data-ui-style="topo-survey"] .ui-sheet {
+  border: 2px solid #1b4734;
+  background: repeating-radial-gradient(circle at 12% 18%, transparent 0 22px, rgba(27, 71, 52, 0.045) 22px 23px), var(--ui-surface);
+}
+[data-ui-style="topo-survey"] .ui-head {
+  border-bottom: 2px solid #a64214;
+}
+[data-ui-style="topo-survey"] .ui-code {
+  background: #f2f6f0;
+  color: #1b4734;
+  border-color: #f2f6f0;
+}
+[data-ui-style="topo-survey"] .ui-telemetry {
+  background: #1b4734;
+  gap: 1px;
+  border-bottom: 2px solid #1b4734;
+}
+[data-ui-style="topo-survey"] .ui-telemetry-cell {
+  background: #eff3ed;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+[data-ui-style="topo-survey"] .ui-telemetry-cell:hover {
+  background: #ffffff;
+  box-shadow: inset 0 3px 0 #a64214;
+}
+[data-ui-style="topo-survey"] .ui-record-primary {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid #1b4734;
+  border-left: 5px solid #a64214;
+}
+[data-ui-style="topo-survey"] .ui-progress {
+  height: 0.56rem;
+  background: repeating-linear-gradient(90deg, #1b4734 0 12px, #eff3ed 12px 24px);
+  border: 1.5px solid #1b4734;
+}
+[data-ui-style="topo-survey"] .ui-progress-bar {
+  background: #a64214;
+}
+[data-ui-style="topo-survey"] .ui-btn-ghost {
+  background: #eff3ed;
+  color: #1b4734;
+  border: 1.5px solid #1b4734;
+}
+[data-ui-style="topo-survey"] .ui-btn-primary {
+  border: 1.5px solid #702909;
+  box-shadow: 0 2px 0 #1b4734;
+}
+[data-ui-style="topo-survey"] .ui-btn-ghost:hover {
+  background: #dde8dc;
+  transform: translateX(2px);
+}
+[data-ui-style="topo-survey"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateX(2px);
+}
+[data-ui-style="topo-survey"] .ui-btn-ghost:active,
+[data-ui-style="topo-survey"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   22. chrono-dial — Mechanical Chronograph Tachymeter & Pusher Keys
+   ========================================================================== */
+[data-ui-style="chrono-dial"] .ui-sheet {
+  border: 2px solid #30445e;
+  border-top: 5px solid #24364d;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 22px -8px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+[data-ui-style="chrono-dial"] .ui-head {
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 8px) 0 0 / 100% 5px no-repeat, #0c121b;
+  border-bottom: 1.5px solid #2c3d54;
+}
+[data-ui-style="chrono-dial"] .ui-code {
+  background: #c73626;
+  color: #ffffff;
+  border-color: #c73626;
+}
+[data-ui-style="chrono-dial"] .ui-telemetry {
+  gap: 0.55rem;
+  padding: 0.62rem var(--ui-space);
+  background: #101824;
+  border-bottom: 1px solid #2a3a50;
+}
+[data-ui-style="chrono-dial"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  border: 1.5px solid #354b66;
+  border-radius: 18px;
+  padding: 0.36rem 0.72rem;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+[data-ui-style="chrono-dial"] .ui-telemetry-label { color: var(--ui-lcd-muted); }
+[data-ui-style="chrono-dial"] .ui-telemetry-val { color: var(--ui-lcd-ink); }
+[data-ui-style="chrono-dial"] .ui-telemetry-cell:hover {
+  border-color: #c73626;
+  transform: scale(1.03);
+}
+[data-ui-style="chrono-dial"] .ui-record-primary {
+  background: #101824;
+  border: 1px solid #2d4059;
+  border-left: 4px solid #c73626;
+}
+[data-ui-style="chrono-dial"] .ui-progress {
+  height: 0.54rem;
+  background: repeating-linear-gradient(90deg, transparent 0 9%, #2f435c 9% 10%), #090e15;
+  border: 1px solid #354b66;
+}
+[data-ui-style="chrono-dial"] .ui-progress-bar {
+  background: #c73626;
+}
+[data-ui-style="chrono-dial"] .ui-btn-ghost {
+  background: #1d2a3d;
+  border: 1.5px solid #486180;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #070b12;
+  transform: translateY(-1px);
+}
+[data-ui-style="chrono-dial"] .ui-btn-primary {
+  border: 1.5px solid #f28d82;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #5e140c;
+  transform: translateY(-1px);
+}
+[data-ui-style="chrono-dial"] .ui-btn-ghost:hover {
+  border-color: #dff5e6;
+  transform: translateY(0);
+}
+[data-ui-style="chrono-dial"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(0);
+}
+[data-ui-style="chrono-dial"] .ui-btn-ghost:active,
+[data-ui-style="chrono-dial"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   23. vital-monitor — Clinical ICU Multi-Channel Telemetry Bezel
+   ========================================================================== */
+[data-ui-style="vital-monitor"] .ui-sheet {
+  border: 2px solid #2d424e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 22px -10px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+[data-ui-style="vital-monitor"] .ui-head {
+  border-bottom: 2px solid #167358;
+}
+[data-ui-style="vital-monitor"] .ui-code {
+  background: #080d10;
+  color: #4be096;
+  border: 1px solid #2b8a64;
+}
+[data-ui-style="vital-monitor"] .ui-telemetry {
+  gap: 0.45rem;
+  padding: 0.58rem var(--ui-space);
+  background: #0c1216;
+  border-bottom: 1px solid #24353f;
+}
+[data-ui-style="vital-monitor"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  border: 1px solid #24353f;
+  border-top: 3px solid #4be096;
+  border-radius: 3px;
+}
+[data-ui-style="vital-monitor"] .ui-telemetry-cell:nth-child(2) { border-top-color: #3dc4d6; }
+[data-ui-style="vital-monitor"] .ui-telemetry-cell:nth-child(3) { border-top-color: #e8a838; }
+[data-ui-style="vital-monitor"] .ui-telemetry-label { color: var(--ui-lcd-muted); }
+[data-ui-style="vital-monitor"] .ui-telemetry-val { color: var(--ui-lcd-ink); }
+[data-ui-style="vital-monitor"] .ui-telemetry-cell:hover {
+  background: #101b21;
+  border-color: #4be096;
+}
+[data-ui-style="vital-monitor"] .ui-record-primary {
+  background: #0e151a;
+  border: 1px solid #273842;
+  border-left: 4px solid #4be096;
+}
+[data-ui-style="vital-monitor"] .ui-progress {
+  height: 0.54rem;
+  background: #080d10;
+  border: 1px solid #273842;
+}
+[data-ui-style="vital-monitor"] .ui-progress-bar {
+  background: #4be096;
+}
+[data-ui-style="vital-monitor"] .ui-btn-ghost {
+  background: #182329;
+  border: 1.5px solid #3c5463;
+  box-shadow: 0 2px 0 #070a0d;
+}
+[data-ui-style="vital-monitor"] .ui-btn-primary {
+  border: 1.5px solid #4be096;
+  box-shadow: 0 2px 0 #082e23;
+}
+[data-ui-style="vital-monitor"] .ui-btn-ghost:hover {
+  border-color: #3dc4d6;
+  transform: translateY(-1px);
+}
+[data-ui-style="vital-monitor"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(-1px);
+}
+[data-ui-style="vital-monitor"] .ui-btn-ghost:active,
+[data-ui-style="vital-monitor"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   24. film-contact — 35mm Darkroom Sprocket Strip & Amber Frame Loupe
+   ========================================================================== */
+[data-ui-style="film-contact"] .ui-sheet {
+  border: 2px solid #383633;
+  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+}
+[data-ui-style="film-contact"] .ui-head {
+  background: repeating-linear-gradient(90deg, #2b2926 0 8px, transparent 8px 18px) 0 3px / 100% 4px no-repeat, #111112;
+  padding-top: calc(var(--ui-space) * 0.95);
+  border-bottom: 1.5px solid #383633;
+}
+[data-ui-style="film-contact"] .ui-code {
+  background: #21180a;
+  color: #f5ba5b;
+  border: 1px solid #a66c1c;
+}
+[data-ui-style="film-contact"] .ui-telemetry {
+  gap: 0.45rem;
+  padding: 0.58rem var(--ui-space);
+  background: #111112;
+  border-bottom: 1px solid #32312e;
+}
+[data-ui-style="film-contact"] .ui-telemetry-cell {
+  background: var(--ui-lcd-bg);
+  border: 1.5px solid #3d3b36;
+  border-radius: 2px;
+}
+[data-ui-style="film-contact"] .ui-telemetry-label { color: var(--ui-lcd-muted); }
+[data-ui-style="film-contact"] .ui-telemetry-val { color: var(--ui-lcd-ink); }
+[data-ui-style="film-contact"] .ui-telemetry-cell:hover {
+  border-color: #d98a24;
+  transform: scale(1.02);
+}
+[data-ui-style="film-contact"] .ui-record-primary {
+  background: #141416;
+  border: 1px solid #383633;
+  border-left: 4px solid #d98a24;
+}
+[data-ui-style="film-contact"] .ui-progress {
+  height: 0.56rem;
+  background: repeating-linear-gradient(90deg, #242320 0 10px, #0b0b0c 10px 14px);
+  border: 1px solid #4a4742;
+}
+[data-ui-style="film-contact"] .ui-progress-bar {
+  background: #d98a24;
+}
+[data-ui-style="film-contact"] .ui-btn-ghost {
+  background: #222224;
+  border: 1.5px solid #524f49;
+  box-shadow: 0 2px 0 #09090a;
+}
+[data-ui-style="film-contact"] .ui-btn-primary {
+  border: 1.5px solid #f7ca7c;
+  box-shadow: 0 2px 0 #593506;
+}
+[data-ui-style="film-contact"] .ui-btn-ghost:hover {
+  border-color: #d98a24;
+  transform: translateY(-1px);
+}
+[data-ui-style="film-contact"] .ui-btn-primary:hover {
+  background: var(--ui-action-hover);
+  transform: translateY(-1px);
+}
+[data-ui-style="film-contact"] .ui-btn-ghost:active,
+[data-ui-style="film-contact"] .ui-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+@media (max-width: 34rem) {
+  [data-ui-style] .ui-telemetry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-ui-style="ceramic-lab"] .ui-sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-ui-style="ceramic-lab"] .ui-head {
+    grid-column: 1;
+    grid-row: auto;
+    flex-direction: row;
+    align-items: center;
+    border-right: 0;
+  }
+  [data-ui-style="ceramic-lab"] .ui-title-group {
+    flex-direction: row;
+    align-items: center;
+  }
+  [data-ui-style="ceramic-lab"] .ui-telemetry {
+    grid-column: 1;
+    grid-row: auto;
+    border-right: 0;
+    border-bottom: 1px solid #c5d6dd;
+  }
+  [data-ui-style="ceramic-lab"] .ui-records,
+  [data-ui-style="ceramic-lab"] .ui-foot {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

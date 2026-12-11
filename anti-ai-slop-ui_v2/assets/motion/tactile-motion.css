@@ -1,0 +1,6645 @@
+/*
+ * Tactile Motion Asset Library (tactile-motion.css) — 114 Physical & Craft UI Mechanisms
+ * Zero-dependency physical & mechanical micro-interaction components (19 categories x 6).
+ *
+ * Telemetry & Readouts (6):
+ *   TM-01 .tm-odometer       — Per-digit mechanical carry-drum rolling counter
+ *   TM-02 .tm-splitflap      — 3D split-flap station/status character display
+ *   TM-03 .tm-gauge          — Velocity-preserving spring-damped dial & vernier bar
+ *   TM-13 .tm-vu-bar         — 12-segment LED level meter with decaying peak-hold dot
+ *   TM-25 .tm-spark-tape     — Chart-recorder live sparkline strip with stylus dot
+ *   TM-26 .tm-annunciator    — Control-room annunciator tile matrix with ACK state
+ *
+ * Safety & Approval Gates (6):
+ *   TM-06 .tm-hold-guard     — Hold-to-confirm guarded industrial safety actuator
+ *   TM-07 .tm-toggle-guard   — Two-stage flip-cover guarded metallic toggle switch
+ *   TM-14 .tm-stamp          — Physical ink approval stamp press with imprint recoil
+ *   TM-15 .tm-slide-lock     — Spring-return sliding bolt unlock track
+ *   TM-27 .tm-pin-keypad     — Mechanical 4-digit PIN pad with recoil shake feedback
+ *   TM-28 .tm-dual-key       — Dual-custody two-key 90-deg interlock switch
+ *
+ * Precision Parameter Inputs (6):
+ *   TM-05 .tm-scrubber       — Pointer-captured vernier ruler scrubbable numeric input
+ *   TM-08 .tm-knob           — 12-detent rotary precision encoder knob with arc ring
+ *   TM-09 .tm-fader          — Dual-thumb mixing console range fader (LO / HI band)
+ *   TM-16 .tm-thumbwheel     — Knurled mechanical thumbwheel numeric stepper
+ *   TM-29 .tm-drum-picker    — Multi-wheel mechanical shift/time drum picker
+ *   TM-30 .tm-matrix-pad     — 2D XY crosshair precision calibration pad
+ *
+ * Navigation & Workflow State (6):
+ *   TM-04 .tm-detent         — Multi-position detent switch with clip-path overlay
+ *   TM-17 .tm-rocker         — 3D mechanical I/O rocker switch with indicator lens
+ *   TM-18 .tm-rail-stepper   — Spring-driven milestone rail stepper
+ *   TM-19 .tm-tab-bar        — GPU-composited sliding metal indicator tab bar
+ *   TM-31 .tm-command-bar    — Mechanical quick-jump command palette with keyboard rail
+ *   TM-32 .tm-crumb-trail    — Mechanical index-tab breadcrumb hierarchy trail
+ *
+ * Inspect, Compare & Containers (6):
+ *   TM-10 .tm-drawer-stack   — Mechanical index-file accordion drawer with pull handle
+ *   TM-20 .tm-curtain        — Zero-reflow clip-path before/after comparison curtain
+ *   TM-21 .tm-slide-panel    — Slide-out side inspector sheet with metallic grip rail
+ *   TM-22 .tm-flip-card      — 3D equipment nameplate flip spec card
+ *   TM-33 .tm-split-pane     — Draggable knurled-divider workbench split pane
+ *   TM-34 .tm-file-drop      — Physical paper-feed slot file dropzone with feed card
+ *
+ * Feedback, Audit & Utility (6):
+ *   TM-11 .tm-toast-stack    — Stacked thermal-slip notifications that fan out on hover
+ *   TM-12 .tm-punch-list     — Mechanical hole-punch inspection checklist with stamp
+ *   TM-23 .tm-copy-key       — Tactile keycap copy button with LED confirmation
+ *   TM-24 .tm-liquid-bar     — Spring-damped graduated glass tank / quota column
+ *   TM-35 .tm-progress-strip — 10-cell segmented batch progress strip
+ *   TM-36 .tm-tag-rack       — Slotted nameplate filter chip rack with eject-all
+ *
+ * Spatial, Dock & Direct Manipulation (6):
+ *   TM-37 .tm-dock           — Distance-magnified fisheye tool dock with callout tags
+ *   TM-38 .tm-magnetic       — Spring-damped pointer-attracted magnetic actuator
+ *   TM-39 .tm-morph-bar      — Dynamic expanding status island bar
+ *   TM-40 .tm-reorder-list   — FLIP-animated direct-manipulation reorderable queue
+ *   TM-41 .tm-tilt-plate     — 3D metallic specular tilt nameplate card
+ *   TM-42 .tm-radial-dial    — Polar-coordinate radial pie quick-action menu
+ *
+ * Typography, Data & Timeline Craft (6):
+ *   TM-43 .tm-scramble       — Teleprinter monospace decode text scramble
+ *   TM-44 .tm-icon-morph     — Dual-state SVG line-morph action button
+ *   TM-45 .tm-scroll-fade    — Smart edge-mask horizontal scroll strip with jump keys
+ *   TM-46 .tm-sort-table     — FLIP-animated sortable data ledger table
+ *   TM-47 .tm-gantt-scrub    — Draggable & edge-resizable interactive schedule bar
+ *   TM-48 .tm-tree-view      — Guided-line collapsible equipment hierarchy tree
+ *
+ * Charts, Topology & Visual Analytics (6):
+ *   TM-49 .tm-flow-beam      — Animated SVG topology signal-flow diagram
+ *   TM-50 .tm-ring-gauge     — Dual-ring spring-damped circular KPI gauge
+ *   TM-51 .tm-heatmap        — 28-cell interactive shift/calendar anomaly heatmap
+ *   TM-52 .tm-bar-chart      — Focus-dimming interactive GPU scaleY bar chart
+ *   TM-53 .tm-diff-ledger    — Version/permission diff viewer with changed-only filter
+ *   TM-54 .tm-pin-map        — Interactive floorplan coordinate pin annotation board
+ *
+ * Live Ops, Terminal & Inline Form Craft (6):
+ *   TM-55 .tm-terminal       — Line-by-line selfcheck diagnostic terminal
+ *   TM-56 .tm-inline-edit    — Click-to-edit inline table/note cell with save flash
+ *   TM-57 .tm-otp-cells      — 6-cell auto-advance segmented code/badge input
+ *   TM-58 .tm-countdown      — Precision SLA countdown timer with threshold bar
+ *   TM-59 .tm-undo-bar       — Optimistic delete undo bar with draining timer rail
+ *   TM-60 .tm-ticker-strip   — Pause-on-hover seamless control-room telemetry marquee
+ *
+ * Card Deck, Optics & Code Workbench (6):
+ *   TM-61 .tm-card-deck      — Stacked physical work-order card deck with flick cycle
+ *   TM-62 .tm-loupe-zoom     — Precision 2.4x optical loupe magnifier viewport
+ *   TM-63 .tm-code-block     — Line-numbered SQL/config box with line pin & LED copy
+ *   TM-64 .tm-kanban-mini    — Compact 3-lane FLIP-animated workflow transfer board
+ *   TM-65 .tm-mini-cal       — Mechanical 14-day range picker calendar grid
+ *   TM-66 .tm-kbd-hud        — Live 3D mechanical keycap shortcut HUD
+ *
+ * Kinetic Type, Glaze Swatch & Signal Craft (6):
+ *   TM-67 .tm-letter-swap    — Staggered per-character vertical slot-roll button
+ *   TM-68 .tm-underline-sweep — Direction-aware comes-in-goes-out hairline link bar
+ *   TM-69 .tm-swatch-bar     — 8-glaze WCAG-safe industrial color swatch selector
+ *   TM-70 .tm-waveform       — 16-band GPU scaleY vibration/audio spectrum monitor
+ *   TM-71 .tm-currency-flow  — Dual-bin inventory/quota transfer card with conduit pulse
+ *   TM-72 .tm-avatar-pile    — Fan-out overlapping monospace operator nameplate stack
+ *
+ * Tactile Folders, Rulers & Spring Sliders (6):
+ *   TM-73 .tm-folder-peek    — 3D tilt-open archive folder fanning 3 document sheets
+ *   TM-74 .tm-pin-list       — FLIP-animated pin-to-top priority list
+ *   TM-75 .tm-exposure-ruler — Camera EV compensation sliding vernier ruler
+ *   TM-76 .tm-hover-rail     — Shared GPU fluid hover-highlight navigation rail
+ *   TM-77 .tm-duration-dial  — Mechanical maintenance duration preset selector
+ *   TM-78 .tm-elastic-slider — Spring-damped over-drag elastic range slider
+ *
+ * Capacity Meters, Expand Strips & Receipt Stubs (6):
+ *   TM-79 .tm-context-meter  — 4-segment quota/storage allocation capacity meter
+ *   TM-80 .tm-accordion-strip — Horizontal expandable equipment blade cards
+ *   TM-81 .tm-status-btn     — Tri-state Idle/Running/Done morphing action key
+ *   TM-82 .tm-matrix-pulse   — 3x3 industrial LED scan-matrix activity indicator
+ *   TM-83 .tm-count-badge    — Directional vertical-rolling delta counter badge
+ *   TM-84 .tm-ticket-stub    — Perforated tear-off receipt confirmation stub
+ *
+ * System Monitoring, Trackers & Micro-Visualizations (6):
+ *   TM-85 .tm-uptime-track   — 30-day service health status tracker strip
+ *   TM-86 .tm-bullet-chart   — Tufte bullet target-vs-actual attainment bar
+ *   TM-87 .tm-funnel-steps   — Stepped conversion/throughput funnel bar list
+ *   TM-88 .tm-radar-sweep    — ATC radial radar sweep bearing & blip scope
+ *   TM-89 .tm-ecg-trace      — Live clinical vital-monitor ECG waveform strip
+ *   TM-90 .tm-delta-pill     — Bi-directional positive/negative delta comparison bar
+ *
+ * Horology, Patchbay & Precision Hardware (6):
+ *   TM-91 .tm-chrono-watch   — Mechanical chronograph stopwatch & lap splitter
+ *   TM-92 .tm-patch-matrix   — 4x4 Eurorack crosspoint signal routing matrix
+ *   TM-93 .tm-compass-dial   — Survey/marine azimuth bearing compass dial
+ *   TM-94 .tm-dip-bank       — 8-bit industrial DIP switch bank with binary/hex mask
+ *   TM-95 .tm-eq-bank        — 5-band analog graphic equalizer fader bank
+ *   TM-96 .tm-contact-sheet  — 35mm darkroom film contact sheet inspection strip
+ *
+ * Document Reading, Scroll Navigation & Search (6):
+ *   TM-97 .tm-minimap        — Scroll-linked technical document minimap ruler
+ *   TM-98 .tm-toc-rail       — Editorial table-of-contents rail with progress wire
+ *   TM-99 .tm-search-hl      — Live keyword highlight & prev/next match navigator
+ *   TM-100 .tm-footnote-pop  — Tufte inline citation & floating reference card
+ *   TM-101 .tm-redaction     — Audit redaction mask strip with click-to-reveal
+ *   TM-102 .tm-hotkey-seq    — Multi-key chord shortcut recorder & validator
+ *
+ * Form Validation, Filters & Sign-Off Workflows (6):
+ *   TM-103 .tm-strength-bar  — 4-tier credential strength meter & criteria checks
+ *   TM-104 .tm-tri-check     — Parent-child indeterminate tri-state checkbox group
+ *   TM-105 .tm-rate-scale    — 5-level incident severity/priority stepped scale
+ *   TM-106 .tm-chip-input    — Enter-to-tag & Backspace-to-pop nameplate input bar
+ *   TM-107 .tm-split-btn     — Primary action + mode-switch dropdown split button
+ *   TM-108 .tm-sig-pad       — Field sign-off canvas handwritten signature pad
+ *
+ * Spatial Stage, Viewers & Workflow Replay (6):
+ *   TM-109 .tm-spotlight-card — Cursor-following matte optical spotlight card
+ *   TM-110 .tm-marquee-3d    — Dual-row opposing tilted nameplate marquee
+ *   TM-111 .tm-slice-scrubber — Multi-layer BIM/floor cross-section stack viewer
+ *   TM-112 .tm-audit-trail   — State-transition timeline stepper & replay player
+ *   TM-113 .tm-resizer-box   — Draggable responsive breakpoint width tester
+ *   TM-114 .tm-glass-shutter — Slatted louver shutter reveal panel
+ *
+ * Consumes --ui-* tokens from presets.css when present, with standalone fallbacks.
+ * Strictly animates GPU-friendly transform, opacity, and clip-path, and honors
+ * prefers-reduced-motion and @media (hover: hover).
+ */
+
+:root {
+  --tm-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --tm-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --tm-ease-drum: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+/* ==========================================================================
+   1. Mechanical Carry-Drum Odometer (.tm-odometer)
+   ========================================================================== */
+.tm-odometer {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.45rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  background: var(--ui-lcd-bg, #151c1a);
+  color: var(--ui-lcd-ink, #dff3e4);
+  border: 1px solid var(--ui-line, #8d99a6);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+  font-family: var(--ui-mono, "IBM Plex Mono", Consolas, monospace);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  overflow: hidden;
+}
+
+.tm-odometer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.34) 0%,
+    transparent 24%,
+    transparent 76%,
+    rgba(0, 0, 0, 0.34) 100%
+  );
+}
+
+.tm-odo-col {
+  display: inline-block;
+  height: 1.25em;
+  overflow: hidden;
+  position: relative;
+  padding-inline: 0.04em;
+  border-right: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.tm-odo-col:last-child { border-right: 0; }
+
+.tm-odo-sep {
+  display: inline-flex;
+  align-items: center;
+  height: 1.25em;
+  padding-inline: 0.08em;
+  opacity: 0.72;
+}
+
+.tm-odo-ribbon {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0%);
+  transition: transform 420ms var(--tm-ease-drum);
+  will-change: transform;
+}
+
+.tm-odo-digit {
+  height: 1.25em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   2. 3D Mechanical Split-Flap Display (.tm-splitflap)
+   ========================================================================== */
+.tm-splitflap {
+  display: inline-flex;
+  gap: 0.24rem;
+  font-family: var(--ui-mono, "JetBrains Mono", Consolas, monospace);
+  font-weight: 700;
+}
+
+.tm-flap-cell {
+  position: relative;
+  width: 1.75rem;
+  height: 2.25rem;
+  border-radius: 3px;
+  background: linear-gradient(
+    180deg,
+    #2b3036 0%,
+    #21252a 48%,
+    #08090b 48%,
+    #08090b 52%,
+    #1c2025 52%,
+    #16191d 100%
+  );
+  color: #f4f5f0;
+  border: 1px solid #090b0d;
+  box-shadow: 0 2px 0 #090b0d, inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  perspective: 220px;
+  overflow: hidden;
+}
+
+.tm-flap-char {
+  display: inline-block;
+  transform-origin: center center;
+  transition: transform 140ms var(--tm-ease-out), opacity 140ms ease;
+}
+
+.tm-flap-cell.is-flipping .tm-flap-char {
+  transform: rotateX(-78deg) scaleY(0.88);
+  opacity: 0.55;
+}
+
+/* ==========================================================================
+   3. Spring-Damped Analog Dial & Vernier Gauge (.tm-gauge)
+   ========================================================================== */
+.tm-gauge {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #b8c2cc);
+}
+
+.tm-gauge-dial-row { display: flex; align-items: center; gap: 1rem; }
+.tm-gauge-dial { width: 5.5rem; height: 3.2rem; position: relative; flex-shrink: 0; }
+.tm-gauge-dial svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.tm-gauge-arc-bg { stroke: var(--ui-line, #b8c2cc); stroke-width: 5; fill: none; stroke-linecap: round; }
+.tm-gauge-ticks { stroke: var(--ui-muted, #55606b); stroke-width: 1.4; }
+.tm-gauge-needle { transform-origin: 48px 48px; transform: rotate(-75deg); will-change: transform; }
+.tm-gauge-needle line { stroke: var(--ui-action, #b83514); stroke-width: 2.4; stroke-linecap: round; }
+.tm-gauge-needle circle { fill: var(--ui-ink, #181d23); }
+.tm-gauge-readout { display: grid; gap: 0.18rem; min-width: 0; }
+.tm-gauge-label { font-size: 0.76rem; color: var(--ui-muted, #55606b); }
+.tm-gauge-value { font-family: var(--ui-mono, "IBM Plex Mono", Consolas, monospace); font-size: 1.25rem; font-weight: 700; color: var(--ui-ink, #181d23); }
+
+.tm-vernier-rail {
+  position: relative;
+  height: 0.82rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line, #9da8b3);
+  background:
+    repeating-linear-gradient(90deg, var(--ui-line, #9da8b3) 0 1px, transparent 1px 6px) bottom / 100% 5px no-repeat,
+    var(--ui-surface-subtle, #e4e9ee);
+}
+
+.tm-vernier-cursor {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 8px;
+  height: calc(100% + 6px);
+  margin-left: -4px;
+  border-radius: 2px;
+  background: var(--ui-action, #b83514);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transform: translateX(0px);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   4. Multi-Position Detent Switch with Clip-Path Overlay (.tm-detent)
+   ========================================================================== */
+.tm-detent {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 3px;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface-subtle, #dde3e8);
+  border: 1px solid var(--ui-line, #9aa5b0);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
+  user-select: none;
+}
+
+.tm-detent-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink-secondary, #343e48);
+  font: 700 0.78rem/1.2 var(--ui-mono, "IBM Plex Mono", Consolas, monospace);
+  padding: 0.45rem 0.72rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: transform 120ms var(--tm-ease-out);
+}
+
+.tm-detent-btn:active { transform: scale(0.96); }
+.tm-detent-btn:focus-visible { outline: 2px solid var(--ui-action, #134b70); outline-offset: -2px; border-radius: 3px; }
+
+.tm-detent-overlay {
+  position: absolute;
+  inset: 3px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: var(--ui-action, #181d23);
+  color: var(--ui-action-ink, #ffffff);
+  border-radius: calc(var(--ui-radius-sm, 5px) - 1px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  z-index: 2;
+  clip-path: inset(0 66.66% 0 0 round 3px);
+  transition: clip-path 210ms var(--tm-ease-out);
+}
+
+.tm-detent-overlay span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 0.78rem/1.2 var(--ui-mono, "IBM Plex Mono", Consolas, monospace);
+  padding: 0.45rem 0.72rem;
+}
+
+/* ==========================================================================
+   5. Scrubbable Vernier Ruler Numeric Input (.tm-scrubber)
+   ========================================================================== */
+.tm-scrubber {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.62rem 0.8rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #a8b4bf);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 0 var(--ui-line, #a8b4bf);
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+  transition: border-color 140ms ease, transform 120ms var(--tm-ease-out);
+}
+
+.tm-scrubber:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+.tm-scrubber.is-scrubbing { border-color: var(--ui-action, #b83514); transform: scale(0.99); }
+.tm-scrubber-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
+.tm-scrubber-label { font-size: 0.76rem; font-weight: 600; color: var(--ui-muted, #4f5963); }
+.tm-scrubber-val { font-family: var(--ui-mono, "IBM Plex Mono", Consolas, monospace); font-size: 1.05rem; font-weight: 700; color: var(--ui-ink, #181d23); }
+
+.tm-scrubber-ruler {
+  position: relative;
+  height: 0.7rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--ui-surface-subtle, #e3e8ed);
+  border: 1px solid var(--ui-line, #b3bec8);
+}
+
+.tm-scrubber-tape {
+  position: absolute;
+  inset: 0 -240px;
+  background:
+    repeating-linear-gradient(90deg, var(--ui-ink-secondary, #353e47) 0 1.5px, transparent 1.5px 30px) bottom / 100% 9px no-repeat,
+    repeating-linear-gradient(90deg, var(--ui-muted, #606c78) 0 1px, transparent 1px 6px) bottom / 100% 5px no-repeat;
+  will-change: transform;
+}
+
+.tm-scrubber-center-tick {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ui-action, #b83514);
+}
+
+/* ==========================================================================
+   6. Hold-to-Confirm Guarded Safety Actuator (.tm-hold-guard)
+   ========================================================================== */
+.tm-hold-guard {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.58rem 1.05rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #242c35);
+  border-top: 3px solid var(--ui-action, #b83514);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.83rem/1.2 var(--ui-font, "Plus Jakarta Sans", "Noto Sans TC", sans-serif);
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  overflow: hidden;
+  box-shadow: 0 3px 0 var(--ui-line, #96a2ae);
+  transition: transform 140ms var(--tm-ease-out), box-shadow 140ms var(--tm-ease-out);
+}
+
+.tm-hold-guard:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+.tm-hold-guard.is-holding { transform: translateY(2px) scale(0.975); box-shadow: 0 1px 0 var(--ui-line, #96a2ae); }
+
+.tm-hold-fill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.58rem 1.05rem;
+  background: var(--ui-action, #b83514);
+  color: var(--ui-action-ink, #ffffff);
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 180ms var(--tm-ease-out);
+}
+
+.tm-hold-guard.is-holding .tm-hold-fill {
+  clip-path: inset(0 0% 0 0);
+  transition: clip-path var(--tm-hold-ms, 1000ms) linear;
+}
+
+.tm-hold-guard.is-confirmed { border-top-color: var(--ui-ok-dot, #14804a); }
+.tm-hold-guard.is-confirmed .tm-hold-fill {
+  background: var(--ui-ok-dot, #14804a);
+  color: #ffffff;
+  clip-path: inset(0 0% 0 0);
+  transition: clip-path 140ms var(--tm-ease-out);
+}
+
+/* ==========================================================================
+   7. Two-Stage Flip-Cover Guarded Toggle Switch (.tm-toggle-guard)
+   ========================================================================== */
+.tm-toggle-guard {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9aa5b0);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.tm-tg-well {
+  position: relative;
+  width: 3.1rem;
+  height: 4.1rem;
+  border-radius: 5px;
+  background: #14191e;
+  border: 2px solid #4d5966;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.75);
+  perspective: 260px;
+  flex-shrink: 0;
+}
+
+.tm-tg-bat {
+  appearance: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.5rem;
+  height: 2.35rem;
+  margin: -1.175rem 0 0 -0.75rem;
+  border-radius: 4px;
+  border: 1px solid #8a96a3;
+  background: linear-gradient(180deg, #e5eaef 0%, #98a4b0 50%, #5b6672 100%);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transform-origin: center center;
+  transform: rotateX(-26deg) translateY(5px);
+  transition: transform 190ms var(--tm-ease-out), background 160ms ease;
+}
+
+.tm-toggle-guard.is-armed .tm-tg-bat {
+  transform: rotateX(26deg) translateY(-5px);
+  background: linear-gradient(180deg, #ffffff 0%, #c6d0da 50%, #6f7c8a 100%);
+}
+
+/* Hinged translucent red safety cover that flips open upward */
+.tm-tg-cover {
+  appearance: none;
+  position: absolute;
+  inset: -2px;
+  border-radius: 5px;
+  border: 1.5px solid #ff8c7a;
+  background: linear-gradient(180deg, rgba(196, 42, 24, 0.88) 0%, rgba(145, 22, 12, 0.94) 100%);
+  color: #ffffff;
+  font: 700 0.6rem/1 var(--ui-mono, monospace);
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.35rem;
+  cursor: pointer;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 240ms var(--tm-ease-out), opacity 180ms ease;
+  z-index: 3;
+}
+
+.tm-toggle-guard.is-open .tm-tg-cover {
+  transform: rotateX(118deg) translateY(-4px);
+  opacity: 0.52;
+  pointer-events: none;
+}
+
+.tm-tg-info { display: grid; gap: 0.25rem; }
+.tm-tg-title { font-weight: 700; font-size: 0.86rem; color: var(--ui-ink, #181d23); }
+.tm-tg-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.74rem;
+  color: var(--ui-muted, #4f5963);
+}
+.tm-tg-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6c7782;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+.tm-toggle-guard.is-open .tm-tg-led { background: #e5a43a; }
+.tm-toggle-guard.is-armed .tm-tg-led { background: var(--ui-ok-dot, #159957); }
+
+/* ==========================================================================
+   8. 12-Detent Rotary Precision Encoder Knob (.tm-knob)
+   ========================================================================== */
+.tm-knob {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #a8b4bf);
+  user-select: none;
+  touch-action: none;
+  cursor: ns-resize;
+}
+
+.tm-knob:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+
+.tm-knob-ring {
+  position: relative;
+  width: 4.1rem;
+  height: 4.1rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.tm-knob-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tm-knob-track { fill: none; stroke: var(--ui-line, #b5c0ca); stroke-width: 4; stroke-linecap: round; }
+.tm-knob-arc { fill: none; stroke: var(--ui-action, #b83514); stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 140ms var(--tm-ease-out); }
+
+.tm-knob-cap {
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f5f7f9 0%, #c6cfd7 55%, #8d98a4 100%);
+  border: 1.5px solid #596470;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  position: relative;
+  transform: rotate(-135deg);
+  transition: transform 140ms var(--tm-ease-out);
+  will-change: transform;
+}
+
+.tm-knob.is-turning .tm-knob-cap { transition-duration: 30ms; }
+
+.tm-knob-cap::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 3px;
+  height: 10px;
+  margin-left: -1.5px;
+  border-radius: 1.5px;
+  background: var(--ui-action, #b83514);
+}
+
+.tm-knob-meta { display: grid; gap: 0.16rem; }
+.tm-knob-label { font-size: 0.74rem; color: var(--ui-muted, #4f5963); }
+.tm-knob-val { font-family: var(--ui-mono, monospace); font-size: 1.15rem; font-weight: 700; color: var(--ui-ink, #181d23); }
+
+/* ==========================================================================
+   9. Dual-Thumb Mixing Console Range Fader (.tm-fader)
+   ========================================================================== */
+.tm-fader {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #a8b4bf);
+  user-select: none;
+  touch-action: none;
+}
+
+.tm-fader-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+}
+
+.tm-fader-readout {
+  font-family: var(--ui-mono, monospace);
+  font-weight: 700;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-fader-slot {
+  position: relative;
+  height: 1.9rem;
+  display: flex;
+  align-items: center;
+}
+
+.tm-fader-groove {
+  position: relative;
+  width: 100%;
+  height: 0.48rem;
+  border-radius: 3px;
+  background: var(--ui-surface-subtle, #dce2e8);
+  border: 1px solid var(--ui-line, #9aa5b0);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.tm-fader-band {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  background: var(--ui-action, #134b70);
+  border-radius: 2px;
+}
+
+.tm-fader-thumb {
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1.35rem;
+  height: 1.7rem;
+  margin: -0.85rem 0 0 -0.675rem;
+  border-radius: 3px;
+  border: 1.5px solid #2b343d;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(0, 0, 0, 0.25) 3px 4px) center / 60% 55% no-repeat,
+    linear-gradient(180deg, #ffffff 0%, #cfd7df 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
+  cursor: ew-resize;
+  transition: transform 110ms var(--tm-ease-out), border-color 120ms ease;
+}
+
+.tm-fader-thumb:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+.tm-fader-thumb.is-grabbed { border-color: var(--ui-action, #b83514); transform: scale(1.06); }
+
+/* ==========================================================================
+   10. Mechanical Index-File Accordion Drawer (.tm-drawer-stack)
+   ========================================================================== */
+.tm-drawer-stack {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.tm-drawer-item {
+  border: 1px solid var(--ui-line, #a8b4bf);
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  box-shadow: 0 2px 0 var(--ui-line, #b5c0ca);
+  overflow: hidden;
+  transition: transform 160ms var(--tm-ease-out), border-color 160ms ease;
+}
+
+.tm-drawer-item.is-open {
+  border-color: var(--ui-line-strong, #242c35);
+}
+
+.tm-drawer-trigger {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.58rem 0.85rem;
+  border: 0;
+  background: var(--ui-surface-subtle, #e8edf1);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.82rem/1.25 var(--ui-font, sans-serif);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tm-drawer-trigger:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: -2px; }
+
+.tm-drawer-handle {
+  width: 1.8rem;
+  height: 0.42rem;
+  border-radius: 2px;
+  border: 1.5px solid var(--ui-line-strong, #353e47);
+  background: var(--ui-surface, #ffffff);
+  transition: transform 180ms var(--tm-ease-out), background-color 160ms ease;
+  flex-shrink: 0;
+}
+
+.tm-drawer-item.is-open .tm-drawer-handle {
+  background: var(--ui-action, #b83514);
+  border-color: var(--ui-action, #b83514);
+  transform: translateY(2px);
+}
+
+.tm-drawer-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--tm-ease-out);
+}
+
+.tm-drawer-item.is-open .tm-drawer-panel {
+  grid-template-rows: 1fr;
+}
+
+.tm-drawer-inner {
+  overflow: hidden;
+}
+
+.tm-drawer-content {
+  padding: 0.65rem 0.85rem;
+  border-top: 1px dashed var(--ui-line, #b5c0ca);
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.76rem;
+  color: var(--ui-ink-secondary, #353e47);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   11. Stacked Thermal-Slip Toast Tray (.tm-toast-stack)
+   ========================================================================== */
+.tm-toast-stack {
+  position: relative;
+  min-height: 5.8rem;
+  display: grid;
+  align-content: start;
+}
+
+.tm-toast-slip {
+  grid-area: 1 / 1;
+  padding: 0.58rem 0.82rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  border-left: 4px solid var(--ui-action, #b83514);
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--ui-ink, #181d23);
+  transform-origin: top center;
+  transition: transform 240ms var(--tm-ease-out), opacity 200ms ease;
+}
+
+.tm-toast-slip[data-depth="0"] { transform: translateY(0px) scale(1); z-index: 3; opacity: 1; }
+.tm-toast-slip[data-depth="1"] { transform: translateY(10px) scale(0.96); z-index: 2; opacity: 0.86; }
+.tm-toast-slip[data-depth="2"] { transform: translateY(20px) scale(0.92); z-index: 1; opacity: 0.68; }
+
+.tm-toast-stack.is-fanned .tm-toast-slip[data-depth="1"] { transform: translateY(48px) scale(1); opacity: 1; }
+.tm-toast-stack.is-fanned .tm-toast-slip[data-depth="2"] { transform: translateY(96px) scale(1); opacity: 1; }
+
+.tm-toast-close {
+  appearance: none;
+  border: 1px solid var(--ui-line, #a8b4bf);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  border-radius: 3px;
+  padding: 0.14rem 0.42rem;
+  font: 700 0.7rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   12. Mechanical Hole-Punch Inspection Checklist (.tm-punch-list)
+   ========================================================================== */
+.tm-punch-list {
+  display: grid;
+  gap: 0.42rem;
+}
+
+.tm-punch-row {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.52rem 0.78rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #b3bec8);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 600 0.82rem/1.3 var(--ui-font, sans-serif);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 130ms var(--tm-ease-out), border-color 150ms ease, background-color 150ms ease;
+}
+
+.tm-punch-row:active { transform: scale(0.985); }
+.tm-punch-row:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+
+.tm-punch-hole {
+  width: 1.18rem;
+  height: 1.18rem;
+  border-radius: 50%;
+  border: 2px solid var(--ui-line-strong, #353e47);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.25);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 180ms var(--tm-ease-out), border-color 180ms ease, transform 180ms var(--tm-ease-out);
+}
+
+.tm-punch-hole::after {
+  content: "";
+  width: 0.44rem;
+  height: 0.44rem;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: scale(0.2);
+  opacity: 0;
+  transition: transform 190ms var(--tm-ease-out), opacity 140ms ease;
+}
+
+.tm-punch-row[aria-checked="true"] {
+  background: var(--ui-surface-subtle, #e9eef2);
+  color: var(--ui-muted, #55606b);
+}
+
+.tm-punch-row[aria-checked="true"] .tm-punch-hole {
+  background: var(--ui-ok-dot, #15804b);
+  border-color: var(--ui-ok-dot, #15804b);
+  transform: scale(1.06);
+}
+
+.tm-punch-row[aria-checked="true"] .tm-punch-hole::after {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.tm-punch-text {
+  position: relative;
+}
+
+.tm-punch-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 1.5px;
+  background: var(--ui-muted, #55606b);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 220ms var(--tm-ease-out);
+}
+
+.tm-punch-row[aria-checked="true"] .tm-punch-text::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   13. 12-Segment LED VU Meter with Decaying Peak-Hold (.tm-vu-bar)
+   ========================================================================== */
+.tm-vu-bar {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-lcd-bg, #151b20);
+  color: var(--ui-lcd-ink, #e2efe8);
+  border: 1px solid var(--ui-line, #52606d);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.52);
+  width: 100%;
+}
+
+.tm-vu-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--ui-mono, "IBM Plex Mono", Consolas, monospace);
+  font-size: 0.74rem;
+}
+
+.tm-vu-peak-label {
+  color: var(--ui-lcd-muted, #9bb0a7);
+}
+
+.tm-vu-cells {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  height: 1.25rem;
+  align-items: stretch;
+}
+
+.tm-vu-cell {
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  transition: background-color 90ms ease, transform 120ms var(--tm-ease-out), opacity 120ms ease;
+}
+
+.tm-vu-cell.is-lit[data-zone="ok"] { background: #1e9e5a; }
+.tm-vu-cell.is-lit[data-zone="warn"] { background: #d98c1c; }
+.tm-vu-cell.is-lit[data-zone="hot"] { background: #cc3624; }
+.tm-vu-cell.is-peak {
+  background: #f2553f;
+  transform: scaleY(1.16);
+}
+
+/* ==========================================================================
+   14. Physical Ink Approval Stamp (.tm-stamp)
+   ========================================================================== */
+.tm-stamp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.78rem 0.92rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9da8b3);
+  transition: transform 130ms var(--tm-ease-out);
+}
+
+.tm-stamp.is-impact {
+  transform: translateY(2px) scale(0.992);
+}
+
+.tm-stamp-pad {
+  position: relative;
+  min-width: 9.2rem;
+  min-height: 3.1rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 3px;
+  border: 1px dashed var(--ui-line, #9da8b3);
+  background: var(--ui-surface-subtle, #eef2f5);
+  display: grid;
+  place-items: center;
+}
+
+.tm-stamp-placeholder {
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.72rem;
+  color: var(--ui-muted, #55606b);
+  transition: opacity 150ms ease;
+}
+
+.tm-stamp-mark {
+  position: absolute;
+  padding: 0.24rem 0.62rem;
+  border: 2.5px solid #b3261e;
+  border-radius: 3px;
+  color: #b3261e;
+  background: rgba(255, 255, 255, 0.75);
+  font-family: var(--ui-mono, monospace);
+  font-weight: 800;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  line-height: 1.2;
+  opacity: 0;
+  transform: scale(1.42) rotate(-14deg);
+  transition: transform 210ms var(--tm-ease-out), opacity 160ms ease;
+  pointer-events: none;
+}
+
+.tm-stamp.is-stamped .tm-stamp-placeholder { opacity: 0; }
+.tm-stamp.is-stamped .tm-stamp-mark {
+  opacity: 0.94;
+  transform: scale(1) rotate(-6deg);
+}
+
+.tm-stamp-btn {
+  appearance: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1.5px solid var(--ui-line-strong, #232a32);
+  background: var(--ui-action, #b83514);
+  color: var(--ui-action-ink, #ffffff);
+  font: 700 0.8rem/1.2 var(--ui-font, sans-serif);
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+  transition: transform 110ms var(--tm-ease-out), box-shadow 110ms var(--tm-ease-out);
+}
+
+.tm-stamp-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.28);
+}
+
+.tm-stamp-btn:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+
+/* ==========================================================================
+   15. Spring-Return Sliding Bolt Unlock Track (.tm-slide-lock)
+   ========================================================================== */
+.tm-slide-lock {
+  position: relative;
+  width: 100%;
+  height: 2.85rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface-subtle, #dde3e9);
+  border: 1.5px solid var(--ui-line-strong, #3a444f);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+.tm-slide-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ui-action, #134b70);
+  opacity: 0.2;
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+.tm-slide-lock.is-unlocked .tm-slide-fill {
+  background: var(--ui-ok-dot, #14804a);
+  opacity: 0.26;
+}
+
+.tm-slide-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2.4rem;
+  font-family: var(--ui-mono, monospace);
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--ui-ink-secondary, #2f3842);
+  pointer-events: none;
+}
+
+.tm-slide-bolt {
+  appearance: none;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 3.1rem;
+  height: calc(100% - 6px);
+  border-radius: 3px;
+  border: 1.5px solid #262e36;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 4px, rgba(0, 0, 0, 0.2) 4px 5px) center / 48% 55% no-repeat,
+    linear-gradient(180deg, #f8fafb 0%, #c6cfd8 100%);
+  color: #161b21;
+  font: 800 0.85rem/1 var(--ui-mono, monospace);
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.26);
+  will-change: transform;
+}
+
+.tm-slide-bolt:active { cursor: grabbing; }
+.tm-slide-bolt:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+.tm-slide-lock.is-unlocked .tm-slide-bolt {
+  background: var(--ui-ok-dot, #14804a);
+  border-color: #0e5a34;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   16. Knurled Mechanical Thumbwheel Stepper (.tm-thumbwheel)
+   ========================================================================== */
+.tm-thumbwheel {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #303942);
+  background: var(--ui-surface, #ffffff);
+  box-shadow: 0 2px 0 var(--ui-line, #9da8b3);
+  overflow: hidden;
+  user-select: none;
+}
+
+.tm-tw-btn {
+  appearance: none;
+  width: 2.15rem;
+  border: 0;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 3px, rgba(0, 0, 0, 0.08) 3px 4px),
+    var(--ui-surface-subtle, #e2e7ec);
+  color: var(--ui-ink, #181d23);
+  font: 800 0.95rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+  transition: transform 90ms var(--tm-ease-out), background-color 120ms ease;
+}
+
+.tm-tw-btn:active { transform: scale(0.92); }
+.tm-tw-btn:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: -2px; }
+
+.tm-tw-window {
+  min-width: 4.6rem;
+  padding: 0.42rem 0.65rem;
+  background: var(--ui-lcd-bg, #171e22);
+  color: var(--ui-lcd-ink, #e2f1e7);
+  border-inline: 1px solid var(--ui-line-strong, #303942);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.22rem;
+  font-family: var(--ui-mono, monospace);
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.tm-tw-num {
+  font-size: 1.12rem;
+  display: inline-block;
+  transition: transform 140ms var(--tm-ease-out), opacity 140ms ease;
+}
+
+.tm-tw-num.is-up { transform: translateY(-5px); opacity: 0.55; }
+.tm-tw-num.is-down { transform: translateY(5px); opacity: 0.55; }
+.tm-tw-unit { font-size: 0.72rem; color: var(--ui-lcd-muted, #9bb2a7); }
+
+/* ==========================================================================
+   17. 3D Mechanical I/O Rocker Switch (.tm-rocker)
+   ========================================================================== */
+.tm-rocker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9da8b3);
+}
+
+.tm-rocker-btn {
+  appearance: none;
+  position: relative;
+  width: 4.1rem;
+  height: 2.05rem;
+  padding: 2px;
+  border-radius: 4px;
+  border: 2px solid #2c353e;
+  background: #14191e;
+  perspective: 180px;
+  cursor: pointer;
+}
+
+.tm-rocker-btn:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+
+.tm-rocker-paddle {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  background: linear-gradient(90deg, #36404a 0%, #525f6d 48%, #283038 52%, #424e5b 100%);
+  color: #f0f4f7;
+  font: 800 0.74rem/1 var(--ui-mono, monospace);
+  transform: rotateY(-16deg);
+  transform-origin: center center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 190ms var(--tm-ease-out), background 180ms ease;
+}
+
+.tm-rocker.is-on .tm-rocker-paddle {
+  transform: rotateY(16deg);
+  background: linear-gradient(90deg, #27323b 0%, #3b4a56 48%, #1d7a47 52%, #135933 100%);
+}
+
+.tm-rocker-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-rocker-state {
+  display: block;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.72rem;
+  color: var(--ui-muted, #55606b);
+}
+
+/* ==========================================================================
+   18. Spring-Driven Milestone Rail Stepper (.tm-rail-stepper)
+   ========================================================================== */
+.tm-rail-stepper {
+  position: relative;
+  width: 100%;
+  padding-top: 0.35rem;
+}
+
+.tm-rail-track {
+  position: relative;
+  height: 6px;
+  margin: 0.8rem 1.2rem 0.65rem;
+  border-radius: 3px;
+  background: var(--ui-surface-subtle, #dce2e8);
+  border: 1px solid var(--ui-line, #9da8b3);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.tm-rail-fill {
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  width: 100%;
+  border-radius: 3px;
+  background: var(--ui-action, #134b70);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.tm-rail-carriage {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 3px;
+  background: var(--ui-action, #b83514);
+  border: 2px solid var(--ui-surface, #ffffff);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.32);
+  will-change: transform;
+}
+
+.tm-rail-stops {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.25rem;
+}
+
+.tm-rail-stop {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ui-muted, #55606b);
+  font: 700 0.74rem/1.3 var(--ui-mono, monospace);
+  padding: 0.32rem 0.25rem;
+  cursor: pointer;
+  text-align: center;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.tm-rail-stop[aria-current="step"] {
+  color: var(--ui-ink, #181d23);
+  background: var(--ui-surface, #ffffff);
+  border-color: var(--ui-line-strong, #303942);
+}
+
+.tm-rail-stop:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 1px; }
+
+/* ==========================================================================
+   19. GPU-Composited Sliding Indicator Tab Bar (.tm-tab-bar)
+   ========================================================================== */
+.tm-tab-bar {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.tm-tab-list {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.15rem;
+  border-bottom: 2px solid var(--ui-line, #b3bec8);
+  padding-bottom: 2px;
+}
+
+.tm-tab-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ui-muted, #55606b);
+  font: 700 0.8rem/1.3 var(--ui-font, sans-serif);
+  padding: 0.48rem 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.tm-tab-btn[aria-selected="true"] {
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-tab-btn:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: -2px; border-radius: 3px; }
+
+.tm-tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 3px;
+  width: 100px;
+  border-radius: 2px 2px 0 0;
+  background: var(--ui-action, #b83514);
+  transform-origin: left center;
+  transition: transform 210ms var(--tm-ease-out);
+  will-change: transform;
+}
+
+.tm-tab-panel {
+  padding: 0.62rem 0.78rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #b3bec8);
+  font-size: 0.79rem;
+  color: var(--ui-ink-secondary, #343e48);
+  line-height: 1.5;
+}
+
+.tm-tab-panel[hidden] { display: none; }
+
+/* ==========================================================================
+   20. Zero-Reflow Before/After Comparison Curtain (.tm-curtain)
+   ========================================================================== */
+.tm-curtain {
+  position: relative;
+  width: 100%;
+  height: 7.4rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #2e3740);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.tm-curtain-layer {
+  position: absolute;
+  inset: 0;
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-curtain-after {
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-curtain-before {
+  background: var(--ui-lcd-bg, #172026);
+  color: var(--ui-lcd-ink, #dfefe6);
+  clip-path: inset(0 50% 0 0);
+  will-change: clip-path;
+}
+
+.tm-curtain-tag {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.14rem 0.42rem;
+  border-radius: 2px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  border: 1px solid currentColor;
+}
+
+.tm-curtain-stat {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.tm-curtain-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ui-action, #b83514);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.tm-curtain-handle {
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.7rem;
+  height: 2.3rem;
+  margin: -1.15rem 0 0 -0.85rem;
+  border-radius: 3px;
+  border: 1.5px solid #20272f;
+  background: linear-gradient(180deg, #ffffff 0%, #c8d1da 100%);
+  color: #1a2027;
+  font: 800 0.72rem/1 var(--ui-mono, monospace);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  cursor: ew-resize;
+  z-index: 4;
+}
+
+.tm-curtain-handle:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+
+/* ==========================================================================
+   21. Slide-Out Side Inspector Sheet (.tm-slide-panel)
+   ========================================================================== */
+.tm-slide-panel-host {
+  position: relative;
+  width: 100%;
+  min-height: 7.4rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  overflow: hidden;
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tm-slide-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 16, 20, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+  z-index: 2;
+}
+
+.tm-slide-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(76%, 18.5rem);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  border-left: 3px solid var(--ui-action, #b83514);
+  box-shadow: -6px 0 18px rgba(0, 0, 0, 0.24);
+  padding: 0.72rem 0.85rem;
+  display: grid;
+  align-content: space-between;
+  gap: 0.45rem;
+  transform: translateX(104%);
+  transition: transform 240ms var(--tm-ease-out);
+  z-index: 3;
+}
+
+.tm-slide-panel-host.is-open .tm-slide-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tm-slide-panel-host.is-open .tm-slide-panel {
+  transform: translateX(0%);
+}
+
+.tm-slide-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+  border-bottom: 1px solid var(--ui-line, #b3bec8);
+  padding-bottom: 0.35rem;
+}
+
+.tm-slide-panel-body {
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.73rem;
+  color: var(--ui-ink-secondary, #343e48);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   22. 3D Equipment Nameplate Flip Card (.tm-flip-card)
+   ========================================================================== */
+.tm-flip-card {
+  width: 100%;
+  min-height: 7.4rem;
+  perspective: 720px;
+}
+
+.tm-flip-inner {
+  position: relative;
+  width: 100%;
+  min-height: 7.4rem;
+  transform-style: preserve-3d;
+  transition: transform 340ms var(--tm-ease-out);
+}
+
+.tm-flip-card.is-flipped .tm-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.tm-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #303942);
+  padding: 0.72rem 0.88rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tm-flip-front {
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-flip-back {
+  background: var(--ui-lcd-bg, #182026);
+  color: var(--ui-lcd-ink, #e2efe8);
+  transform: rotateY(180deg);
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.75rem;
+}
+
+/* ==========================================================================
+   23. Tactile Keycap Copy Button (.tm-copy-key)
+   ========================================================================== */
+.tm-copy-key {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #2e3740);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.79rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--ui-line, #9da8b3);
+  transition: transform 110ms var(--tm-ease-out), box-shadow 110ms var(--tm-ease-out), border-color 150ms ease;
+}
+
+.tm-copy-key:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ui-line, #9da8b3);
+}
+
+.tm-copy-key:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+
+.tm-copy-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ui-line, #9da8b3);
+  transition: background-color 140ms ease, transform 160ms var(--tm-ease-out);
+}
+
+.tm-copy-key.is-copied {
+  border-color: var(--ui-ok-dot, #14804a);
+}
+
+.tm-copy-key.is-copied .tm-copy-led {
+  background: var(--ui-ok-dot, #14804a);
+  transform: scale(1.25);
+}
+
+/* ==========================================================================
+   24. Spring-Damped Graduated Glass Tank / Quota Column (.tm-liquid-bar)
+   ========================================================================== */
+.tm-liquid-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 0.85rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9da8b3);
+  width: 100%;
+}
+
+.tm-liquid-tube {
+  position: relative;
+  width: 2.35rem;
+  height: 6.2rem;
+  border-radius: 4px;
+  background: var(--ui-surface-subtle, #dde4ea);
+  border: 1.5px solid var(--ui-line-strong, #313b44);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.tm-liquid-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--ui-action, #134b70) 0%, #0d3652 100%);
+  transform-origin: bottom center;
+  transform: scaleY(0.5);
+  will-change: transform;
+}
+
+.tm-liquid-bar.is-warn .tm-liquid-fill {
+  background: linear-gradient(180deg, #cc3624 0%, #8f2215 100%);
+}
+
+.tm-liquid-ticks {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 11px, rgba(255, 255, 255, 0.42) 11px 12px);
+  pointer-events: none;
+}
+
+.tm-liquid-info {
+  display: grid;
+  align-content: center;
+  gap: 0.25rem;
+}
+
+.tm-liquid-val {
+  font-family: var(--ui-mono, monospace);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-liquid-meta {
+  font-size: 0.76rem;
+  color: var(--ui-muted, #55606b);
+}
+
+/* ==========================================================================
+   25. Chart-Recorder Live Sparkline Tape (.tm-spark-tape)
+   ========================================================================== */
+.tm-spark-tape {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-lcd-bg, #151d20);
+  color: var(--ui-lcd-ink, #e2efe8);
+  border: 1px solid var(--ui-line, #52606d);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.52);
+  width: 100%;
+}
+
+.tm-spark-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.75rem;
+}
+
+.tm-spark-delta {
+  color: var(--ui-lcd-muted, #9bb2a7);
+}
+
+.tm-spark-canvas {
+  position: relative;
+  height: 3.4rem;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 23px, rgba(255, 255, 255, 0.08) 23px 24px),
+    repeating-linear-gradient(180deg, transparent 0 13px, rgba(255, 255, 255, 0.08) 13px 14px);
+  overflow: hidden;
+}
+
+.tm-spark-canvas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tm-spark-path {
+  fill: none;
+  stroke: #4ad295;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.tm-spark-stylus {
+  fill: #f06543;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  transition: transform 180ms var(--tm-ease-out);
+}
+
+/* ==========================================================================
+   26. Control-Room Annunciator Tile Matrix (.tm-annunciator)
+   ========================================================================== */
+.tm-annunciator {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.tm-ann-tile {
+  appearance: none;
+  padding: 0.5rem 0.55rem;
+  border-radius: 4px;
+  border: 1.5px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-muted, #55606b);
+  font: 700 0.72rem/1.3 var(--ui-mono, monospace);
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  gap: 0.2rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 0 var(--ui-line, #a8b4bf);
+  transition: transform 120ms var(--tm-ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.tm-ann-tile:active { transform: translateY(1px); }
+.tm-ann-tile:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+.tm-ann-tag { font-size: 0.65rem; opacity: 0.85; }
+
+.tm-ann-tile[data-state="warn"] {
+  background: #fff3d6;
+  border-color: #b4690e;
+  color: #5e3404;
+}
+
+.tm-ann-tile[data-state="alarm"] {
+  background: #b82b1d;
+  border-color: #6b120a;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.tm-ann-tile[data-state="ack"] {
+  background: #5a221d;
+  border-color: #963c33;
+  color: #f7dfd9;
+}
+
+/* ==========================================================================
+   27. Mechanical 4-Digit PIN Pad (.tm-pin-keypad)
+   ========================================================================== */
+.tm-pin-keypad {
+  display: grid;
+  gap: 0.55rem;
+  width: 100%;
+  max-width: 16.5rem;
+}
+
+.tm-pin-display {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  padding: 0.45rem;
+  border-radius: 4px;
+  background: var(--ui-lcd-bg, #161d22);
+  border: 1.5px solid var(--ui-line-strong, #303942);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 90ms var(--tm-ease-out), border-color 150ms ease;
+}
+
+.tm-pin-keypad.is-error .tm-pin-display { border-color: #cc3624; transform: translateX(-4px); }
+.tm-pin-keypad.is-error-r .tm-pin-display { border-color: #cc3624; transform: translateX(4px); }
+.tm-pin-keypad.is-ok .tm-pin-display { border-color: #14804a; }
+
+.tm-pin-slot {
+  height: 1.65rem;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ui-lcd-ink, #e2f1e7);
+  display: grid;
+  place-items: center;
+  font: 800 0.95rem/1 var(--ui-mono, monospace);
+}
+
+.tm-pin-slot.is-filled { background: rgba(74, 210, 149, 0.22); }
+
+.tm-pin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+}
+
+.tm-pin-key {
+  appearance: none;
+  padding: 0.42rem 0.25rem;
+  border-radius: 4px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.82rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ui-line, #9da8b3);
+  transition: transform 90ms var(--tm-ease-out), box-shadow 90ms var(--tm-ease-out);
+}
+
+.tm-pin-key:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ui-line, #9da8b3); }
+.tm-pin-key:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 1px; }
+
+/* ==========================================================================
+   28. Dual-Custody Two-Key Interlock (.tm-dual-key)
+   ========================================================================== */
+.tm-dual-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9da8b3);
+}
+
+.tm-key-cyl {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: 4px;
+  border: 1px solid var(--ui-line-strong, #35404b);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.74rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+
+.tm-key-cyl:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+
+.tm-key-core {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f4f7f9 0%, #b5c0ca 70%, #7d8996 100%);
+  border: 1.5px solid #2e3740;
+  display: grid;
+  place-items: center;
+  transition: transform 220ms var(--tm-ease-out), border-color 160ms ease;
+}
+
+.tm-key-core::after {
+  content: "";
+  width: 3px;
+  height: 12px;
+  border-radius: 1px;
+  background: #1f262d;
+}
+
+.tm-key-cyl[aria-pressed="true"] .tm-key-core {
+  transform: rotate(90deg);
+  border-color: #14804a;
+}
+
+.tm-dual-fire {
+  appearance: none;
+  padding: 0.48rem 0.82rem;
+  border-radius: 4px;
+  border: 1.5px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface-subtle, #dde3e9);
+  color: var(--ui-muted, #55606b);
+  font: 700 0.78rem/1.2 var(--ui-font, sans-serif);
+  cursor: not-allowed;
+  transition: transform 120ms var(--tm-ease-out), background-color 150ms ease, color 150ms ease;
+}
+
+.tm-dual-key.is-ready .tm-dual-fire {
+  background: var(--ui-ok-dot, #14804a);
+  border-color: #0d5732;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.tm-dual-key.is-ready .tm-dual-fire:active { transform: scale(0.96); }
+
+/* ==========================================================================
+   29. Mechanical Shift/Time Drum Picker (.tm-drum-picker)
+   ========================================================================== */
+.tm-drum-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9da8b3);
+}
+
+.tm-drum-col {
+  display: grid;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.tm-drum-step {
+  appearance: none;
+  border: 1px solid var(--ui-line, #9da8b3);
+  border-radius: 3px;
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.72rem/1 var(--ui-mono, monospace);
+  padding: 0.24rem 0.5rem;
+  cursor: pointer;
+}
+
+.tm-drum-step:active { transform: scale(0.93); }
+.tm-drum-step:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 1px; }
+
+.tm-drum-window {
+  position: relative;
+  min-width: 4.5rem;
+  height: 2.1rem;
+  border-radius: 3px;
+  background: var(--ui-lcd-bg, #161d22);
+  color: var(--ui-lcd-ink, #e3f2e8);
+  border: 1px solid var(--ui-line-strong, #303942);
+  box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.55), inset 0 -3px 5px rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  font: 700 0.88rem/1 var(--ui-mono, monospace);
+  overflow: hidden;
+}
+
+.tm-drum-val {
+  display: inline-block;
+  transition: transform 150ms var(--tm-ease-out), opacity 140ms ease;
+}
+
+.tm-drum-val.is-shift { transform: translateY(-6px); opacity: 0.45; }
+
+/* ==========================================================================
+   30. 2D XY Crosshair Precision Calibration Pad (.tm-matrix-pad)
+   ========================================================================== */
+.tm-matrix-pad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.tm-matrix-field {
+  position: relative;
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 4px;
+  border: 1.5px solid var(--ui-line-strong, #2e3740);
+  background:
+    linear-gradient(90deg, transparent 49.5%, rgba(184, 53, 20, 0.32) 49.5% 50.5%, transparent 50.5%),
+    linear-gradient(180deg, transparent 49.5%, rgba(184, 53, 20, 0.32) 49.5% 50.5%, transparent 50.5%),
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(128, 128, 128, 0.14) 18px 19px),
+    repeating-linear-gradient(180deg, transparent 0 18px, rgba(128, 128, 128, 0.14) 18px 19px),
+    var(--ui-surface, #ffffff);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.tm-matrix-puck {
+  appearance: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: -0.575rem 0 0 -0.575rem;
+  border-radius: 3px;
+  border: 2px solid #ffffff;
+  background: var(--ui-action, #b83514);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+}
+
+.tm-matrix-puck:focus-visible { outline: 2px solid var(--ui-ink, #181d23); outline-offset: 2px; }
+.tm-matrix-readout { font-family: var(--ui-mono, monospace); font-size: 0.78rem; color: var(--ui-ink, #181d23); display: grid; gap: 0.28rem; }
+
+/* ==========================================================================
+   31. Mechanical Quick-Jump Command Bar (.tm-command-bar)
+   ========================================================================== */
+.tm-command-bar {
+  display: grid;
+  gap: 0.42rem;
+  width: 100%;
+}
+
+.tm-cmd-input {
+  width: 100%;
+  padding: 0.48rem 0.68rem;
+  border-radius: 4px;
+  border: 1.5px solid var(--ui-line-strong, #303942);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 600 0.8rem/1.3 var(--ui-mono, monospace);
+}
+
+.tm-cmd-input:focus { outline: 2px solid var(--ui-action, #b83514); outline-offset: 1px; }
+
+.tm-cmd-list {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.tm-cmd-item {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0.62rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line, #b3bec8);
+  border-left: 3px solid transparent;
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 600 0.76rem/1.3 var(--ui-mono, monospace);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 110ms var(--tm-ease-out), border-color 120ms ease, background-color 120ms ease;
+}
+
+.tm-cmd-item.is-active {
+  border-left-color: var(--ui-action, #b83514);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  transform: translateX(3px);
+}
+
+.tm-cmd-item[hidden] { display: none; }
+
+/* ==========================================================================
+   32. Mechanical Index-Tab Breadcrumb Trail (.tm-crumb-trail)
+   ========================================================================== */
+.tm-crumb-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem;
+  width: 100%;
+}
+
+.tm-crumb-btn {
+  appearance: none;
+  padding: 0.36rem 0.62rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.76rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ui-line, #9da8b3);
+  transition: transform 110ms var(--tm-ease-out), opacity 150ms ease, background-color 150ms ease;
+}
+
+.tm-crumb-btn:active { transform: translateY(2px); }
+.tm-crumb-btn:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+.tm-crumb-btn[aria-current="page"] {
+  background: var(--ui-action, #134b70);
+  border-color: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+}
+.tm-crumb-btn.is-trimmed { opacity: 0.38; text-decoration: line-through; }
+.tm-crumb-sep { font-family: var(--ui-mono, monospace); font-size: 0.74rem; color: var(--ui-muted, #55606b); }
+
+/* ==========================================================================
+   33. Draggable Knurled-Divider Workbench Split Pane (.tm-split-pane)
+   ========================================================================== */
+.tm-split-pane {
+  display: flex;
+  width: 100%;
+  min-height: 6.4rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #303942);
+  background: var(--ui-surface, #ffffff);
+  overflow: hidden;
+  user-select: none;
+}
+
+.tm-split-left,
+.tm-split-right {
+  padding: 0.65rem 0.78rem;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.74rem;
+  color: var(--ui-ink, #181d23);
+  overflow: hidden;
+  display: grid;
+  align-content: space-between;
+  gap: 0.3rem;
+}
+
+.tm-split-left { flex: 0 0 46%; background: var(--ui-surface-subtle, #e9eef2); }
+.tm-split-right { flex: 1 1 auto; }
+
+.tm-split-rail {
+  appearance: none;
+  flex: 0 0 12px;
+  border: 0;
+  border-inline: 1px solid var(--ui-line-strong, #303942);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 4px, rgba(0, 0, 0, 0.28) 4px 5px) center / 60% 42% no-repeat,
+    linear-gradient(90deg, #dce2e8 0%, #b5c0ca 100%);
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.tm-split-rail:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: -2px; }
+
+/* ==========================================================================
+   34. Physical Paper-Feed Slot File Dropzone (.tm-file-drop)
+   ========================================================================== */
+.tm-file-drop {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px dashed var(--ui-line-strong, #38434e);
+  background: var(--ui-surface, #ffffff);
+  transition: border-color 150ms ease, background-color 150ms ease, transform 140ms var(--tm-ease-out);
+}
+
+.tm-file-drop.is-dragover {
+  border-style: solid;
+  border-color: var(--ui-action, #b83514);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  transform: scale(0.99);
+}
+
+.tm-file-slot {
+  height: 0.55rem;
+  border-radius: 3px;
+  background: #14191e;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.75);
+}
+
+.tm-file-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.75rem;
+  color: var(--ui-ink-secondary, #343e48);
+}
+
+.tm-file-receipt {
+  padding: 0.35rem 0.55rem;
+  border-radius: 3px;
+  border-left: 3px solid var(--ui-ok-dot, #14804a);
+  background: var(--ui-surface-subtle, #e8edf1);
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.73rem;
+  color: var(--ui-ink, #181d23);
+  transition: transform 190ms var(--tm-ease-out), opacity 160ms ease;
+}
+
+.tm-file-receipt.is-feeding { transform: translateY(-6px); opacity: 0.45; }
+
+/* ==========================================================================
+   35. 10-Cell Segmented Batch Progress Strip (.tm-progress-strip)
+   ========================================================================== */
+.tm-progress-strip {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9da8b3);
+}
+
+.tm-prog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.75rem;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-prog-cells {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  height: 1.05rem;
+}
+
+.tm-prog-cell {
+  border-radius: 2px;
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  transition: background-color 140ms ease, transform 160ms var(--tm-ease-out), border-color 140ms ease;
+}
+
+.tm-prog-cell.is-done {
+  background: var(--ui-action, #134b70);
+  border-color: var(--ui-action, #134b70);
+}
+
+.tm-prog-cell.is-current {
+  background: var(--ui-ok-dot, #14804a);
+  border-color: #0e5a34;
+  transform: scaleY(1.16);
+}
+
+/* ==========================================================================
+   36. Slotted Nameplate Filter Chip Rack (.tm-tag-rack)
+   ========================================================================== */
+.tm-tag-rack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  border: 1px solid var(--ui-line, #9da8b3);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.12);
+}
+
+.tm-tag-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.62rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.75rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ui-line, #9da8b3);
+  transition: transform 120ms var(--tm-ease-out), box-shadow 120ms var(--tm-ease-out), background-color 140ms ease, color 140ms ease;
+}
+
+.tm-tag-chip:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+
+.tm-tag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ui-line, #9da8b3);
+}
+
+.tm-tag-chip[aria-pressed="true"] {
+  background: var(--ui-action, #134b70);
+  border-color: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--ui-line, #9da8b3);
+}
+
+.tm-tag-chip[aria-pressed="true"] .tm-tag-dot {
+  background: #ffffff;
+}
+
+/* ==========================================================================
+   37. Distance-Magnified Fisheye Tool Dock (.tm-dock)
+   ========================================================================== */
+.tm-dock {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.48rem;
+  padding: 0.52rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--ui-surface, #ffffff);
+  border: 1.5px solid var(--ui-line-strong, #303942);
+  box-shadow: 0 3px 0 var(--ui-line, #9da8b3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.tm-dock-item {
+  appearance: none;
+  position: relative;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 5px;
+  border: 1.5px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  font: 800 0.72rem/1 var(--ui-mono, monospace);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transform-origin: bottom center;
+  transition: transform 120ms var(--tm-ease-out), border-color 140ms ease, background-color 140ms ease;
+  will-change: transform;
+}
+
+.tm-dock-item:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+.tm-dock-item[aria-current="true"] {
+  background: var(--ui-action, #134b70);
+  border-color: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+}
+
+.tm-dock-tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.16rem 0.42rem;
+  border-radius: 3px;
+  background: #161d22;
+  color: #f0f4f7;
+  font: 700 0.65rem/1.2 var(--ui-mono, monospace);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 130ms ease, transform 130ms var(--tm-ease-out);
+}
+
+.tm-dock-item:hover .tm-dock-tip,
+.tm-dock-item:focus-visible .tm-dock-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0px);
+}
+
+/* ==========================================================================
+   38. Spring-Damped Magnetic Actuator (.tm-magnetic)
+   ========================================================================== */
+.tm-magnetic {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.58rem 1.05rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #232b33);
+  background: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  font: 700 0.82rem/1.2 var(--ui-font, sans-serif);
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+  will-change: transform;
+}
+
+.tm-magnetic:focus-visible { outline: 2px solid var(--ui-ink, #181d23); outline-offset: 3px; }
+.tm-magnetic:active { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3); }
+
+/* ==========================================================================
+   39. Dynamic Expanding Status Island (.tm-morph-bar)
+   ========================================================================== */
+.tm-morph-bar {
+  display: grid;
+  width: 100%;
+  max-width: 24rem;
+  border-radius: var(--ui-radius-sm, 6px);
+  background: var(--ui-lcd-bg, #151c22);
+  color: var(--ui-lcd-ink, #e2f1e8);
+  border: 1.5px solid var(--ui-line-strong, #38434e);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+  transition: max-width 240ms var(--tm-ease-out);
+}
+
+.tm-morph-head {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.52rem 0.78rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 700 0.76rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+
+.tm-morph-head:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: -2px; }
+
+.tm-morph-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #20a862;
+  display: inline-block;
+  margin-right: 0.4rem;
+}
+
+.tm-morph-bar.is-expanded .tm-morph-dot { background: #e5a43a; }
+
+.tm-morph-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--tm-ease-out);
+}
+
+.tm-morph-bar.is-expanded .tm-morph-body { grid-template-rows: 1fr; }
+.tm-morph-inner { overflow: hidden; }
+.tm-morph-content {
+  padding: 0.5rem 0.78rem 0.68rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  font: 600 0.73rem/1.4 var(--ui-mono, monospace);
+  color: var(--ui-lcd-muted, #9fb4aa);
+}
+
+/* ==========================================================================
+   40. FLIP-Animated Reorderable Priority Queue (.tm-reorder-list)
+   ========================================================================== */
+.tm-reorder-list {
+  display: grid;
+  gap: 0.38rem;
+  width: 100%;
+}
+
+.tm-reorder-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 600 0.78rem/1.3 var(--ui-mono, monospace);
+  box-shadow: 0 2px 0 var(--ui-line, #b5c0ca);
+  will-change: transform;
+}
+
+.tm-reorder-grip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tm-reorder-rank {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 3px;
+  background: var(--ui-surface-subtle, #dde3e9);
+  border: 1px solid var(--ui-line, #9da8b3);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.tm-reorder-btns { display: inline-flex; gap: 0.25rem; }
+.tm-reorder-move {
+  appearance: none;
+  border: 1px solid var(--ui-line, #9da8b3);
+  border-radius: 3px;
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  padding: 0.18rem 0.42rem;
+  font: 700 0.7rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+.tm-reorder-move:active { transform: scale(0.92); }
+.tm-reorder-move:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 1px; }
+
+/* ==========================================================================
+   41. 3D Metallic Specular Tilt Nameplate (.tm-tilt-plate)
+   ========================================================================== */
+.tm-tilt-plate {
+  position: relative;
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--ui-radius-sm, 6px);
+  border: 1.5px solid var(--ui-line-strong, #2e3740);
+  background: linear-gradient(135deg, var(--ui-surface, #ffffff) 0%, var(--ui-surface-subtle, #dfe5eb) 100%);
+  color: var(--ui-ink, #181d23);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 200ms var(--tm-ease-out);
+  will-change: transform;
+}
+
+.tm-tilt-plate.is-tilting { transition-duration: 45ms; }
+
+.tm-tilt-sheen {
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.42) 50%, transparent 62%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+  will-change: transform, opacity;
+}
+
+.tm-tilt-plate.is-tilting .tm-tilt-sheen { opacity: 0.85; }
+
+.tm-tilt-meta {
+  position: relative;
+  display: grid;
+  gap: 0.28rem;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.76rem;
+}
+
+/* ==========================================================================
+   42. Polar-Coordinate Radial Pie Quick-Action Menu (.tm-radial-dial)
+   ========================================================================== */
+.tm-radial-dial {
+  position: relative;
+  width: 11.2rem;
+  height: 11.2rem;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.tm-radial-hub {
+  appearance: none;
+  position: relative;
+  z-index: 3;
+  width: 3.3rem;
+  height: 3.3rem;
+  border-radius: 50%;
+  border: 2px solid var(--ui-line-strong, #242c35);
+  background: var(--ui-action, #b83514);
+  color: var(--ui-action-ink, #ffffff);
+  font: 800 0.76rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 180ms var(--tm-ease-out);
+}
+
+.tm-radial-dial.is-open .tm-radial-hub { transform: rotate(45deg); }
+.tm-radial-hub:focus-visible { outline: 2px solid var(--ui-ink, #181d23); outline-offset: 2px; }
+
+.tm-radial-opt {
+  appearance: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.65rem;
+  height: 2.65rem;
+  margin: -1.325rem 0 0 -1.325rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--ui-line-strong, #303942);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.68rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0px, 0px) scale(0.5);
+  transition: transform 220ms var(--tm-ease-out), opacity 170ms ease, background-color 140ms ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+
+.tm-radial-dial.is-open .tm-radial-opt {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(var(--tm-rx, 0px), var(--tm-ry, 0px)) scale(1);
+}
+
+.tm-radial-opt:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+
+/* ==========================================================================
+   43. Teleprinter Monospace Text Scramble (.tm-scramble)
+   ========================================================================== */
+.tm-scramble {
+  display: inline-block;
+  padding: 0.42rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  border: 1px solid var(--ui-line, #52606d);
+  font: 700 0.92rem/1.2 var(--ui-mono, monospace);
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   44. Dual-State SVG Line-Morph Action Button (.tm-icon-morph)
+   ========================================================================== */
+.tm-icon-morph {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #303942);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.78rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ui-line, #9da8b3);
+  transition: transform 110ms var(--tm-ease-out), border-color 150ms ease;
+}
+
+.tm-icon-morph:active { transform: translateY(2px); }
+.tm-icon-morph:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 2px; }
+
+.tm-morph-svg { width: 1.15rem; height: 1.15rem; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.tm-morph-svg line { transform-box: fill-box; transform-origin: center; transition: transform 200ms var(--tm-ease-out), opacity 160ms ease; }
+.tm-icon-morph[aria-pressed="true"] .tm-m-top { transform: translateY(5px) rotate(45deg); }
+.tm-icon-morph[aria-pressed="true"] .tm-m-mid { opacity: 0; transform: scaleX(0.2); }
+.tm-icon-morph[aria-pressed="true"] .tm-m-bot { transform: translateY(-5px) rotate(-45deg); }
+
+/* ==========================================================================
+   45. Smart Edge-Mask Horizontal Scroll Strip (.tm-scroll-fade)
+   ========================================================================== */
+.tm-scroll-fade {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.tm-scroll-rail {
+  display: flex;
+  gap: 0.42rem;
+  overflow-x: auto;
+  padding: 0.35rem 0.2rem;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+.tm-scroll-rail::-webkit-scrollbar { display: none; }
+
+.tm-scroll-fade.has-right .tm-scroll-rail {
+  -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+}
+.tm-scroll-fade.has-left .tm-scroll-rail {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 16%);
+}
+.tm-scroll-fade.has-left.has-right .tm-scroll-rail {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+
+.tm-scroll-pill {
+  flex: 0 0 auto;
+  padding: 0.36rem 0.65rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.74rem/1.2 var(--ui-mono, monospace);
+  white-space: nowrap;
+}
+
+.tm-scroll-nav {
+  appearance: none;
+  width: 1.65rem;
+  height: 1.85rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  font: 800 0.75rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+.tm-scroll-nav:disabled { opacity: 0.35; cursor: default; }
+
+/* ==========================================================================
+   46. FLIP-Animated Sortable Data Ledger Table (.tm-sort-table)
+   ========================================================================== */
+.tm-sort-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.75rem;
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9da8b3);
+}
+
+.tm-sort-table th,
+.tm-sort-table td {
+  padding: 0.42rem 0.55rem;
+  border-bottom: 1px solid var(--ui-line, #cbd3db);
+  text-align: left;
+}
+
+.tm-sort-table th {
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-sort-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 800 0.73rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+  padding: 0;
+}
+
+.tm-sort-table tbody tr { will-change: transform; }
+
+/* ==========================================================================
+   47. Draggable & Edge-Resizable Schedule Bar (.tm-gantt-scrub)
+   ========================================================================== */
+.tm-gantt-scrub {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9da8b3);
+  user-select: none;
+  touch-action: none;
+}
+
+.tm-gantt-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.74rem;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-gantt-track {
+  position: relative;
+  height: 2.15rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line, #9da8b3);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(128, 128, 128, 0.22) calc(10% - 1px) 10%),
+    var(--ui-surface-subtle, #e9eef2);
+}
+
+.tm-gantt-bar {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 20%;
+  width: 40%;
+  border-radius: 3px;
+  background: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: grab;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.24);
+}
+
+.tm-gantt-bar:active { cursor: grabbing; }
+
+.tm-gantt-edge {
+  width: 10px;
+  height: 100%;
+  cursor: ew-resize;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.tm-gantt-bar-label {
+  font: 700 0.7rem/1 var(--ui-mono, monospace);
+  pointer-events: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   48. Guided-Line Collapsible Equipment Tree (.tm-tree-view)
+   ========================================================================== */
+.tm-tree-view {
+  display: grid;
+  gap: 0.22rem;
+  width: 100%;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.76rem;
+}
+
+.tm-tree-node { display: grid; }
+
+.tm-tree-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.34rem 0.5rem;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ui-ink, #181d23);
+  font: 700 0.76rem/1.3 var(--ui-mono, monospace);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tm-tree-btn:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: -1px; }
+
+.tm-tree-caret {
+  display: inline-block;
+  width: 0.75rem;
+  transition: transform 170ms var(--tm-ease-out);
+}
+
+.tm-tree-node.is-open > .tm-tree-btn .tm-tree-caret { transform: rotate(90deg); }
+
+.tm-tree-branch {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 210ms var(--tm-ease-out);
+}
+
+.tm-tree-node.is-open > .tm-tree-branch { grid-template-rows: 1fr; }
+.tm-tree-inner { overflow: hidden; }
+
+.tm-tree-children {
+  margin-left: 0.85rem;
+  padding-left: 0.75rem;
+  border-left: 1.5px solid var(--ui-line, #9da8b3);
+  display: grid;
+  gap: 0.18rem;
+  padding-top: 0.14rem;
+}
+
+.tm-tree-leaf {
+  position: relative;
+  padding: 0.24rem 0.42rem;
+  color: var(--ui-ink-secondary, #343e48);
+}
+
+.tm-tree-leaf::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 50%;
+  width: 0.55rem;
+  height: 1.5px;
+  background: var(--ui-line, #9da8b3);
+}
+
+/* ==========================================================================
+   49. Animated SVG Topology Signal-Flow Diagram (.tm-flow-beam)
+   ========================================================================== */
+.tm-flow-beam {
+  position: relative;
+  width: 100%;
+  padding: 0.72rem 0.8rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #e2f1e8);
+  border: 1px solid var(--ui-line, #52606d);
+}
+
+.tm-flow-svg {
+  width: 100%;
+  height: 5.4rem;
+  display: block;
+}
+
+.tm-flow-pipe {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 2.5;
+}
+
+.tm-flow-pulse {
+  fill: none;
+  stroke: #4ad295;
+  stroke-width: 2.5;
+  stroke-dasharray: 14 26;
+  stroke-linecap: round;
+  animation: tm-beam-flow 1.3s linear infinite;
+}
+
+.tm-flow-beam.is-halted .tm-flow-pulse {
+  stroke: #cc3624;
+  animation-play-state: paused;
+}
+
+@keyframes tm-beam-flow {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+
+.tm-flow-nodes {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.tm-flow-node {
+  appearance: none;
+  padding: 0.28rem 0.55rem;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font: 700 0.7rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+
+.tm-flow-node.is-fault {
+  background: #b82b1d;
+  border-color: #f06543;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   50. Dual-Ring Spring-Damped Circular KPI Gauge (.tm-ring-gauge)
+   ========================================================================== */
+.tm-ring-gauge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9da8b3);
+}
+
+.tm-ring-dial {
+  position: relative;
+  width: 4.5rem;
+  height: 4.5rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.tm-ring-dial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.tm-ring-bg { fill: none; stroke: var(--ui-surface-subtle, #dde4ea); stroke-width: 6; }
+.tm-ring-fg { fill: none; stroke: var(--ui-action, #134b70); stroke-width: 6; stroke-linecap: round; }
+.tm-ring-gauge.is-low .tm-ring-fg { stroke: #cc3624; }
+.tm-ring-num { font: 800 0.92rem/1 var(--ui-mono, monospace); color: var(--ui-ink, #181d23); }
+
+/* ==========================================================================
+   51. 28-Cell Interactive Shift/Calendar Anomaly Heatmap (.tm-heatmap)
+   ========================================================================== */
+.tm-heatmap {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9da8b3);
+}
+
+.tm-hm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.73rem;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-hm-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.tm-hm-cell {
+  appearance: none;
+  height: 1.3rem;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  transition: transform 110ms var(--tm-ease-out), border-color 120ms ease;
+}
+
+.tm-hm-cell[data-lvl="0"] { background: #e8edf1; }
+.tm-hm-cell[data-lvl="1"] { background: #c5dfd0; }
+.tm-hm-cell[data-lvl="2"] { background: #77b892; }
+.tm-hm-cell[data-lvl="3"] { background: #d98c1c; }
+.tm-hm-cell[data-lvl="4"] { background: #b82b1d; }
+.tm-hm-cell.is-selected { transform: scale(1.12); border: 2px solid var(--ui-ink, #181d23); }
+
+/* ==========================================================================
+   52. Focus-Dimming Interactive GPU ScaleY Bar Chart (.tm-bar-chart)
+   ========================================================================== */
+.tm-bar-chart {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9da8b3);
+}
+
+.tm-bars {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: end;
+  gap: 0.45rem;
+  height: 5.8rem;
+  padding-top: 0.5rem;
+  border-bottom: 1.5px solid var(--ui-line-strong, #38434e);
+}
+
+.tm-bar-col {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  align-items: end;
+  gap: 0.25rem;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.tm-bars.has-focus .tm-bar-col:not(.is-focused) { opacity: 0.36; }
+
+.tm-bar-stick {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px 3px 0 0;
+  background: var(--ui-action, #134b70);
+  transform-origin: bottom center;
+  transition: transform 280ms var(--tm-ease-out), background-color 150ms ease;
+  will-change: transform;
+}
+
+.tm-bar-col.is-focused .tm-bar-stick { background: #b83514; }
+.tm-bar-lbl { text-align: center; font: 700 0.68rem/1 var(--ui-mono, monospace); color: var(--ui-muted, #55606b); }
+
+/* ==========================================================================
+   53. Version/Permission Diff Ledger (.tm-diff-ledger)
+   ========================================================================== */
+.tm-diff-ledger {
+  display: grid;
+  width: 100%;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.73rem;
+  overflow: hidden;
+}
+
+.tm-diff-line {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.4rem;
+  padding: 0.32rem 0.6rem;
+  border-bottom: 1px solid var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink-secondary, #343e48);
+}
+
+.tm-diff-line[data-diff="add"] { background: #e3f5ea; color: #0f5132; font-weight: 700; }
+.tm-diff-line[data-diff="del"] { background: #fde9e7; color: #8c1d18; font-weight: 700; }
+.tm-diff-ledger.only-changed .tm-diff-line[data-diff="same"] { display: none; }
+
+/* ==========================================================================
+   54. Interactive Floorplan Coordinate Pin Board (.tm-pin-map)
+   ========================================================================== */
+.tm-pin-map {
+  position: relative;
+  width: 100%;
+  height: 7.4rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #303942);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 23px, rgba(128, 128, 128, 0.14) 23px 24px),
+    repeating-linear-gradient(180deg, transparent 0 23px, rgba(128, 128, 128, 0.14) 23px 24px),
+    var(--ui-surface, #ffffff);
+  overflow: hidden;
+}
+
+.tm-map-pin {
+  appearance: none;
+  position: absolute;
+  width: 1.45rem;
+  height: 1.45rem;
+  margin: -0.725rem 0 0 -0.725rem;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #134b70;
+  color: #ffffff;
+  font: 800 0.66rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 140ms var(--tm-ease-out);
+}
+
+.tm-map-pin[data-warn="true"] { background: #b82b1d; }
+.tm-map-pin.is-active { transform: scale(1.24); }
+
+.tm-map-card {
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0.45rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 3px;
+  background: #151c22;
+  color: #e2f1e8;
+  font: 600 0.72rem/1.3 var(--ui-mono, monospace);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   55. Line-by-Line Selfcheck Diagnostic Terminal (.tm-terminal)
+   ========================================================================== */
+.tm-terminal {
+  width: 100%;
+  padding: 0.68rem 0.82rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: #12181d;
+  color: #dcebe3;
+  border: 1.5px solid #35414d;
+  font: 600 0.73rem/1.5 var(--ui-mono, monospace);
+  min-height: 6.4rem;
+  display: grid;
+  align-content: start;
+  gap: 0.16rem;
+}
+
+.tm-term-line {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 160ms ease, transform 160ms var(--tm-ease-out);
+}
+
+.tm-term-line.is-shown { opacity: 1; transform: translateY(0px); }
+.tm-term-ok { color: #4ad295; font-weight: 800; }
+.tm-term-warn { color: #e8a838; font-weight: 800; }
+
+/* ==========================================================================
+   56. Click-to-Edit Inline Table/Note Cell (.tm-inline-edit)
+   ========================================================================== */
+.tm-inline-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.62rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px dashed var(--ui-line-strong, #55606b);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 600 0.8rem/1.3 var(--ui-mono, monospace);
+  cursor: text;
+  transition: border-color 140ms ease, background-color 180ms ease;
+}
+
+.tm-inline-edit.is-saved {
+  border-style: solid;
+  border-color: var(--ui-ok-dot, #14804a);
+  background: #e3f5ea;
+  color: #0f5132;
+}
+
+.tm-inline-input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  min-width: 11rem;
+}
+
+/* ==========================================================================
+   57. 6-Cell Auto-Advance Segmented Code Input (.tm-otp-cells)
+   ========================================================================== */
+.tm-otp-cells {
+  display: inline-flex;
+  gap: 0.36rem;
+}
+
+.tm-otp-box {
+  width: 2.1rem;
+  height: 2.45rem;
+  border-radius: 4px;
+  border: 1.5px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  text-align: center;
+  font: 800 1.05rem/1 var(--ui-mono, monospace);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.12);
+  transition: border-color 120ms ease, transform 110ms var(--tm-ease-out);
+}
+
+.tm-otp-box:focus {
+  outline: 2px solid var(--ui-action, #b83514);
+  outline-offset: 1px;
+  transform: translateY(-1px);
+}
+
+.tm-otp-cells.is-complete .tm-otp-box {
+  border-color: var(--ui-ok-dot, #14804a);
+}
+
+/* ==========================================================================
+   58. Precision SLA Countdown Timer (.tm-countdown)
+   ========================================================================== */
+.tm-countdown {
+  display: grid;
+  gap: 0.42rem;
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  border: 1px solid var(--ui-line, #52606d);
+}
+
+.tm-cd-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-cd-time { font-size: 1.3rem; font-weight: 800; }
+.tm-countdown.is-urgent .tm-cd-time { color: #f26450; }
+.tm-cd-track { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.tm-cd-fill { height: 100%; width: 100%; background: #4ad295; transform-origin: left center; transition: transform 250ms linear, background-color 160ms ease; }
+.tm-countdown.is-urgent .tm-cd-fill { background: #cc3624; }
+
+/* ==========================================================================
+   59. Optimistic Delete Undo Bar with Timer Rail (.tm-undo-bar)
+   ========================================================================== */
+.tm-undo-bar {
+  position: relative;
+  width: 100%;
+  border-radius: var(--ui-radius-sm, 5px);
+  background: #161d22;
+  color: #edf4f0;
+  border: 1.5px solid #35414d;
+  overflow: hidden;
+  transition: opacity 180ms ease, transform 180ms var(--tm-ease-out);
+}
+
+.tm-undo-bar.is-idle { opacity: 0.55; }
+.tm-undo-inner { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; padding: 0.52rem 0.78rem; font: 600 0.77rem/1.3 var(--ui-mono, monospace); }
+.tm-undo-rail { height: 4px; width: 100%; background: #e8a838; transform-origin: left center; transform: scaleX(0); }
+.tm-undo-bar.is-active .tm-undo-rail { transform: scaleX(1); transition: transform var(--tm-undo-ms, 4000ms) linear; }
+
+/* ==========================================================================
+   60. Pause-on-Hover Control-Room Telemetry Marquee (.tm-ticker-strip)
+   ========================================================================== */
+.tm-ticker-strip {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--ui-radius-sm, 4px);
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  border: 1px solid var(--ui-line, #52606d);
+  padding: 0.45rem 0;
+}
+
+.tm-ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 1.4rem;
+  font: 700 0.75rem/1.2 var(--ui-mono, monospace);
+  animation: tm-marquee 18s linear infinite;
+}
+
+.tm-ticker-strip:hover .tm-ticker-track,
+.tm-ticker-strip.is-paused .tm-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes tm-marquee {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   61. Stacked Physical Work-Order Card Deck (.tm-card-deck)
+   ========================================================================== */
+.tm-card-deck {
+  position: relative;
+  width: 100%;
+  min-height: 118px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tm-deck-card {
+  position: absolute;
+  inset: 0 0 auto 0;
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  box-shadow: 0 3px 0 var(--ui-line, #9da8b3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform-origin: 50% 100%;
+  transition: transform 260ms var(--tm-ease-out), opacity 220ms ease;
+}
+
+.tm-deck-card[data-pos="0"] {
+  z-index: 3;
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.tm-deck-card[data-pos="1"] {
+  z-index: 2;
+  transform: translateY(10px) scale(0.96);
+  opacity: 0.86;
+}
+
+.tm-deck-card[data-pos="2"] {
+  z-index: 1;
+  transform: translateY(20px) scale(0.92);
+  opacity: 0.68;
+}
+
+.tm-deck-card.is-flicking {
+  transform: translateX(26px) translateY(-6px) rotate(3deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tm-deck-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font: 700 0.7rem/1.2 var(--ui-mono, monospace);
+  color: var(--ui-muted, #52606d);
+  margin-bottom: 0.32rem;
+}
+
+.tm-deck-title {
+  margin: 0;
+  font: 700 0.86rem/1.3 var(--ui-font, sans-serif);
+}
+
+.tm-deck-sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.76rem;
+  color: var(--ui-ink-secondary, #3e4c59);
+}
+
+/* ==========================================================================
+   62. Precision 2.4x Optical Loupe Magnifier Viewport (.tm-loupe-zoom)
+   ========================================================================== */
+.tm-loupe-zoom {
+  position: relative;
+  width: 100%;
+  height: 126px;
+  overflow: hidden;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.tm-loupe-zoom:focus-visible {
+  outline: 2px solid var(--ui-action, #b83514);
+  outline-offset: 2px;
+}
+
+.tm-loupe-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tm-loupe-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 78px;
+  height: 78px;
+  margin: -39px 0 0 -39px;
+  border-radius: 50%;
+  border: 2px solid var(--ui-action, #b83514);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  background: var(--ui-lcd-bg, #151c20);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(50%, 50%, 0) scale(0.86);
+  transition: opacity 160ms ease, transform 160ms var(--tm-ease-out);
+}
+
+.tm-loupe-zoom.is-active .tm-loupe-lens {
+  opacity: 1;
+}
+
+.tm-loupe-magnified {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.tm-loupe-crosshair {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tm-loupe-crosshair::before,
+.tm-loupe-crosshair::after {
+  content: "";
+  position: absolute;
+  background: rgba(184, 53, 20, 0.55);
+}
+
+.tm-loupe-crosshair::before {
+  left: 50%;
+  top: 12%;
+  bottom: 12%;
+  width: 1px;
+}
+
+.tm-loupe-crosshair::after {
+  top: 50%;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+}
+
+.tm-loupe-hud {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 0.14rem 0.42rem;
+  border-radius: 3px;
+  background: rgba(21, 28, 32, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font: 700 0.66rem/1.2 var(--ui-mono, monospace);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   63. Line-Numbered SQL / Config Box with Line Pin & LED Copy (.tm-code-block)
+   ========================================================================== */
+.tm-code-block {
+  width: 100%;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  overflow: hidden;
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.36rem 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.tm-code-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.2rem 0.48rem;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font: 700 0.68rem/1.1 var(--ui-mono, monospace);
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.tm-code-copy:active {
+  transform: translateY(1px);
+}
+
+.tm-code-copy.is-copied {
+  border-color: #2f9e66;
+  background: rgba(47, 158, 102, 0.22);
+}
+
+.tm-code-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ui-lcd-muted, #87a09a);
+  transition: background-color 140ms ease;
+}
+
+.tm-code-copy.is-copied .tm-code-led {
+  background: #38c172;
+}
+
+.tm-code-body {
+  padding: 0.35rem 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.tm-code-line {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.12rem 0.6rem;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.tm-code-line.is-pinned {
+  background: rgba(184, 53, 20, 0.22);
+  border-left-color: var(--ui-action, #b83514);
+}
+
+.tm-code-ln {
+  color: var(--ui-lcd-muted, #87a09a);
+  text-align: right;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-code-txt {
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   64. Compact 3-Lane FLIP-Animated Workflow Transfer Board (.tm-kanban-mini)
+   ========================================================================== */
+.tm-kanban-mini {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.tm-kb-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+  padding: 0.42rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  min-height: 112px;
+}
+
+.tm-kb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 0.68rem/1.2 var(--ui-mono, monospace);
+  color: var(--ui-muted, #52606d);
+  padding-bottom: 0.22rem;
+  border-bottom: 1px solid var(--ui-line, #c8d0d8);
+}
+
+.tm-kb-count {
+  font-variant-numeric: tabular-nums;
+  padding: 0.05rem 0.3rem;
+  border-radius: 3px;
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  border: 1px solid var(--ui-line, #c8d0d8);
+}
+
+.tm-kb-list {
+  display: grid;
+  gap: 0.34rem;
+}
+
+.tm-kb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.26rem;
+  padding: 0.36rem 0.42rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  box-shadow: 0 2px 0 var(--ui-line, #9da8b3);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.tm-kb-acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.22rem;
+}
+
+.tm-kb-move {
+  padding: 0.1rem 0.34rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.68rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+  transition: transform 110ms ease, background-color 140ms ease;
+}
+
+.tm-kb-move:active {
+  transform: translateY(1px);
+}
+
+.tm-kb-move:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+/* ==========================================================================
+   65. Mechanical 14-Day Range Picker Calendar Grid (.tm-mini-cal)
+   ========================================================================== */
+.tm-mini-cal {
+  width: 100%;
+  display: grid;
+  gap: 0.42rem;
+}
+
+.tm-cal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 0.72rem/1.2 var(--ui-mono, monospace);
+  color: var(--ui-muted, #52606d);
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-cal-readout {
+  padding: 0.14rem 0.42rem;
+  border-radius: 3px;
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+}
+
+.tm-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.28rem;
+}
+
+.tm-cal-day {
+  padding: 0.32rem 0.15rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.72rem/1.1 var(--ui-mono, monospace);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ui-line, #9da8b3);
+  transition: transform 110ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.tm-cal-day:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ui-line, #9da8b3);
+}
+
+.tm-cal-day.is-in-range {
+  background: var(--ui-surface-subtle, #dce4ec);
+  border-color: var(--ui-action, #134b70);
+}
+
+.tm-cal-day.is-edge {
+  background: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  border-color: var(--ui-action, #134b70);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+   66. Live 3D Mechanical Keycap Shortcut HUD (.tm-kbd-hud)
+   ========================================================================== */
+.tm-kbd-hud {
+  width: 100%;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tm-kbd-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+  align-items: center;
+}
+
+.tm-kbd-cap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.34rem 0.58rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  box-shadow: 0 3px 0 var(--ui-line-strong, #2a323b), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  font: 700 0.72rem/1.1 var(--ui-mono, monospace);
+  cursor: pointer;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+.tm-kbd-cap kbd {
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font: 700 0.68rem/1 var(--ui-mono, monospace);
+}
+
+.tm-kbd-cap.is-pressed,
+.tm-kbd-cap:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--ui-line-strong, #2a323b);
+  background: var(--ui-action, #b83514);
+  color: var(--ui-action-ink, #ffffff);
+}
+
+.tm-kbd-readout {
+  padding: 0.32rem 0.55rem;
+  border-radius: 3px;
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font: 700 0.72rem/1.25 var(--ui-mono, monospace);
+}
+
+/* ==========================================================================
+   67. Staggered Per-Character Vertical Slot-Roll Button (.tm-letter-swap)
+   ========================================================================== */
+.tm-letter-swap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.52rem 0.92rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  font: 700 0.82rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+  transition: transform 110ms ease, box-shadow 110ms ease;
+}
+
+.tm-letter-swap:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.32);
+}
+
+.tm-ls-track {
+  display: inline-flex;
+  align-items: center;
+}
+
+.tm-ls-char {
+  position: relative;
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  line-height: 1.2em;
+}
+
+.tm-ls-top,
+.tm-ls-bot {
+  display: block;
+  transition: transform 240ms var(--tm-ease-out);
+  transition-delay: var(--tm-d, 0ms);
+}
+
+.tm-ls-bot {
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+.tm-letter-swap.is-swapped .tm-ls-top,
+.tm-letter-swap:focus-visible .tm-ls-top {
+  transform: translateY(-100%);
+}
+
+.tm-letter-swap.is-swapped .tm-ls-bot,
+.tm-letter-swap:focus-visible .tm-ls-bot {
+  transform: translateY(-100%);
+}
+
+/* ==========================================================================
+   68. Direction-Aware Comes-In-Goes-Out Hairline Link Bar (.tm-underline-sweep)
+   ========================================================================== */
+.tm-underline-sweep {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+  width: 100%;
+}
+
+.tm-ul-link {
+  position: relative;
+  display: inline-block;
+  padding: 0.24rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink, #181d23);
+  font: 700 0.82rem/1.3 var(--ui-font, sans-serif);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.tm-ul-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ui-action, #b83514);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 240ms var(--tm-ease-out);
+}
+
+.tm-ul-link[aria-current="true"]::after,
+.tm-ul-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* ==========================================================================
+   69. 8-Glaze WCAG-Safe Industrial Color Swatch Selector (.tm-swatch-bar)
+   ========================================================================== */
+.tm-swatch-bar {
+  width: 100%;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tm-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.34rem;
+}
+
+.tm-swatch-btn {
+  height: 28px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 0 rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+  transition: transform 130ms var(--tm-ease-out), border-color 140ms ease, box-shadow 130ms ease;
+}
+
+.tm-swatch-btn[aria-pressed="true"] {
+  border-color: var(--ui-ink, #181d23);
+  transform: translateY(1px) scale(0.95);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.tm-swatch-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.55rem;
+  border-radius: 3px;
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font: 700 0.72rem/1.2 var(--ui-mono, monospace);
+}
+
+.tm-swatch-chip {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  vertical-align: -2px;
+  margin-right: 0.36rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* ==========================================================================
+   70. 16-Band GPU ScaleY Vibration / Audio Spectrum Monitor (.tm-waveform)
+   ========================================================================== */
+.tm-waveform {
+  width: 100%;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.tm-wf-screen {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  align-items: end;
+  gap: 3px;
+  height: 76px;
+  padding: 0.48rem 0.55rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-lcd-bg, #151c20);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.tm-wf-bar {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px 2px 0 0;
+  background: #2f9e66;
+  transform-origin: bottom center;
+  transform: scaleY(0.2);
+  will-change: transform;
+}
+
+.tm-waveform.is-alert .tm-wf-bar {
+  background: #c93b2b;
+}
+
+.tm-wf-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 0.7rem/1.2 var(--ui-mono, monospace);
+  color: var(--ui-muted, #52606d);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   71. Dual-Bin Inventory / Quota Transfer Card (.tm-currency-flow)
+   ========================================================================== */
+.tm-currency-flow {
+  width: 100%;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tm-cf-lanes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tm-cf-bin {
+  padding: 0.46rem 0.58rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-cf-lbl {
+  display: block;
+  font: 700 0.66rem/1.2 var(--ui-mono, monospace);
+  color: var(--ui-muted, #52606d);
+}
+
+.tm-cf-val {
+  display: block;
+  margin-top: 0.16rem;
+  font: 700 1.02rem/1.1 var(--ui-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-cf-conduit {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ui-line, #c8d0d8);
+  overflow: hidden;
+}
+
+.tm-cf-pulse {
+  position: absolute;
+  inset: 0;
+  background: var(--ui-action, #b83514);
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.tm-currency-flow.is-sending .tm-cf-pulse {
+  opacity: 1;
+  transition: transform 340ms var(--tm-ease-out), opacity 120ms ease;
+  transform: translateX(100%);
+}
+
+.tm-cf-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font: 700 0.72rem/1.2 var(--ui-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   72. Fan-Out Overlapping Monospace Operator Nameplate Stack (.tm-avatar-pile)
+   ========================================================================== */
+.tm-avatar-pile {
+  width: 100%;
+  display: grid;
+  gap: 0.46rem;
+}
+
+.tm-ap-row {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 6px;
+}
+
+.tm-ap-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--ui-surface, #f4f6f8);
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font: 700 0.66rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 200ms var(--tm-ease-out), border-color 140ms ease, background-color 140ms ease;
+}
+
+.tm-ap-badge:first-child {
+  margin-left: 0;
+}
+
+.tm-ap-badge[aria-pressed="true"] {
+  background: var(--ui-action, #b83514);
+  color: var(--ui-action-ink, #ffffff);
+  z-index: 4;
+  transform: translateY(-3px);
+}
+
+.tm-avatar-pile.is-fanned .tm-ap-badge:nth-child(2) { transform: translateX(8px); }
+.tm-avatar-pile.is-fanned .tm-ap-badge:nth-child(3) { transform: translateX(16px); }
+.tm-avatar-pile.is-fanned .tm-ap-badge:nth-child(4) { transform: translateX(24px); }
+.tm-avatar-pile.is-fanned .tm-ap-badge:nth-child(5) { transform: translateX(32px); }
+
+.tm-ap-readout {
+  padding: 0.3rem 0.55rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line, #c8d0d8);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.72rem/1.25 var(--ui-mono, monospace);
+}
+
+/* ==========================================================================
+   73. 3D Tilt-Open Archive Folder (.tm-folder-peek)
+   ========================================================================== */
+.tm-folder-peek {
+  position: relative;
+  width: 124px;
+  height: 92px;
+  margin-top: 18px;
+  perspective: 420px;
+  cursor: pointer;
+  user-select: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.tm-fp-back {
+  position: absolute;
+  inset: 14px 0 0 0;
+  border-radius: 0 5px 5px 5px;
+  background: var(--ui-line-strong, #2a323b);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+}
+
+.tm-fp-back::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -12px;
+  width: 48px;
+  height: 12px;
+  border-radius: 4px 4px 0 0;
+  background: var(--ui-line-strong, #2a323b);
+}
+
+.tm-fp-sheet {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 20px;
+  height: 58px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.62rem/1.2 var(--ui-mono, monospace);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transform-origin: bottom center;
+  transition: transform 280ms var(--tm-ease-out);
+}
+
+.tm-fp-front {
+  position: absolute;
+  inset: 22px 0 0 0;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 3px 0 rgba(0, 0, 0, 0.28);
+  font: 700 0.7rem/1.25 var(--ui-mono, monospace);
+  transform-origin: bottom center;
+  transition: transform 280ms var(--tm-ease-out);
+}
+
+.tm-folder-peek.is-open .tm-fp-front {
+  transform: rotateX(-28deg);
+}
+
+.tm-folder-peek.is-open .tm-fp-sheet[data-sheet="0"] {
+  transform: translate(-10px, -22px) rotate(-7deg);
+}
+
+.tm-folder-peek.is-open .tm-fp-sheet[data-sheet="1"] {
+  transform: translate(0, -28px) rotate(0deg);
+}
+
+.tm-folder-peek.is-open .tm-fp-sheet[data-sheet="2"] {
+  transform: translate(10px, -20px) rotate(7deg);
+}
+
+/* ==========================================================================
+   74. FLIP-Animated Pin-to-Top Priority List (.tm-pin-list)
+   ========================================================================== */
+.tm-pin-list {
+  width: 100%;
+  display: grid;
+  gap: 0.34rem;
+}
+
+.tm-pl-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.38rem 0.55rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.tm-pl-item.is-pinned {
+  border-color: var(--ui-action, #b83514);
+  border-left: 4px solid var(--ui-action, #b83514);
+}
+
+.tm-pl-btn {
+  padding: 0.16rem 0.44rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.66rem/1.1 var(--ui-mono, monospace);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, transform 100ms ease;
+}
+
+.tm-pl-item.is-pinned .tm-pl-btn {
+  background: var(--ui-action, #b83514);
+  color: var(--ui-action-ink, #ffffff);
+  border-color: var(--ui-action, #b83514);
+}
+
+.tm-pl-btn:active { transform: translateY(1px); }
+
+/* ==========================================================================
+   75. Camera EV Compensation Sliding Vernier Ruler (.tm-exposure-ruler)
+   ========================================================================== */
+.tm-exposure-ruler {
+  width: 100%;
+  display: grid;
+  gap: 0.36rem;
+  user-select: none;
+}
+
+.tm-ev-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 0.72rem/1.2 var(--ui-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-ev-val {
+  padding: 0.14rem 0.44rem;
+  border-radius: 3px;
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+}
+
+.tm-ev-window {
+  position: relative;
+  height: 44px;
+  overflow: hidden;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-lcd-bg, #151c20);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.tm-ev-needle {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ui-action, #b83514);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tm-ev-scale {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  padding-bottom: 6px;
+  transform: translateX(-50%);
+  will-change: transform;
+}
+
+.tm-ev-tick {
+  width: 2px;
+  height: 12px;
+  background: var(--ui-lcd-muted, #87a09a);
+  flex: none;
+}
+
+.tm-ev-tick.is-major {
+  height: 22px;
+  background: var(--ui-lcd-ink, #dff2e8);
+}
+
+/* ==========================================================================
+   76. Shared GPU Fluid Hover-Highlight Navigation Rail (.tm-hover-rail)
+   ========================================================================== */
+.tm-hover-rail {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  padding: 0.24rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface-subtle, #e4e9ee);
+}
+
+.tm-hr-pill {
+  position: absolute;
+  left: 0;
+  top: 0.24rem;
+  bottom: 0.24rem;
+  border-radius: 3px;
+  background: var(--ui-surface, #ffffff);
+  border: 1px solid var(--ui-line, #9da8b3);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+  transform-origin: left center;
+  transition: transform 220ms var(--tm-ease-out), opacity 140ms ease;
+}
+
+.tm-hr-item {
+  position: relative;
+  z-index: 1;
+  padding: 0.3rem 0.62rem;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink, #181d23);
+  font: 700 0.74rem/1.2 var(--ui-font, sans-serif);
+  cursor: pointer;
+}
+
+.tm-hr-item[aria-current="true"] {
+  color: var(--ui-action, #b83514);
+}
+
+/* ==========================================================================
+   77. Mechanical Maintenance Duration Preset Selector (.tm-duration-dial)
+   ========================================================================== */
+.tm-duration-dial {
+  width: 100%;
+  display: grid;
+  gap: 0.44rem;
+}
+
+.tm-dur-keys {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.tm-dur-btn {
+  padding: 0.36rem 0.2rem;
+  border-radius: 4px;
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.72rem/1.1 var(--ui-mono, monospace);
+  box-shadow: 0 2px 0 var(--ui-line, #9da8b3);
+  cursor: pointer;
+  transition: transform 110ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.tm-dur-btn[aria-pressed="true"] {
+  background: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  border-color: var(--ui-action, #134b70);
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.tm-dur-readout {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0.55rem;
+  border-radius: 3px;
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font: 700 0.7rem/1.2 var(--ui-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   78. Spring-Damped Over-Drag Elastic Range Slider (.tm-elastic-slider)
+   ========================================================================== */
+.tm-elastic-slider {
+  width: 100%;
+  display: grid;
+  gap: 0.42rem;
+  user-select: none;
+}
+
+.tm-es-head {
+  display: flex;
+  justify-content: space-between;
+  font: 700 0.72rem/1.2 var(--ui-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-es-track {
+  position: relative;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-lcd-bg, #151c20);
+  cursor: ew-resize;
+  touch-action: none;
+  will-change: transform;
+}
+
+.tm-es-fill {
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  right: 3px;
+  border-radius: 2px;
+  background: var(--ui-action, #b83514);
+  transform-origin: left center;
+  transform: scaleX(0.5);
+  pointer-events: none;
+}
+
+.tm-es-thumb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 26px;
+  margin: -13px 0 0 -7px;
+  border-radius: 3px;
+  border: 1.5px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface, #f4f6f8);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   79. 4-Segment Quota / Storage Allocation Capacity Meter (.tm-context-meter)
+   ========================================================================== */
+.tm-context-meter {
+  width: 100%;
+  display: grid;
+  gap: 0.42rem;
+}
+
+.tm-cm-bar {
+  display: flex;
+  height: 16px;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-lcd-bg, #151c20);
+}
+
+.tm-cm-seg {
+  height: 100%;
+  border: 0;
+  padding: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: opacity 150ms ease, transform 150ms var(--tm-ease-out);
+}
+
+.tm-cm-bar:hover .tm-cm-seg:not(:hover) {
+  opacity: 0.48;
+}
+
+.tm-cm-readout {
+  display: flex;
+  justify-content: space-between;
+  font: 700 0.7rem/1.2 var(--ui-mono, monospace);
+  color: var(--ui-muted, #52606d);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   80. Horizontal Expandable Equipment Blade Cards (.tm-accordion-strip)
+   ========================================================================== */
+.tm-accordion-strip {
+  display: flex;
+  gap: 0.36rem;
+  width: 100%;
+  height: 98px;
+}
+
+.tm-as-blade {
+  flex: 1 1 0;
+  min-width: 40px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.48rem 0.54rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  text-align: left;
+  cursor: pointer;
+  transition: flex-grow 260ms var(--tm-ease-out), border-color 160ms ease, background-color 160ms ease;
+}
+
+.tm-as-blade[aria-expanded="true"] {
+  flex-grow: 3.4;
+  border-color: var(--ui-action, #b83514);
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+}
+
+.tm-as-code {
+  font: 700 0.68rem/1 var(--ui-mono, monospace);
+}
+
+.tm-as-detail {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 180ms ease, transform 200ms var(--tm-ease-out);
+  white-space: nowrap;
+}
+
+.tm-as-blade[aria-expanded="true"] .tm-as-detail {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   81. Tri-State Idle / Running / Done Morphing Action Key (.tm-status-btn)
+   ========================================================================== */
+.tm-status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.44rem;
+  padding: 0.48rem 0.88rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+  font: 700 0.78rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 110ms ease, box-shadow 110ms ease;
+}
+
+.tm-status-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.tm-sb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 200ms var(--tm-ease-out);
+}
+
+.tm-status-btn[data-state="running"] {
+  background: #9a6510;
+  color: #ffffff;
+}
+
+.tm-status-btn[data-state="running"] .tm-sb-dot {
+  animation: tm-dot-pulse 650ms ease-in-out infinite alternate;
+}
+
+.tm-status-btn[data-state="done"] {
+  background: #1e5f45;
+  color: #ffffff;
+}
+
+@keyframes tm-dot-pulse {
+  from { transform: scale(0.55); opacity: 0.5; }
+  to { transform: scale(1.25); opacity: 1; }
+}
+
+/* ==========================================================================
+   82. 3x3 Industrial LED Scan-Matrix Activity Indicator (.tm-matrix-pulse)
+   ========================================================================== */
+.tm-matrix-pulse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.46rem 0.68rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font: 700 0.72rem/1.2 var(--ui-mono, monospace);
+}
+
+.tm-mp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 7px);
+  gap: 3px;
+}
+
+.tm-mp-cell {
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
+  background: #38c172;
+  opacity: 0.22;
+  animation: tm-mp-wave 1.1s ease-in-out infinite;
+  animation-delay: var(--tm-mp-d, 0ms);
+}
+
+.tm-matrix-pulse[data-mode="paused"] .tm-mp-cell {
+  animation: none;
+  opacity: 0.28;
+}
+
+.tm-matrix-pulse[data-mode="done"] .tm-mp-cell {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes tm-mp-wave {
+  0%, 100% { opacity: 0.2; transform: scale(0.85); }
+  45% { opacity: 1; transform: scale(1.08); }
+}
+
+/* ==========================================================================
+   83. Directional Vertical-Rolling Delta Counter Badge (.tm-count-badge)
+   ========================================================================== */
+.tm-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.55rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.74rem/1.2 var(--ui-mono, monospace);
+}
+
+.tm-cb-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  height: 1.5rem;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--ui-lcd-bg, #151c20);
+  color: var(--ui-lcd-ink, #dff2e8);
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-count-badge.is-high .tm-cb-slot {
+  background: #9e2018;
+  color: #ffffff;
+}
+
+.tm-cb-num {
+  display: inline-block;
+  transition: transform 180ms var(--tm-ease-out), opacity 160ms ease;
+}
+
+.tm-cb-num.is-up { transform: translateY(-70%); opacity: 0; }
+.tm-cb-num.is-down { transform: translateY(70%); opacity: 0; }
+
+/* ==========================================================================
+   84. Perforated Tear-Off Receipt Confirmation Stub (.tm-ticket-stub)
+   ========================================================================== */
+.tm-ticket-stub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  width: 100%;
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-ts-main,
+.tm-ts-tear {
+  padding: 0.5rem 0.62rem;
+  border: 1px solid var(--ui-line-strong, #2a323b);
+  background: var(--ui-surface, #f4f6f8);
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-ts-main {
+  border-radius: 4px 0 0 4px;
+  border-right: 2px dashed var(--ui-line-strong, #2a323b);
+}
+
+.tm-ts-tear {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  border-left: 0;
+  border-radius: 0 4px 4px 0;
+  background: var(--ui-surface-subtle, #e4e9ee);
+  cursor: pointer;
+  transition: transform 280ms var(--tm-ease-out), opacity 220ms ease, background-color 160ms ease;
+}
+
+.tm-ticket-stub.is-torn .tm-ts-tear {
+  transform: translateX(12px) rotate(3deg);
+  background: #1e5f45;
+  color: #ffffff;
+  border-color: #1e5f45;
+}
+
+.tm-ts-title { font-size: 0.76rem; font-weight: 700; }
+.tm-ts-meta { font-size: 0.66rem; color: var(--ui-muted, #52606d); margin-top: 0.16rem; }
+
+/* ==========================================================================
+   85. 30-Day Service Health Uptime Tracker (.tm-uptime-track)
+   ========================================================================== */
+.tm-uptime-track {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.62rem 0.74rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-ut-head,
+.tm-ut-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-ut-foot { color: var(--ui-muted, #52606d); font-size: 0.68rem; }
+
+.tm-ut-bars {
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  gap: 3px;
+  height: 1.75rem;
+  align-items: stretch;
+}
+
+.tm-ut-bar {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  border-radius: 2px;
+  background: #1d7a4c;
+  cursor: pointer;
+  transition: transform 130ms var(--tm-ease-out), opacity 130ms ease;
+}
+
+.tm-ut-bar[data-state="warn"] { background: #c57a16; }
+.tm-ut-bar[data-state="down"] { background: #b83514; }
+.tm-ut-bar[data-state="maint"] { background: #6b7682; }
+.tm-ut-bar.is-selected { transform: scaleY(1.16); outline: 1.5px solid var(--ui-ink, #181d23); outline-offset: 1px; }
+.tm-ut-bar:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 1px; }
+
+/* ==========================================================================
+   86. Tufte Bullet Target Attainment Chart (.tm-bullet-chart)
+   ========================================================================== */
+.tm-bullet-chart {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.62rem 0.74rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-bc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.74rem;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-bc-track {
+  position: relative;
+  height: 1.4rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: linear-gradient(90deg, #cfd6dd 0 55%, #dfe5eb 55% 82%, #edf1f5 82% 100%);
+  overflow: hidden;
+}
+
+.tm-bc-fill {
+  position: absolute;
+  left: 0;
+  top: 25%;
+  bottom: 25%;
+  width: 100%;
+  background: var(--ui-action, #134b70);
+  transform-origin: left center;
+  transform: scaleX(0.72);
+  transition: transform 280ms var(--tm-ease-out);
+}
+
+.tm-bc-target {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  background: #b83514;
+  left: 85%;
+  transform: translateX(-50%);
+}
+
+.tm-bc-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.64rem;
+  color: var(--ui-muted, #52606d);
+}
+
+/* ==========================================================================
+   87. Stepped Throughput Funnel Bar List (.tm-funnel-steps)
+   ========================================================================== */
+.tm-funnel-steps {
+  display: grid;
+  gap: 0.34rem;
+  width: 100%;
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-fn-row {
+  appearance: none;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.38rem 0.58rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 600 0.72rem/1.2 var(--ui-mono, monospace);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 140ms ease, opacity 150ms ease;
+}
+
+.tm-fn-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: var(--ui-surface-subtle, #dde4ec);
+  border-right: 2px solid var(--ui-action, #134b70);
+  transform-origin: left center;
+  transition: transform 280ms var(--tm-ease-out);
+  z-index: 0;
+}
+
+.tm-fn-label,
+.tm-fn-val { position: relative; z-index: 1; }
+.tm-fn-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tm-funnel-steps.has-focus .tm-fn-row:not(.is-active) { opacity: 0.55; }
+.tm-fn-row.is-active { border-color: var(--ui-action, #134b70); }
+.tm-fn-row:focus-visible { outline: 2px solid var(--ui-action, #b83514); outline-offset: 1px; }
+
+/* ==========================================================================
+   88. ATC Radial Radar Sweep Scope (.tm-radar-sweep)
+   ========================================================================== */
+.tm-radar-sweep {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.62rem 0.74rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line-strong, #303942);
+  background: #0d1613;
+  color: #cbeee0;
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-rd-scope {
+  position: relative;
+  flex: 0 0 6.4rem;
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: 50%;
+  border: 1.5px solid #2b6b4d;
+  background:
+    radial-gradient(circle, transparent 0 31%, rgba(62, 198, 128, 0.25) 31% 32%, transparent 32% 64%, rgba(62, 198, 128, 0.25) 64% 65%, transparent 65%),
+    linear-gradient(0deg, transparent 49.5%, rgba(62, 198, 128, 0.22) 49.5% 50.5%, transparent 50.5%),
+    linear-gradient(90deg, transparent 49.5%, rgba(62, 198, 128, 0.22) 49.5% 50.5%, transparent 50.5%),
+    #08100d;
+  overflow: hidden;
+}
+
+.tm-rd-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(64, 214, 134, 0.42) 0deg, rgba(64, 214, 134, 0.04) 55deg, transparent 62deg);
+  animation: tm-radar-spin 3.2s linear infinite;
+}
+
+.tm-radar-sweep.is-paused .tm-rd-beam { animation-play-state: paused; }
+
+@keyframes tm-radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.tm-rd-blip {
+  appearance: none;
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #08100d;
+  background: #48db8e;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 140ms var(--tm-ease-out), background-color 140ms ease;
+}
+
+.tm-rd-blip[data-alert="true"] { background: #eb6a4d; }
+.tm-rd-blip[aria-pressed="true"] { transform: scale(1.45); border-color: #ffffff; }
+
+.tm-rd-info { display: grid; gap: 0.25rem; font-size: 0.72rem; min-width: 0; }
+.tm-rd-title { font-weight: 700; color: #effcf5; }
+.tm-rd-meta { color: #8ec5ac; font-size: 0.68rem; }
+
+/* ==========================================================================
+   89. Live Clinical Vital-Monitor ECG Strip (.tm-ecg-trace)
+   ========================================================================== */
+.tm-ecg-trace {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.58rem 0.7rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #2c3842);
+  background: #0b1116;
+  color: #d6f5e6;
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-ecg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.74rem;
+}
+
+.tm-ecg-bpm { font-size: 1.05rem; font-weight: 800; color: #3ed98a; font-variant-numeric: tabular-nums; }
+.tm-ecg-trace.is-warn .tm-ecg-bpm { color: #f0b23a; }
+.tm-ecg-trace.is-alert .tm-ecg-bpm { color: #f0654a; }
+
+.tm-ecg-screen {
+  height: 3.1rem;
+  border-radius: 3px;
+  border: 1px solid #1e3139;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 15px, rgba(62, 217, 138, 0.08) 15px 16px),
+    repeating-linear-gradient(0deg, transparent 0 15px, rgba(62, 217, 138, 0.08) 15px 16px),
+    #060a0e;
+  overflow: hidden;
+}
+
+.tm-ecg-svg { width: 100%; height: 100%; display: block; }
+.tm-ecg-line {
+  fill: none;
+  stroke: #3ed98a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: tm-ecg-dash 2.4s linear infinite;
+}
+
+.tm-ecg-trace.is-warn .tm-ecg-line { stroke: #f0b23a; animation-duration: 1.7s; }
+.tm-ecg-trace.is-alert .tm-ecg-line { stroke: #f0654a; animation-duration: 1.15s; }
+.tm-ecg-trace.is-paused .tm-ecg-line { animation-play-state: paused; }
+
+@keyframes tm-ecg-dash {
+  0% { stroke-dashoffset: 280; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* ==========================================================================
+   90. Bi-Directional Delta Comparison Bar (.tm-delta-pill)
+   ========================================================================== */
+.tm-delta-pill {
+  display: grid;
+  gap: 0.42rem;
+  width: 100%;
+  padding: 0.6rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-dp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-dp-badge {
+  padding: 0.14rem 0.42rem;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  background: #e2f2e9;
+  color: #135935;
+}
+
+.tm-delta-pill.is-neg .tm-dp-badge { background: #fbe8e3; color: #9c290d; }
+
+.tm-dp-rail {
+  position: relative;
+  height: 0.85rem;
+  border-radius: 3px;
+  background: var(--ui-surface-subtle, #e4e9ee);
+  border: 1px solid var(--ui-line, #9da8b3);
+  overflow: hidden;
+}
+
+.tm-dp-zero {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ui-line-strong, #2a323b);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.tm-dp-bar {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 50%;
+  left: 50%;
+  background: #1d7a4c;
+  transform-origin: left center;
+  transform: scaleX(0.35);
+  transition: transform 240ms var(--tm-ease-out), background-color 160ms ease;
+}
+
+.tm-delta-pill.is-neg .tm-dp-bar {
+  left: 0;
+  transform-origin: right center;
+  background: #b83514;
+}
+
+/* ==========================================================================
+   91. Mechanical Chronograph Stopwatch (.tm-chrono-watch)
+   ========================================================================== */
+.tm-chrono-watch {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #2c353e);
+  background: #13161a;
+  color: #edf1f5;
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-ch-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.tm-ch-dial {
+  position: relative;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  border: 2px solid #8a96a3;
+  background: radial-gradient(circle, #1e232a 0 65%, #111519 100%);
+  flex-shrink: 0;
+}
+
+.tm-ch-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 2px;
+  height: 1.18rem;
+  margin-left: -1px;
+  background: #d9522b;
+  transform-origin: bottom center;
+  transform: rotate(0deg);
+}
+
+.tm-ch-pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #edf1f5;
+}
+
+.tm-ch-time {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #f3f6f9;
+}
+
+.tm-ch-controls { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+
+.tm-ch-btn {
+  appearance: none;
+  padding: 0.28rem 0.55rem;
+  border-radius: 3px;
+  border: 1px solid #596573;
+  background: #232a32;
+  color: #eef3f7;
+  font: 700 0.7rem/1.1 var(--ui-mono, monospace);
+  cursor: pointer;
+  transition: transform 100ms var(--tm-ease-out), background-color 140ms ease;
+}
+
+.tm-ch-btn:active { transform: translateY(1px); }
+.tm-ch-btn[data-ch="toggle"].is-running { background: #b83514; border-color: #d9522b; }
+
+.tm-ch-laps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  font-size: 0.66rem;
+  color: #9fb0c0;
+}
+
+.tm-ch-lap {
+  padding: 0.12rem 0.38rem;
+  border-radius: 2px;
+  background: #1d232a;
+  border: 1px solid #35404c;
+}
+
+/* ==========================================================================
+   92. 4x4 Eurorack Crosspoint Patch Matrix (.tm-patch-matrix)
+   ========================================================================== */
+.tm-patch-matrix {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.62rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #2c353e);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-pm-grid {
+  display: grid;
+  grid-template-columns: 3.1rem repeat(4, minmax(0, 1fr));
+  gap: 0.28rem;
+  align-items: center;
+}
+
+.tm-pm-hdr,
+.tm-pm-rowlbl {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--ui-muted, #52606d);
+  text-align: center;
+}
+.tm-pm-rowlbl { text-align: left; }
+
+.tm-pm-jack {
+  appearance: none;
+  height: 1.7rem;
+  border-radius: 3px;
+  border: 1.5px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface-subtle, #dde3e9);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 110ms var(--tm-ease-out), background-color 140ms ease, border-color 140ms ease;
+}
+
+.tm-pm-jack::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #232a32;
+  border: 2px solid #8a95a1;
+  transition: transform 140ms var(--tm-ease-out), background-color 140ms ease;
+}
+
+.tm-pm-jack[aria-pressed="true"] {
+  background: #1b4d89;
+  border-color: #1b4d89;
+}
+
+.tm-pm-jack[aria-pressed="true"]::after {
+  background: #e6a93c;
+  border-color: #ffffff;
+  transform: scale(1.15);
+}
+
+.tm-pm-jack:active { transform: scale(0.94); }
+.tm-pm-summary { font-size: 0.69rem; color: var(--ui-ink-secondary, #343e48); }
+
+/* ==========================================================================
+   93. Survey / Marine Azimuth Compass Dial (.tm-compass-dial)
+   ========================================================================== */
+.tm-compass-dial {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-cp-ring {
+  position: relative;
+  width: 5.8rem;
+  height: 5.8rem;
+  border-radius: 50%;
+  border: 2px solid var(--ui-line-strong, #2c353e);
+  background: var(--ui-surface-subtle, #e9eef2);
+  flex-shrink: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.tm-cp-ring:active { cursor: grabbing; }
+.tm-cp-card {
+  position: absolute;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: var(--ui-ink, #181d23);
+  pointer-events: none;
+}
+.tm-cp-n { top: 3px; left: 50%; transform: translateX(-50%); color: #b83514; }
+.tm-cp-s { bottom: 3px; left: 50%; transform: translateX(-50%); }
+.tm-cp-e { right: 5px; top: 50%; transform: translateY(-50%); }
+.tm-cp-w { left: 5px; top: 50%; transform: translateY(-50%); }
+
+.tm-cp-needle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 3.4rem;
+  margin: -1.7rem 0 0 -3px;
+  transform-origin: center;
+  transition: transform 120ms var(--tm-ease-out);
+  pointer-events: none;
+}
+
+.tm-cp-needle::before,
+.tm-cp-needle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+}
+.tm-cp-needle::before { top: 0; border-bottom: 1.7rem solid #b83514; }
+.tm-cp-needle::after { bottom: 0; border-top: 1.7rem solid #343e48; }
+
+.tm-cp-panel { display: grid; gap: 0.35rem; font-size: 0.74rem; color: var(--ui-ink, #181d23); }
+.tm-cp-deg { font-size: 1.02rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tm-cp-btns { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.tm-cp-step {
+  appearance: none;
+  padding: 0.2rem 0.45rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.68rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   94. 8-Bit Industrial DIP Switch Bank (.tm-dip-bank)
+   ========================================================================== */
+.tm-dip-bank {
+  display: grid;
+  gap: 0.48rem;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid #2b1a14;
+  background: #8c2614;
+  color: #ffffff;
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-dip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.tm-dip-slots {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.tm-dip-sw {
+  appearance: none;
+  position: relative;
+  height: 2.35rem;
+  padding: 2px;
+  border-radius: 2px;
+  border: 1px solid #3a1109;
+  background: #220b07;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.tm-dip-tab {
+  display: block;
+  width: 100%;
+  height: 48%;
+  border-radius: 1px;
+  background: #edf0f3;
+  box-shadow: inset 0 -2px 0 #b8c1ca;
+  transition: transform 140ms var(--tm-ease-out), background-color 140ms ease;
+}
+
+.tm-dip-sw[aria-checked="true"] .tm-dip-tab {
+  transform: translateY(-96%);
+  background: #ffffff;
+}
+
+.tm-dip-nums {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.3rem;
+  text-align: center;
+  font-size: 0.62rem;
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   95. 5-Band Analog Graphic Equalizer Bank (.tm-eq-bank)
+   ========================================================================== */
+.tm-eq-bank {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.62rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #2c353e);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-eq-cols {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+  align-items: end;
+}
+
+.tm-eq-col {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+
+.tm-eq-val { font-size: 0.64rem; font-weight: 700; color: var(--ui-ink, #181d23); font-variant-numeric: tabular-nums; }
+.tm-eq-lbl { font-size: 0.62rem; color: var(--ui-muted, #52606d); }
+
+.tm-eq-track {
+  position: relative;
+  width: 1.5rem;
+  height: 4.8rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background:
+    linear-gradient(90deg, transparent 44%, #232a32 44% 56%, transparent 56%),
+    var(--ui-surface-subtle, #e4e9ee);
+  touch-action: none;
+  cursor: ns-resize;
+}
+
+.tm-eq-thumb {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 50%;
+  height: 0.72rem;
+  margin-top: -0.36rem;
+  border-radius: 2px;
+  border: 1px solid #181d23;
+  background: linear-gradient(180deg, #f3f6f9 0%, #c6cfd8 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.tm-eq-thumb::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: #b83514;
+}
+
+/* ==========================================================================
+   96. 35mm Darkroom Film Contact Sheet (.tm-contact-sheet)
+   ========================================================================== */
+.tm-contact-sheet {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.52rem 0.62rem;
+  border-radius: var(--ui-radius-sm, 4px);
+  background: #141210;
+  color: #e6d8be;
+  border: 1.5px solid #3a3128;
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-cs-sprockets {
+  height: 0.42rem;
+  background: repeating-linear-gradient(90deg, transparent 0 8px, #070605 8px 16px, transparent 16px 24px);
+  border-block: 1px solid #2b241d;
+}
+
+.tm-cs-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.32rem;
+}
+
+.tm-cs-frame {
+  appearance: none;
+  position: relative;
+  height: 3rem;
+  padding: 0.24rem;
+  border-radius: 2px;
+  border: 1.5px solid #483d32;
+  background: #231e19;
+  color: #e6d8be;
+  font: 700 0.62rem/1.1 var(--ui-mono, monospace);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: transform 130ms var(--tm-ease-out), border-color 140ms ease;
+}
+
+.tm-cs-frame[aria-pressed="true"] {
+  border-color: #d96b27;
+  background: #2f251b;
+  transform: translateY(-2px);
+}
+
+.tm-cs-mark {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid #d96b27;
+  opacity: 0;
+}
+
+.tm-cs-frame[aria-pressed="true"] .tm-cs-mark { opacity: 1; background: #d96b27; }
+.tm-cs-meta { font-size: 0.68rem; color: #c7b494; display: flex; justify-content: space-between; }
+
+/* ==========================================================================
+   97. Scroll-Linked Technical Document Minimap (.tm-minimap)
+   ========================================================================== */
+.tm-minimap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.4rem;
+  gap: 0.55rem;
+  width: 100%;
+  height: 7.4rem;
+  padding: 0.5rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-mm-doc {
+  overflow-y: auto;
+  padding-right: 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.48;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-mm-doc h5 { margin: 0.45rem 0 0.15rem; font-size: 0.73rem; color: var(--ui-action, #134b70); }
+.tm-mm-doc h5:first-child { margin-top: 0; }
+.tm-mm-doc p { margin: 0 0 0.35rem; color: var(--ui-ink-secondary, #343e48); }
+
+.tm-mm-rail {
+  position: relative;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line, #9da8b3);
+  background:
+    repeating-linear-gradient(180deg, rgba(82, 96, 109, 0.3) 0 2px, transparent 2px 7px) center / 72% 92% no-repeat,
+    var(--ui-surface-subtle, #e4e9ee);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.tm-mm-lens {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 0;
+  height: 36%;
+  border-radius: 2px;
+  border: 1.5px solid var(--ui-action, #b83514);
+  background: rgba(184, 53, 20, 0.14);
+  transition: transform 90ms linear;
+}
+
+/* ==========================================================================
+   98. Editorial TOC Rail with Progress Wire (.tm-toc-rail)
+   ========================================================================== */
+.tm-toc-rail {
+  position: relative;
+  display: grid;
+  gap: 0.22rem;
+  width: 100%;
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--ui-line, #cbd3db);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-toc-wire {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 3px;
+  height: 1.55rem;
+  background: var(--ui-action, #b83514);
+  transition: transform 200ms var(--tm-ease-out);
+}
+
+.tm-toc-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ui-muted, #52606d);
+  font: 600 0.74rem/1.35 var(--ui-mono, monospace);
+  text-align: left;
+  padding: 0.24rem 0.45rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.tm-toc-link[aria-current="true"] {
+  color: var(--ui-ink, #181d23);
+  font-weight: 800;
+  background: var(--ui-surface-subtle, #e4e9ee);
+}
+
+/* ==========================================================================
+   99. Live Keyword Highlight & Jump Navigator (.tm-search-hl)
+   ========================================================================== */
+.tm-search-hl {
+  display: grid;
+  gap: 0.42rem;
+  width: 100%;
+  padding: 0.58rem 0.68rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-sh-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tm-sh-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.3rem 0.48rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface-subtle, #eef2f5);
+  color: var(--ui-ink, #181d23);
+  font: 600 0.74rem/1.2 var(--ui-mono, monospace);
+}
+
+.tm-sh-count { font-size: 0.68rem; color: var(--ui-muted, #52606d); white-space: nowrap; }
+
+.tm-sh-nav {
+  appearance: none;
+  padding: 0.24rem 0.45rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.7rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+
+.tm-sh-body {
+  font-size: 0.73rem;
+  line-height: 1.5;
+  color: var(--ui-ink-secondary, #343e48);
+}
+
+.tm-sh-body mark {
+  background: #f2d479;
+  color: #181d23;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.tm-sh-body mark.is-current {
+  background: #b83514;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   100. Tufte Inline Citation & Sidenote Card (.tm-footnote-pop)
+   ========================================================================== */
+.tm-footnote-pop {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.6rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  font-size: 0.77rem;
+  line-height: 1.55;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-fn-ref {
+  appearance: none;
+  display: inline-block;
+  margin: 0 0.14rem;
+  padding: 0.04rem 0.3rem;
+  border-radius: 2px;
+  border: 1px solid var(--ui-action, #134b70);
+  background: var(--ui-surface-subtle, #e9eef2);
+  color: var(--ui-action, #134b70);
+  font: 700 0.66rem/1.1 var(--ui-mono, monospace);
+  vertical-align: super;
+  cursor: pointer;
+}
+
+.tm-fn-ref[aria-expanded="true"] {
+  background: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+}
+
+.tm-fn-card {
+  padding: 0.42rem 0.58rem;
+  border-radius: 3px;
+  border-left: 3px solid var(--ui-action, #b83514);
+  background: var(--ui-surface-subtle, #eef2f5);
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.7rem;
+  color: var(--ui-ink-secondary, #343e48);
+}
+
+/* ==========================================================================
+   101. Audit Redaction Mask Strip (.tm-redaction)
+   ========================================================================== */
+.tm-redaction {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.6rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.74rem;
+  line-height: 1.65;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-rdx-mask {
+  appearance: none;
+  position: relative;
+  display: inline-block;
+  padding: 0.06rem 0.42rem;
+  margin: 0 0.15rem;
+  border-radius: 2px;
+  border: 1px solid #181d23;
+  background: #181d23;
+  color: transparent;
+  font: 700 0.73rem/1.25 var(--ui-mono, monospace);
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.tm-rdx-mask::after {
+  content: "REDACTED";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: #aeb8c2;
+  transition: transform 180ms var(--tm-ease-out), opacity 160ms ease;
+}
+
+.tm-rdx-mask.is-revealed {
+  background: #fbe8e3;
+  color: #9c290d;
+  border-color: #b83514;
+}
+
+.tm-rdx-mask.is-revealed::after {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+/* ==========================================================================
+   102. Multi-Key Chord Shortcut Recorder (.tm-hotkey-seq)
+   ========================================================================== */
+.tm-hotkey-seq {
+  display: grid;
+  gap: 0.48rem;
+  width: 100%;
+  padding: 0.6rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-hk-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 3px;
+  border: 1.5px dashed var(--ui-line-strong, #38434e);
+  background: var(--ui-surface-subtle, #e9eef2);
+  cursor: pointer;
+}
+
+.tm-hotkey-seq.is-recording .tm-hk-stage {
+  border-style: solid;
+  border-color: #b83514;
+}
+
+.tm-hk-keys { display: flex; align-items: center; gap: 0.28rem; flex-wrap: wrap; }
+.tm-hk-cap {
+  padding: 0.18rem 0.46rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #2c353e);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font-size: 0.7rem;
+  font-weight: 800;
+  box-shadow: 0 2px 0 var(--ui-line, #9da8b3);
+}
+.tm-hk-status { font-size: 0.68rem; color: var(--ui-muted, #52606d); }
+
+/* ==========================================================================
+   103. 4-Tier Credential Strength Meter (.tm-strength-bar)
+   ========================================================================== */
+.tm-strength-bar {
+  display: grid;
+  gap: 0.42rem;
+  width: 100%;
+  padding: 0.6rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-sb-input {
+  width: 100%;
+  padding: 0.36rem 0.52rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface-subtle, #eef2f5);
+  color: var(--ui-ink, #181d23);
+  font: 600 0.76rem/1.2 var(--ui-mono, monospace);
+}
+
+.tm-sb-cells {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  height: 0.46rem;
+}
+
+.tm-sb-cell {
+  border-radius: 2px;
+  background: var(--ui-surface-subtle, #dde3e9);
+  border: 1px solid var(--ui-line, #9da8b3);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.tm-sb-cell.is-l1 { background: #b83514; border-color: #b83514; }
+.tm-sb-cell.is-l2 { background: #c57a16; border-color: #c57a16; }
+.tm-sb-cell.is-l3 { background: #1b4d89; border-color: #1b4d89; }
+.tm-sb-cell.is-l4 { background: #1d7a4c; border-color: #1d7a4c; }
+
+.tm-sb-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.66rem;
+  color: var(--ui-muted, #52606d);
+}
+.tm-sb-rules span.is-ok { color: #1d7a4c; font-weight: 700; }
+
+/* ==========================================================================
+   104. Parent-Child Tri-State Checkbox Group (.tm-tri-check)
+   ========================================================================== */
+.tm-tri-check {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0.6rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+  font-size: 0.74rem;
+}
+
+.tm-tc-parent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--ui-line, #cbd3db);
+  font-weight: 700;
+}
+
+.tm-tc-children {
+  display: grid;
+  gap: 0.24rem;
+  padding-left: 1.15rem;
+}
+
+.tm-tc-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ui-ink, #181d23);
+  cursor: pointer;
+}
+
+.tm-tc-box {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--ui-action, #134b70);
+  cursor: pointer;
+}
+
+.tm-tc-badge { font-size: 0.68rem; color: var(--ui-muted, #52606d); }
+
+/* ==========================================================================
+   105. 5-Level Incident Severity Scale (.tm-rate-scale)
+   ========================================================================== */
+.tm-rate-scale {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-rs-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.tm-rs-step {
+  appearance: none;
+  padding: 0.42rem 0.25rem;
+  border-radius: 3px;
+  border: 1.5px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.72rem/1.1 var(--ui-mono, monospace);
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ui-line, #9da8b3);
+  transition: transform 110ms var(--tm-ease-out), background-color 140ms ease, color 140ms ease;
+}
+
+.tm-rs-step.is-filled {
+  background: #1b4d89;
+  border-color: #1b4d89;
+  color: #ffffff;
+}
+
+.tm-rate-scale[data-level="4"] .tm-rs-step.is-filled { background: #c57a16; border-color: #c57a16; }
+.tm-rate-scale[data-level="5"] .tm-rs-step.is-filled { background: #b83514; border-color: #b83514; }
+.tm-rs-step:active { transform: translateY(2px); }
+.tm-rs-out { font-size: 0.72rem; color: var(--ui-ink-secondary, #343e48); }
+
+/* ==========================================================================
+   106. Enter-to-Tag Nameplate Input Bar (.tm-chip-input)
+   ========================================================================== */
+.tm-chip-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem;
+  width: 100%;
+  padding: 0.42rem 0.5rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-ci-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.2rem 0.42rem;
+  border-radius: 3px;
+  background: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.tm-ci-x {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 800 0.74rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+  padding: 0;
+}
+
+.tm-ci-field {
+  flex: 1 1 7rem;
+  min-width: 5.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink, #181d23);
+  font: 600 0.74rem/1.3 var(--ui-mono, monospace);
+  outline: none;
+}
+
+/* ==========================================================================
+   107. Primary Action + Dropdown Split Button (.tm-split-btn)
+   ========================================================================== */
+.tm-split-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-sp-main,
+.tm-sp-caret {
+  appearance: none;
+  border: 1.5px solid var(--ui-line-strong, #232b33);
+  background: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  font: 700 0.76rem/1.2 var(--ui-mono, monospace);
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+  transition: transform 100ms var(--tm-ease-out), background-color 140ms ease;
+}
+
+.tm-sp-main { padding: 0.46rem 0.8rem; border-radius: 4px 0 0 4px; border-right: 1px solid rgba(255, 255, 255, 0.25); }
+.tm-sp-caret { padding: 0.46rem 0.52rem; border-radius: 0 4px 4px 0; border-left: 0; }
+.tm-sp-main:active,
+.tm-sp-caret:active { transform: translateY(1px); }
+
+.tm-sp-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  min-width: 12.5rem;
+  display: none;
+  gap: 2px;
+  padding: 0.28rem;
+  border-radius: 4px;
+  border: 1.5px solid var(--ui-line-strong, #2c353e);
+  background: var(--ui-surface, #ffffff);
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.35);
+  z-index: 12;
+}
+
+.tm-split-btn.is-open .tm-sp-menu { display: grid; }
+
+.tm-sp-opt {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink, #181d23);
+  font: 600 0.72rem/1.3 var(--ui-mono, monospace);
+  text-align: left;
+  padding: 0.36rem 0.5rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.tm-sp-opt[aria-selected="true"] {
+  background: var(--ui-surface-subtle, #dde4ec);
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   108. Field Sign-Off Canvas Signature Pad (.tm-sig-pad)
+   ========================================================================== */
+.tm-sig-pad {
+  display: grid;
+  gap: 0.42rem;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-sig-canvas {
+  width: 100%;
+  height: 5.2rem;
+  display: block;
+  border-radius: 3px;
+  border: 1px dashed var(--ui-line, #9da8b3);
+  background:
+    linear-gradient(180deg, transparent 76%, rgba(128, 138, 148, 0.35) 76% 78%, transparent 78%),
+    #fafbfc;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.tm-sig-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  color: var(--ui-muted, #52606d);
+}
+
+.tm-sig-btns { display: flex; gap: 0.3rem; }
+.tm-sig-btn {
+  appearance: none;
+  padding: 0.22rem 0.5rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.68rem/1.1 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+
+.tm-sig-pad.is-signed { border-color: #1d7a4c; }
+
+/* ==========================================================================
+   109. Cursor-Following Matte Optical Spotlight Card (.tm-spotlight-card)
+   ========================================================================== */
+.tm-spotlight-card {
+  position: relative;
+  width: 100%;
+  padding: 0.78rem 0.88rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid #2e3740;
+  background:
+    radial-gradient(140px circle at var(--tm-sx, 50%) var(--tm-sy, 50%), rgba(242, 232, 207, 0.22), transparent 72%),
+    repeating-linear-gradient(90deg, transparent 0 19px, rgba(255, 255, 255, 0.04) 19px 20px),
+    #161b20;
+  color: #edf1f5;
+  font-family: var(--ui-mono, monospace);
+  overflow: hidden;
+  transition: border-color 150ms ease;
+}
+
+.tm-sl-title { font-size: 0.8rem; font-weight: 800; margin-bottom: 0.22rem; }
+.tm-sl-meta { font-size: 0.7rem; color: #a7b4c0; }
+
+/* ==========================================================================
+   110. Dual-Row Opposing Tilted Nameplate Marquee (.tm-marquee-3d)
+   ========================================================================== */
+.tm-marquee-3d {
+  display: grid;
+  gap: 0.36rem;
+  width: 100%;
+  padding: 0.55rem 0.45rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  overflow: hidden;
+  perspective: 420px;
+}
+
+.tm-m3d-row {
+  display: flex;
+  gap: 0.42rem;
+  width: max-content;
+  transform: rotateX(8deg);
+  animation: tm-m3d-l 16s linear infinite;
+}
+
+.tm-m3d-row.is-rev { animation-name: tm-m3d-r; }
+.tm-marquee-3d:hover .tm-m3d-row,
+.tm-marquee-3d.is-paused .tm-m3d-row { animation-play-state: paused; }
+
+@keyframes tm-m3d-l {
+  from { transform: rotateX(8deg) translateX(0); }
+  to { transform: rotateX(8deg) translateX(-50%); }
+}
+
+@keyframes tm-m3d-r {
+  from { transform: rotateX(8deg) translateX(-50%); }
+  to { transform: rotateX(8deg) translateX(0); }
+}
+
+.tm-m3d-plate {
+  flex: 0 0 auto;
+  padding: 0.28rem 0.56rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.68rem/1.1 var(--ui-mono, monospace);
+}
+
+/* ==========================================================================
+   111. Multi-Layer BIM / Floor Cross-Section Stack (.tm-slice-scrubber)
+   ========================================================================== */
+.tm-slice-scrubber {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.62rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-sc-stage {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.45rem;
+  border-radius: 3px;
+  background: var(--ui-surface-subtle, #e9eef2);
+}
+
+.tm-sc-layer {
+  appearance: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.34rem 0.58rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.7rem/1.1 var(--ui-mono, monospace);
+  cursor: pointer;
+  opacity: 0.62;
+  transform: perspective(360px) rotateX(14deg) scale(0.96);
+  transition: transform 200ms var(--tm-ease-out), opacity 160ms ease, background-color 140ms ease;
+}
+
+.tm-sc-layer.is-active {
+  opacity: 1;
+  background: var(--ui-action, #134b70);
+  border-color: var(--ui-action, #134b70);
+  color: var(--ui-action-ink, #ffffff);
+  transform: perspective(360px) rotateX(0deg) translateX(6px) scale(1);
+}
+
+.tm-sc-ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.69rem;
+  color: var(--ui-ink-secondary, #343e48);
+}
+
+.tm-sc-range { flex: 1 1 auto; accent-color: var(--ui-action, #134b70); }
+
+/* ==========================================================================
+   112. State-Transition Audit Timeline Replay (.tm-audit-trail)
+   ========================================================================== */
+.tm-audit-trail {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.6rem 0.72rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1px solid var(--ui-line, #9da8b3);
+  background: var(--ui-surface, #ffffff);
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-at-list { display: grid; gap: 0.28rem; }
+
+.tm-at-step {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.54rem;
+  border-radius: 3px;
+  border-left: 3px solid var(--ui-line, #b3bec8);
+  background: var(--ui-surface-subtle, #eef2f5);
+  color: var(--ui-muted, #52606d);
+  font-size: 0.7rem;
+  transition: transform 160ms var(--tm-ease-out), border-color 140ms ease, color 140ms ease;
+}
+
+.tm-at-step.is-done { border-left-color: #1d7a4c; color: var(--ui-ink, #181d23); }
+.tm-at-step.is-current {
+  border-left-color: #b83514;
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font-weight: 800;
+  transform: translateX(4px);
+  box-shadow: 0 1px 0 var(--ui-line, #9da8b3);
+}
+
+.tm-at-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+.tm-at-btn {
+  appearance: none;
+  padding: 0.24rem 0.55rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface-subtle, #e4e9ee);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.68rem/1.1 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   113. Draggable Responsive Breakpoint Resizer Box (.tm-resizer-box)
+   ========================================================================== */
+.tm-resizer-box {
+  display: grid;
+  gap: 0.42rem;
+  width: 100%;
+  font-family: var(--ui-mono, monospace);
+}
+
+.tm-rz-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+}
+
+.tm-rz-presets { display: flex; gap: 0.25rem; }
+.tm-rz-btn {
+  appearance: none;
+  padding: 0.18rem 0.42rem;
+  border-radius: 3px;
+  border: 1px solid var(--ui-line-strong, #38434e);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-ink, #181d23);
+  font: 700 0.66rem/1 var(--ui-mono, monospace);
+  cursor: pointer;
+}
+
+.tm-rz-stage {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 4.8rem;
+  border-radius: 4px;
+  border: 1px dashed var(--ui-line, #9da8b3);
+  background: var(--ui-surface-subtle, #e9eef2);
+  padding: 0.35rem;
+}
+
+.tm-rz-frame {
+  width: 78%;
+  min-width: 10.5rem;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.2rem, 1fr));
+  gap: 0.3rem;
+  padding: 0.42rem;
+  border-radius: 3px 0 0 3px;
+  border: 1.5px solid var(--ui-line-strong, #2c353e);
+  background: var(--ui-surface, #ffffff);
+  transition: width 140ms var(--tm-ease-out);
+}
+
+.tm-rz-cell {
+  padding: 0.32rem 0.4rem;
+  border-radius: 2px;
+  background: var(--ui-surface-subtle, #dde3e9);
+  font-size: 0.66rem;
+  color: var(--ui-ink, #181d23);
+}
+
+.tm-rz-handle {
+  appearance: none;
+  flex: 0 0 12px;
+  border: 1.5px solid var(--ui-line-strong, #2c353e);
+  border-left: 0;
+  border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(180deg, transparent 0 4px, rgba(0, 0, 0, 0.3) 4px 5px) center / 55% 42% no-repeat, #cdd5dd;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+/* ==========================================================================
+   114. Slatted Louver Shutter Reveal Panel (.tm-glass-shutter)
+   ========================================================================== */
+.tm-glass-shutter {
+  position: relative;
+  width: 100%;
+  min-height: 5.4rem;
+  border-radius: var(--ui-radius-sm, 5px);
+  border: 1.5px solid var(--ui-line-strong, #2c353e);
+  background: #141b20;
+  color: #e4f2eb;
+  overflow: hidden;
+  font-family: var(--ui-mono, monospace);
+  cursor: pointer;
+}
+
+.tm-gs-under {
+  padding: 0.72rem 0.85rem;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.74rem;
+}
+
+.tm-gs-slats {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  pointer-events: none;
+}
+
+.tm-gs-slat {
+  background: linear-gradient(180deg, #cfd7df 0%, #aeb9c4 100%);
+  border-bottom: 1px solid #6b7682;
+  transform-origin: top center;
+  transition: transform 240ms var(--tm-ease-out), opacity 200ms ease;
+  transition-delay: var(--tm-sd, 0ms);
+}
+
+.tm-glass-shutter.is-open .tm-gs-slat {
+  transform: scaleY(0.06);
+  opacity: 0.14;
+}
+
+.tm-gs-tag {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.45rem;
+  z-index: 3;
+  padding: 0.16rem 0.45rem;
+  border-radius: 3px;
+  background: var(--ui-action, #b83514);
+  color: var(--ui-action-ink, #ffffff);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Accessibility & Device Capability Safeguards
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .tm-detent-btn:hover { color: var(--ui-ink, #181d23); }
+  .tm-scrubber:hover { border-color: var(--ui-line-strong, #2a323b); }
+  .tm-hold-guard:hover:not(.is-holding) { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ui-line, #96a2ae); }
+  .tm-punch-row:hover { border-color: var(--ui-line-strong, #2a323b); }
+  .tm-toast-stack:hover .tm-toast-slip[data-depth="1"] { transform: translateY(48px) scale(1); opacity: 1; }
+  .tm-toast-stack:hover .tm-toast-slip[data-depth="2"] { transform: translateY(96px) scale(1); opacity: 1; }
+  .tm-copy-key:hover:not(:active) { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ui-line, #9da8b3); }
+  .tm-stamp-btn:hover:not(:active) { transform: translateY(-1px); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28); }
+  .tm-tab-btn:hover { color: var(--ui-ink, #181d23); }
+  .tm-rail-stop:hover { color: var(--ui-ink, #181d23); }
+  .tm-pin-key:hover:not(:active) { border-color: var(--ui-action, #b83514); }
+  .tm-tag-chip:hover:not([aria-pressed="true"]) { transform: translateY(-1px); box-shadow: 0 3px 0 var(--ui-line, #9da8b3); }
+  .tm-crumb-btn:hover:not([aria-current="page"]) { transform: translateY(-1px); }
+  .tm-tree-btn:hover { background: var(--ui-surface-subtle, #e4e9ee); }
+  .tm-radial-opt:hover { background: var(--ui-action, #134b70); color: var(--ui-action-ink, #ffffff); }
+  .tm-hm-cell:hover { transform: scale(1.1); border-color: var(--ui-ink, #181d23); }
+  .tm-map-pin:hover { transform: scale(1.18); }
+  .tm-code-line:hover { background: rgba(255, 255, 255, 0.06); }
+  .tm-cal-day:hover:not(.is-edge) { border-color: var(--ui-action, #134b70); }
+  .tm-kbd-cap:hover:not(:active):not(.is-pressed) { transform: translateY(-1px); }
+  .tm-letter-swap:hover .tm-ls-top,
+  .tm-letter-swap:hover .tm-ls-bot { transform: translateY(-100%); }
+  .tm-ul-link:hover::after { transform: scaleX(1); transform-origin: left center; }
+  .tm-swatch-btn:hover:not([aria-pressed="true"]) { transform: translateY(-2px); }
+  .tm-ap-row:hover .tm-ap-badge:nth-child(2) { transform: translateX(8px); }
+  .tm-ap-row:hover .tm-ap-badge:nth-child(3) { transform: translateX(16px); }
+  .tm-ap-row:hover .tm-ap-badge:nth-child(4) { transform: translateX(24px); }
+  .tm-ap-row:hover .tm-ap-badge:nth-child(5) { transform: translateX(32px); }
+  .tm-folder-peek:hover .tm-fp-front { transform: rotateX(-24deg); }
+  .tm-folder-peek:hover .tm-fp-sheet[data-sheet="0"] { transform: translate(-8px, -18px) rotate(-6deg); }
+  .tm-folder-peek:hover .tm-fp-sheet[data-sheet="1"] { transform: translate(0, -24px); }
+  .tm-folder-peek:hover .tm-fp-sheet[data-sheet="2"] { transform: translate(8px, -16px) rotate(6deg); }
+  .tm-dur-btn:hover:not([aria-pressed="true"]) { transform: translateY(-1px); }
+  .tm-ut-bar:hover { transform: scaleY(1.12); }
+  .tm-cs-frame:hover { border-color: #d96b27; }
+  .tm-rs-step:hover:not(.is-filled) { border-color: var(--ui-action, #134b70); }
+  .tm-sp-opt:hover { background: var(--ui-surface-subtle, #e4e9ee); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-flow-pulse,
+  .tm-ticker-track,
+  .tm-sb-dot,
+  .tm-mp-cell,
+  .tm-rd-beam,
+  .tm-ecg-line,
+  .tm-m3d-row {
+    animation: none !important;
+  }
+  .tm-odo-ribbon,
+  .tm-flap-char,
+  .tm-detent-overlay,
+  .tm-detent-btn,
+  .tm-scrubber,
+  .tm-hold-guard,
+  .tm-tg-bat,
+  .tm-tg-cover,
+  .tm-knob-cap,
+  .tm-knob-arc,
+  .tm-fader-thumb,
+  .tm-drawer-panel,
+  .tm-drawer-handle,
+  .tm-toast-slip,
+  .tm-punch-hole,
+  .tm-punch-text::after,
+  .tm-vu-cell,
+  .tm-stamp,
+  .tm-stamp-mark,
+  .tm-stamp-btn,
+  .tm-tw-num,
+  .tm-rocker-paddle,
+  .tm-tab-indicator,
+  .tm-slide-backdrop,
+  .tm-slide-panel,
+  .tm-flip-inner,
+  .tm-copy-key,
+  .tm-copy-led,
+  .tm-spark-stylus,
+  .tm-ann-tile,
+  .tm-pin-display,
+  .tm-pin-key,
+  .tm-key-core,
+  .tm-drum-val,
+  .tm-cmd-item,
+  .tm-crumb-btn,
+  .tm-file-drop,
+  .tm-file-receipt,
+  .tm-prog-cell,
+  .tm-tag-chip,
+  .tm-dock-item,
+  .tm-dock-tip,
+  .tm-morph-body,
+  .tm-tilt-plate,
+  .tm-tilt-sheen,
+  .tm-radial-hub,
+  .tm-radial-opt,
+  .tm-morph-svg line,
+  .tm-tree-caret,
+  .tm-tree-branch,
+  .tm-hm-cell,
+  .tm-bar-col,
+  .tm-bar-stick,
+  .tm-map-pin,
+  .tm-term-line,
+  .tm-inline-edit,
+  .tm-otp-box,
+  .tm-cd-fill,
+  .tm-undo-bar,
+  .tm-deck-card,
+  .tm-loupe-lens,
+  .tm-code-copy,
+  .tm-code-led,
+  .tm-code-line,
+  .tm-kb-move,
+  .tm-cal-day,
+  .tm-kbd-cap,
+  .tm-letter-swap,
+  .tm-ls-top,
+  .tm-ls-bot,
+  .tm-ul-link::after,
+  .tm-swatch-btn,
+  .tm-cf-pulse,
+  .tm-ap-badge,
+  .tm-fp-front,
+  .tm-fp-sheet,
+  .tm-pl-btn,
+  .tm-hr-pill,
+  .tm-dur-btn,
+  .tm-cm-seg,
+  .tm-as-blade,
+  .tm-as-detail,
+  .tm-status-btn,
+  .tm-cb-num,
+  .tm-ts-tear,
+  .tm-ut-bar,
+  .tm-bc-fill,
+  .tm-fn-bar,
+  .tm-rd-blip,
+  .tm-dp-bar,
+  .tm-pm-jack,
+  .tm-cp-needle,
+  .tm-dip-tab,
+  .tm-cs-frame,
+  .tm-mm-lens,
+  .tm-toc-wire,
+  .tm-rdx-mask,
+  .tm-rdx-mask::after,
+  .tm-sb-cell,
+  .tm-rs-step,
+  .tm-sc-layer,
+  .tm-at-step,
+  .tm-rz-frame,
+  .tm-gs-slat {
+    transition-duration: 0.01ms !important;
+  }
+}
