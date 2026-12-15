@@ -473,6 +473,7 @@ class Checker:
         uses_db = any(re.search(rf"^{re.escape(d)}==", lock, re.M) for d in self.DB_DRIVERS + ("aiosqlite",)) \
             or any(u.lower().startswith(("postgres", "sqlite")) for u in urls) \
             or self.grep(self.python_sources(), r"^\s*(import|from)\s+(sqlite3|aiosqlite)\b|sqlite(\+\w+)?://", re.I)
+        self.migration_required(m, db is not None or bool(uses_db))
         if db is None:
             if uses_db:
                 self.add(DECLARE, "DB-01", "專案使用資料庫（PostgreSQL 或開發用的 SQLite），但 deployment.json 沒有 database 區段",
@@ -564,6 +565,38 @@ class Checker:
             self.add(WARNING, "DB-08", f"{where}；沒有中文註解：{shown}",
                      "每張表、每個欄位都用 COMMENT ON TABLE／COMMENT ON COLUMN 寫中文說明（Alembic 用 comment=）；"
                      "既有表新增一支 Migration 補上（見 references/code-patterns.md §11）")
+        create_all = self.find_create_all(m)
+        if create_all:
+            self.add(WARNING, "DB-09", create_all + "（程式執行時自己建表）",
+                     "把建表改寫成 Migration（部署時以 migration 帳號 SET ROLE 成 owner 執行；服務帳號沒有建表權限）；"
+                     "只在開發機用 SQLite 時才建表的話，用 APP_ENV 判斷只在 development 執行，並在 reviewed 註記")
+
+    # ---- MIG-03：用到資料庫就要有 Migration；DB-09：程式不自己建表 ----------------------
+    def find_create_all(self, m):
+        """Migration 以外的程式在執行時自己建表的地方（metadata.create_all，含 run_sync(...create_all)）。"""
+        migration_files = {a.replace("\\", "/").strip("/").lower() for a in (m.get("migrations") or {}).get("args") or [] if a.endswith(".py")}
+        sources = [(rel, lines) for rel, lines in self.python_sources()
+                   if rel.lower() not in migration_files and "migrat" not in rel.lower() and "alembic" not in rel.lower()]
+        return self.grep(sources, r"\.create_all\b")
+
+    def migration_required(self, m, uses_db):
+        if not uses_db:
+            return
+        migration = m.get("migrations") or {}
+        if migration.get("args") or (migration.get("notRequired") or "").strip():
+            return
+        if (self.root / "alembic.ini").exists():
+            suggestion = '"args": ["-m", "alembic", "upgrade", "head"]（並把 alembic.ini 與 migrations 加進 include）'
+        else:
+            scripts = [p.relative_to(self.root).as_posix() for p in self.root.rglob("*.py")
+                       if "migrat" in p.name.lower() and not any(part in SKIP_DIRS for part in p.parts) and "versions" not in p.parts]
+            suggestion = f'"args": ["{scripts[0]}"]' if scripts else '"args": ["-m", "alembic", "upgrade", "head"] 或 ["scripts/apply_migrations.py"]'
+        create_all = self.find_create_all(m)
+        self.add(DECLARE, "MIG-03",
+                 "專案使用資料庫，但 deployment.json 沒有 Migration 指令（migrations.args 是空的）：部署時不會建立或更新資料表，也不會詢問 migration 帳號"
+                 + (f"。程式自己建表（{create_all}），正式環境的服務帳號沒有建表權限，上線後會失敗" if create_all else ""),
+                 f"在 deployment.json 加上 {suggestion}，並填 compatibility 與 notes；確實不需要（例如只讀共用資料、沒有自己的資料表）時，在 migrations.notRequired 寫明理由",
+                 "deployment.json")
 
     # ---- DB-08：資料表與欄位註解 ------------------------------------------------
     CREATE_TABLE = re.compile(r"\bCREATE\s+(?:UNLOGGED\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?P<name>(?:\"?\w+\"?\.)?\"?\w+\"?)\s*\(", re.I)

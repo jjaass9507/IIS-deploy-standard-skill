@@ -32,6 +32,7 @@
 | `migrations.compatibility` | 有 Migration | `"backward-compatible"`、`"restore-plan"` 或 `"none"` |
 | `migrations.notes` | 有 Migration | 這一版改了什麼、為何舊版仍可運作；`restore-plan` 時寫還原計畫 |
 | `migrations.checkArgs` | | 指令不支援 `--help` 時，指定一組只檢查不修改的參數 |
+| `migrations.notRequired` | | 用到資料庫但確實不需要 Migration 時的理由（例如只讀共用資料、沒有自己的資料表）。用到資料庫卻沒有 `args` 也沒寫理由時，檢查結果為「需要宣告」（MIG-03） |
 | `database` | 用 PostgreSQL | 見下方「database」。用 PostgreSQL 但沒有宣告時，檢查結果為「需要宣告」 |
 | `reviewed[]` | | 檢查工具「靠掃描推測」的項目誤判時的人工確認：`{"rule", "file", "note", "by"}` |
 | `exceptions[]` | | 暫時做不到的項目：`{"rule", "reason", "risk", "owner", "plan", "until": "yyyy-MM-dd"}`，六項都要填，過期失效 |

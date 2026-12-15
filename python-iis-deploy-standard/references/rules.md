@@ -85,6 +85,7 @@ PATH-03 最常見的原因：開發用的 SQLite 預設放在專案資料夾、F
 | SVC-03 | 排程服務有 `dedup`、`catchUp` | 宣告 |
 | MIG-01 | 專案有 migrations 時，`migrations.compatibility` 與 `notes` 已填 | 宣告 |
 | MIG-02 | Migration 指令加 `--help`（或 `checkArgs`）可以執行 | 警告 |
+| MIG-03 | 用到資料庫（宣告了 `database`，或用了 PostgreSQL／SQLite）時，`migrations.args` 有 Migration 指令；確實不需要時在 `migrations.notRequired` 寫明理由 | 宣告 |
 | TEST-01 | 有 `tests/` 且 pytest 全部通過 | 警告 |
 
 ## PostgreSQL（《PostgreSQL 資料庫權限與管理標準 v1.0》）
@@ -99,6 +100,7 @@ PATH-03 最常見的原因：開發用的 SQLite 預設放在專案資料夾、F
 | DB-06 | 不建立或修改其他 Schema 的物件；不寫入未列在 `sharedWrites` 的共用表 | 必過・推測 |
 | DB-07 | 新表不用 `SERIAL` | 警告・推測 |
 | DB-08 | Migration 建立的本系統資料表與每個欄位都有中文註解（`COMMENT ON TABLE`／`COMMENT ON COLUMN`，Alembic 用 `comment=`）；整個專案一起看，後面的 Migration 補上也算；`IS NULL` 視為移除。對其他 Schema 的表下 `COMMENT ON` 屬於 DB-06 | 警告・推測 |
+| DB-09 | 程式（Migration 以外）沒有在執行時用 `metadata.create_all` 自己建表：正式環境服務帳號沒有建表權限，建表要寫成 Migration | 警告・推測 |
 
 部署時（伺服器上，不符合就停止部署、線上版本不受影響）：服務帳號不可是超級使用者或 owner、不可有 `CREATEDB`／`CREATEROLE`／`BYPASSRLS`、不屬於 `pg_read_all_data` 等全域角色、不可在資料庫或 Schema 建立物件、對表沒有 `TRUNCATE`／`TRIGGER`／`REFERENCES`；migration 帳號可 `SET ROLE` 成 owner 但不繼承；Migration 之後所有物件的 owner 是 owner，且服務帳號讀得到每一張表。
 
@@ -112,7 +114,7 @@ PATH-03 最常見的原因：開發用的 SQLite 預設放在專案資料夾、F
 
 ## 誤判時
 
-靠掃描程式碼推測的規則（上表標「推測」，以及 DB-03～DB-08、VER-03、PATH-01、PATH-02、PKG-07、SSO-01、SSO-02、AUTH-10）可能誤判。確認程式沒有問題後，在 `deployment.json` 加：
+靠掃描程式碼推測的規則（上表標「推測」，以及 DB-03～DB-09、VER-03、PATH-01、PATH-02、PKG-07、SSO-01、SSO-02、AUTH-10）可能誤判。確認程式沒有問題後，在 `deployment.json` 加：
 
 ```json
 "reviewed": [ { "rule": "ARCH-05", "file": "myapp/report.py", "note": "執行緒只用來平行查詢，請求結束前就會 join", "by": "K12345" } ]

@@ -122,6 +122,7 @@ D:\WebServices\<系統名稱>\
 
 - 優先設計成向後相容（新增欄位／資料表、不刪不改既有欄位）。
 - 在 `deployment.json` 的 `migrations.compatibility` 宣告 `backward-compatible`、`restore-plan`（不相容，並在 `notes` 寫還原計畫）或 `none`。
+- **用到資料庫就要有 Migration**：在 `migrations.args` 宣告指令（例如 `["-m", "alembic", "upgrade", "head"]`），部署時才會用 migration 帳號建表與更新；沒有宣告時部署工具不會建任何表（MIG-03）。不要在程式啟動時用 `metadata.create_all` 建表當作正式做法：正式環境的服務帳號沒有建表權限（DB-09）；只在開發機用 SQLite 時才建表的話，用 `APP_ENV` 判斷。確實不需要 Migration（只讀共用資料）時，在 `migrations.notRequired` 寫明理由。
 - Migration 指令要能重複執行；連線帳號從設定的 `DATABASE_URL` 取得，若環境變數 `MIGRATION_DATABASE_URL` 存在就改用它（部署時由工具提供 migration 帳號）。
 
 #### PostgreSQL 的角色與權限（《PostgreSQL 資料庫權限與管理標準 v1.0》）
